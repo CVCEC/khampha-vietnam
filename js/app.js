@@ -379,7 +379,7 @@
     const label = s.sea ? '' : `<text class="lbl" lang="vi" x="${lp[0]}" y="${lp[1]}" text-anchor="${lp[2]}">${esc(s.mapName || s.name)}</text>`;
     return `<g class="mk ${st.locked ? 'locked' : ''} ${st.done ? 'done' : ''} ${st.current ? 'current' : ''}" data-i="${i}" tabindex="0" role="button"
       aria-label="${T('Trạm', 'Stop')} ${i + 1}: ${esc(s.name)}${st.done ? T(', đã có sao vàng', ', gold star earned') : st.locked ? T(', chưa mở', ', locked') : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-      <circle class="pulse" r="17"/><circle class="disc" r="17" fill="${col}"/>
+      <circle class="mk-hit" r="22.5"/><circle class="pulse" r="17"/><circle class="disc" r="17" fill="${col}"/>
       ${KP.iconIn(s.icon, -13.5, -13.5, 27, 'ico-svg') || `<text class="ico emo">${s.icon}</text>`}${badge}${label}</g>`;
   }
 
@@ -418,6 +418,12 @@
   }
 
   function baseW() { return Math.max($('#mapScroll').clientWidth, 860); }
+  /* Vùng chạm của nút trạm ≥ 44px trên màn (quy tắc 11): vòng tròn trong suốt mk-hit, bán kính theo tỉ lệ bản đồ.
+     Giới hạn 28 đơn vị để khi thu nhỏ toàn cảnh các trạm gần nhau không chồng vùng chạm quá nhiều. */
+  function datVungCham(tiLe) {
+    const r = Math.max(22.5, Math.min(28, 22.5 / (tiLe || 1))).toFixed(1);
+    document.querySelectorAll('#mapSvg .mk-hit').forEach(c => c.setAttribute('r', r));
+  }
   function fitZoom() { return $('#mapScroll').clientWidth / baseW(); }
   function applyZoom(z, silent) {
     const el = $('#mapScroll'), svg = $('#mapSvg'); if (!svg) return;
@@ -427,6 +433,7 @@
     mapZoom = Math.min(3, Math.max(fitZoom(), z));
     const w = baseW() * mapZoom;
     svg.style.width = w + 'px'; svg.style.height = (w * M.H / M.W) + 'px';
+    datVungCham(w / M.W);
     if (!silent) {
       el.scrollLeft = cxr * w - el.clientWidth / 2;
       const r1 = svg.getBoundingClientRect();
@@ -1116,7 +1123,7 @@
       <h3 style="margin:16px 0 4px">${T('Dành cho bố mẹ / thầy cô', 'For parents / teachers')}</h3>
       <div class="row"><button class="btn ghost sm" id="unlockAll">${T('🔓 Mở khoá tất cả trạm', '🔓 Unlock all stops')}</button><button class="btn ghost sm" id="resetAll">${T('↺ Bắt đầu lại hành trình', '↺ Restart the journey')}</button></div>
       <p style="font-size:14px;color:var(--ink-2)">${T('Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút "Mở khoá" để bé học tiếp.', 'Progress and gold stars are saved in this device’s browser. On a new device, parents can use “Unlock” to continue.')}</p>
-      <p><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a> · <button type="button" class="linkbtn" id="termsBtn2" style="font-weight:700">Lưu ý về sử dụng tài liệu · Terms of use</button></p>`);
+      <p class="lk-cham"><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a> · <button type="button" class="linkbtn" id="termsBtn2" style="font-weight:700">Lưu ý về sử dụng tài liệu · Terms of use</button></p>`);
     $('#termsBtn2', m).onclick = () => { m.close(); showTerms(); };
     $('#setName', m).oninput = e => { state.name = e.target.value.trim(); save(); };
     $('#sndBtn', m).onclick = e => { state.sound = !state.sound; save(); if (!state.sound) Voice.stop(); e.target.textContent = amThanh(state.sound); e.target.classList.toggle('ghost', !state.sound); };
