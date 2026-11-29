@@ -39,3 +39,6 @@ Lô 5 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 Lô 5 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
 0.78  Đò đã qua hết các hang động Tràng An!  |  Đò đã qua hết các hang động chẳng ăn
 1.00  con dê  |  Con dê
+1.00  núi  |  Núi?
+0.00  nồi  |  Núi
+0.00  lửa  |  Lỡ
