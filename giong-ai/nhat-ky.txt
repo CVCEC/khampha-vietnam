@@ -8,3 +8,8 @@ Lô 8 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.90  Tràng An có nhiều núi đá vôi và hang động.  |  Trạng An có nhiều núi đá vôi và hang động.
 0.90  Cơm cháy là đặc sản giòn rụm của Ninh Bình.  |  Cơm cháy là đặc sản giòn dụng của Ninh Bình.
 0.92  Hôm nay, mình đưa các bạn đến Tràng An ở tỉnh Ninh Bình.  |  Hôm nay mình đưa các bạn đến Trạng An ở tỉnh Ninh Bình
+Lô 9 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  hang động  |  Hang Động
+0.50  con đò  |  con đà
+1.00  núi đá  |  núi đá
+1.00  Thuyền đi qua hang động.  |  Thuyền đi qua hang động
