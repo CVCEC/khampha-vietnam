@@ -36,3 +36,6 @@ Lô 5 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.80  Núi đá và hang động  |  Núi Đá và Hang Đậu
 1.00  Băng tuyết  |  Băng Tuyết
 0.92  Trước mặt có hai cửa hang. Nhìn hình, nghe Trâu Con đọc, rồi chọn cửa hang có chữ đúng để đò đi tiếp nhé!  |  Trước mặt có hai cửa hang, nhìn hình, nghe châu con đọc, rồi chọn cửa hang có chữ đúng để đo đi tiếp nhé.
+Lô 5 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+0.78  Đò đã qua hết các hang động Tràng An!  |  Đò đã qua hết các hang động chẳng ăn
+1.00  con dê  |  Con dê
