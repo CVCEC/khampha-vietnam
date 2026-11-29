@@ -13,3 +13,8 @@ Lô 9 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 0.50  con đò  |  con đà
 1.00  núi đá  |  núi đá
 1.00  Thuyền đi qua hang động.  |  Thuyền đi qua hang động
+1.00  Con đò chở khách qua sông.  |  Con đò chở khách qua sông
+1.00  Núi đá vôi cao sừng sững.  |  núi Đá Vôi cao sừng sững
+1.00  Dòng sông trong xanh.  |  dòng sông trong xanh
+1.00  Cơm cháy Ninh Bình  |  Cơm cháy Ninh Bình
+0.89  Lớp cơm vàng giòn dưới đáy nồi được phơi khô, rán giòn rụm, ăn kèm nước sốt thơm ngon.  |  Lốc cơm vàng giòn dưới đáy nồi, được phơi khô, rán giòn rụng, ăn kèm nước sốt thơm ngon.
