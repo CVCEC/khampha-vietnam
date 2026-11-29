@@ -632,3 +632,23 @@ main.wrap { padding-bottom: 110px; }
 .kp-nut-hang { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .kp-nut-hang .btn { min-height: 48px; text-decoration: none; }
 @media (max-width: 560px) { .kp-moi { grid-template-columns: 1fr; } .kp-moi-trau { width: 72px; } }
+
+/* ---------- Song ngữ (29-11-2026) ---------- */
+html[data-kp-nn="en"] .kp-vi { display: none !important; }
+html:not([data-kp-nn="en"]) .kp-en { display: none !important; }
+/* Bước của trạm: ở điện thoại vẫn hiện chữ ngắn cạnh biểu tượng; vùng chạm ≥ 44px */
+.steps button { min-height: 44px; }
+.steps button .ts { display: none; }
+@media (max-width: 640px) {
+  .steps { gap: 4px; padding: 8px 8px 0; }
+  .steps button { padding: 4px 8px; font-size: 12px; }
+  .steps button .ts { display: inline; }
+}
+.icon-btn { min-height: 44px; min-width: 44px; }
+.en-say { display: flex; gap: 8px; align-items: flex-start; }
+.en-say .speak-btn { flex: none; }
+.terms.en-truoc { display: flex; flex-direction: column; }
+.terms.en-truoc h2 { order: -2; }
+.terms.en-truoc [lang="en"] { order: -1; }
+html[data-kp-nn="en"] .kp-them::after { content: "Show more"; }
+html[data-kp-nn="en"] .kp-khoi[open] .kp-them::after { content: "Show less"; }

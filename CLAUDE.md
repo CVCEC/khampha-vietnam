@@ -73,3 +73,4 @@ HTML/CSS/JS thuần; dữ liệu bài trong const BAI_HOC đầu script; chạm/
 
 ## Riêng kho này (vietnam.cvcec.org – Khám phá Việt Nam)
 - Ghi kết quả (17-11-2026): js/app.js gọi TTV.ghiKetQua với bai = mã trạm (ví dụ "lung-cu"); hoatDong = "tro-choi" (xong trò chơi của trạm, 3 sao) và "do-vui" (đố vui, sao theo số câu đúng); soTroChoi = 2. Khoá lưu tiến trình: kpvn-tien-trinh-v1 (không đổi).
+- Song ngữ (29-11-2026): js/song-ngu.js (KP.T, KP.PE, KP.GAME_EN, KP.CHANG_EN, KP.hien, KP.theoNgonNgu) theo TTV.ngonNgu() và sự kiện "ttv-ngon-ngu"; đổi ngôn ngữ thì vẽ lại bản đồ, lời chào và màn trạm đang mở. Ở English: hướng dẫn, nút, phản hồi là tiếng Anh, phần giải thích tiếng Anh hiện sẵn (không còn nút "Explain in English"); tên trạm, lời kể, Ghi nhớ, thẻ từ, câu đố, món ăn, từ trong trò chơi và bưu thiếp giữ tiếng Việt (lang="vi"); giọng Trâu Con vẫn đọc tiếng Việt. Thêm câu mới của Trâu Con thì thêm bản tiếng Anh vào KP.PE.

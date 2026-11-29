@@ -17,26 +17,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&subset=vietnamese&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
   <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="ttl"><b>Khám phá Việt Nam</b><span>Từ Lũng Cú đến Mũi Cà Mau</span></span>
+      <span class="ttl"><b data-en="Explore Vietnam">Khám phá Việt Nam</b><span data-en="From Lũng Cú to Cà Mau Cape">Từ Lũng Cú đến Mũi Cà Mau</span></span>
     </div>
     <span class="sp"></span>
-    <span class="star-pill" title="Ngôi sao vàng đã thu thập">
+    <span class="star-pill" title="Ngôi sao vàng đã thu thập" data-en-title="Gold stars collected">
       <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,38 68,58 78,92 50,72 22,92 32,58 5,38 39,38" fill="#F7C531" stroke="#C98400" stroke-width="5" stroke-linejoin="round"/></svg>
       <span id="starCount">0/31</span>
     </span>
-    <button class="icon-btn" id="passBtn" aria-label="Hộ chiếu"><span class="emo">📘</span><span class="lbl">Hộ chiếu</span></button>
-    <button class="icon-btn" id="badgeBtn" aria-label="Huy hiệu"><span class="emo">🏅</span><span class="lbl">Huy hiệu</span></button>
-    <button class="icon-btn" id="setBtn" aria-label="Cài đặt"><span class="emo">⚙️</span></button>
+    <button class="icon-btn" id="passBtn" aria-label="Hộ chiếu" data-en-aria-label="Passport"><span class="emo" aria-hidden="true">📘</span><span class="lbl" data-en="Passport">Hộ chiếu</span></button>
+    <button class="icon-btn" id="badgeBtn" aria-label="Huy hiệu" data-en-aria-label="Badges"><span class="emo" aria-hidden="true">🏅</span><span class="lbl" data-en="Badges">Huy hiệu</span></button>
+    <button class="icon-btn" id="setBtn" aria-label="Cài đặt" data-en-aria-label="Settings" title="Cài đặt" data-en-title="Settings"><span class="emo" aria-hidden="true">⚙️</span></button>
   </header>
 
   <main class="wrap">
     <!-- Tổng quan & Mục tiêu, Hướng dẫn: hiện đầu tiên khi mở Khám phá Việt Nam -->
-    <div class="kp-gt">
+    <div class="kp-gt kp-vi">
       <details class="kp-khoi" id="tongQuan" open>
         <summary><span class="kp-khoi-ten">🎯 Tổng quan &amp; Mục tiêu</span><span class="kp-them" aria-hidden="true"></span></summary>
         <div class="kp-khoi-ruot">
@@ -77,47 +77,88 @@
         </div>
       </details>
     </div>
+    <div class="kp-gt kp-en" lang="en">
+      <details class="kp-khoi" id="tongQuanEn" open>
+        <summary><span class="kp-khoi-ten">🎯 Overview &amp; goals</span><span class="kp-them" aria-hidden="true"></span></summary>
+        <div class="kp-khoi-ruot">
+          <h3>What is on the journey?</h3>
+          <p>31 stops along the S-shaped country, in 6 legs:</p>
+          <ul class="kp-chang">
+            <li><span aria-hidden="true">⛰️</span><span><b>Northern mountains</b> (7 stops): <span lang="vi">Lũng Cú, Bản Giốc, Ba Bể, Sa Pa, A Pa Chải, Mộc Châu, Đền Hùng</span></span></li>
+            <li><span aria-hidden="true">🌾</span><span><b>Red River Delta</b> (4): <span lang="vi">Hồ Gươm, Văn Miếu, Hạ Long, Tràng An</span></span></li>
+            <li><span aria-hidden="true">🧱</span><span><b>North Central Coast</b> (3): <span lang="vi">Thành nhà Hồ, Phong Nha – Kẻ Bàng, Cố đô Huế</span></span></li>
+            <li><span aria-hidden="true">🌊</span><span><b>Central coast &amp; islands</b> (8): <span lang="vi">Đà Nẵng, Hội An, Mỹ Sơn, Lý Sơn, <b>Hoàng Sa</b>, Ghềnh Đá Đĩa, Mũi Đôi, <b>Trường Sa</b></span></span></li>
+            <li><span aria-hidden="true">☕</span><span><b>Central Highlands &amp; South Central Coast</b> (3): <span lang="vi">Buôn Ma Thuột, Đà Lạt, Mũi Né</span></span></li>
+            <li><span aria-hidden="true">🛶</span><span><b>Southern region &amp; Cà Mau Cape</b> (6): <span lang="vi">TP. Hồ Chí Minh, Côn Đảo, Bến Tre, Cái Răng, Phú Quốc, Đất Mũi Cà Mau</span></span></li>
+          </ul>
+          <h3>Each stop has 7 steps</h3>
+          <p class="kp-buoc">🎬 Video → 🔑 Remember → 🃏 Word cards → 🎮 Game → 🍜 Food &amp; more → ❓ Quiz → ⭐ Get star</p>
+          <h3>After the journey, you will be able to</h3>
+          <ul>
+            <li><b>Know the shape of the country</b>: find 31 places on the S-shaped map, 6 regions, the 4 extreme points (north, west, east, south), and know that the <b>Hoàng Sa and Trường Sa</b> archipelagos belong to Vietnam.</li>
+            <li><b>Learn 124 new words</b> (4 per stop), each with an example sentence and an English meaning.</li>
+            <li><b>Talk briefly about a place</b> in Vietnamese: where it is and what is special about it, using “Remember” and the quiz.</li>
+            <li><b>Know the food and customs</b> of each region: <span lang="vi">mèn mén</span>, Buôn Ma Thuột coffee, floating markets…</li>
+            <li><b>Feel proud of and close to</b> Vietnam, with a passport, badges and a certificate at the end of the journey.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="kp-khoi" id="huongDanEn" open>
+        <summary><span class="kp-khoi-ten">🧭 Tips for parents &amp; teachers</span><span class="kp-them" aria-hidden="true"></span></summary>
+        <div class="kp-khoi-ruot">
+          <ul>
+            <li><b>One stop at a time</b>, about 10–15 minutes, 2–3 times a week. All 31 stops take about 3 months.</li>
+            <li><b>Watch the video together</b> and read the new words aloud with Trâu Con.</li>
+            <li><b>The quiz needs 2 of 3 correct answers.</b> If not yet, tap 💡 Hint and try again.</li>
+            <li>In English mode, short English explanations are shown under each part. The words to learn stay in Vietnamese, and Trâu Con speaks Vietnamese.</li>
+            <li><b>Passport and badges</b>: finish each leg to get a badge, plus 3 special badges (4 extreme points, Our seas and islands, Roots of learning).</li>
+            <li><b>For teachers:</b> you can teach one short leg per week, then ask the class to find the stops on the map.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
     <div class="ttv-canh hero-canh">
       <section class="hero">
-        <img class="mascot hidden" data-asset="mascot" alt="Trâu Con vẫy tay chào">
+        <img class="mascot hidden" data-asset="mascot" alt="Trâu Con vẫy tay chào" data-en-alt="Trâu Con waving hello">
         <div class="bubble"><h1 id="heroTitle">Chào các bạn! Mình là Trâu Con.</h1><p id="heroText">Cùng mình đi dọc chữ S từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé!</p></div>
       </section>
       <div class="chang-row" id="changRow"></div>
     </div>
 
-    <section class="map-card" aria-label="Bản đồ hành trình">
+    <section class="map-card" aria-label="Bản đồ hành trình" data-en-aria-label="Journey map">
       <div class="map-tools">
-        <button id="zIn" aria-label="Phóng to">＋</button>
-        <button id="zOut" aria-label="Thu nhỏ">－</button>
-        <button id="zFit" aria-label="Xem toàn bản đồ"><span class="emo" style="font-size:19px">🗺️</span></button>
-        <button id="zMe" aria-label="Tìm Trâu Con"><span class="emo" style="font-size:19px">📍</span></button>
+        <button id="zIn" aria-label="Phóng to" data-en-aria-label="Zoom in" title="Phóng to" data-en-title="Zoom in">＋</button>
+        <button id="zOut" aria-label="Thu nhỏ" data-en-aria-label="Zoom out" title="Thu nhỏ" data-en-title="Zoom out">－</button>
+        <button id="zFit" aria-label="Xem toàn bản đồ" data-en-aria-label="Show the whole map" title="Xem toàn bản đồ" data-en-title="Show the whole map"><span class="emo" style="font-size:19px">🗺️</span></button>
+        <button id="zMe" aria-label="Tìm Trâu Con" data-en-aria-label="Find Trâu Con" title="Tìm Trâu Con" data-en-title="Find Trâu Con"><span class="emo" style="font-size:19px">📍</span></button>
       </div>
       <div class="map-scroll" id="mapScroll"></div>
-      <div class="map-legend"><span>⭐ Đã có sao</span><span>🔒 Chưa mở</span><span>⛴️ Đường biển</span></div>
+      <div class="map-legend"><span data-en="⭐ Star earned">⭐ Đã có sao</span><span data-en="🔒 Locked">🔒 Chưa mở</span><span data-en="⛴️ Sea route">⛴️ Đường biển</span></div>
     </section>
 
     <!-- Khách đang học thử (trong cổng): dải mời đăng nhập, script hiện khi cổng báo chế độ "thu" -->
     <section class="kp-moi" id="kpMoi" aria-labelledby="kpMoiH" hidden>
       <img class="kp-moi-trau" data-asset="mascot" alt="">
       <div>
-        <p class="kp-moi-bong">Các bạn giỏi quá! Trạm tiếp theo là Thác Bản Giốc đấy. Các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ cất sao cho các bạn.</p>
-        <h2 id="kpMoiH">🗺️ Cùng Trâu Con đi trọn 31 trạm?</h2>
-        <p><b>Khám phá Việt Nam</b> là một phần của Trường Tiếng Việt Của Em – dự án phi lợi nhuận của CVCEC. Đăng nhập một lần để mở 30 trạm còn lại, lưu sao và hộ chiếu của bé.</p>
+        <p class="kp-moi-bong" data-en="Great job! The next stop is Bản Giốc Waterfall. Please sign in (ask a parent if you need help) and I will keep your stars safe.">Các bạn giỏi quá! Trạm tiếp theo là Thác Bản Giốc đấy. Các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ cất sao cho các bạn.</p>
+        <h2 id="kpMoiH" data-en="🗺️ Travel all 31 stops with Trâu Con?">🗺️ Cùng Trâu Con đi trọn 31 trạm?</h2>
+        <p class="kp-vi"><b>Khám phá Việt Nam</b> là một phần của Trường Tiếng Việt Của Em – dự án phi lợi nhuận của CVCEC. Đăng nhập một lần để mở 30 trạm còn lại, lưu sao và hộ chiếu của bé.</p><p class="kp-en" lang="en"><b>Explore Vietnam</b> is part of Trường Tiếng Việt Của Em, a non-profit project of CVCEC. Sign in once to open the other 30 stops and save your stars and passport.</p>
         <div class="kp-nut-hang">
-          <a class="btn sm" data-dang-nhap href="https://vietclass.cvcec.org/dang-nhap/?ve=%2F%23vietnam" target="_top">Đăng nhập để đi tiếp</a>
-          <a class="btn ghost sm" data-dang-ky href="https://vietclass.cvcec.org/dang-nhap/?che-do=ky&amp;ve=%2F%23vietnam" target="_top">Tạo tài khoản</a>
+          <a class="btn sm" data-dang-nhap href="https://vietclass.cvcec.org/dang-nhap/?ve=%2F%23vietnam" target="_top" data-en="Sign in to continue">Đăng nhập để đi tiếp</a>
+          <a class="btn ghost sm" data-dang-ky href="https://vietclass.cvcec.org/dang-nhap/?che-do=ky&amp;ve=%2F%23vietnam" target="_top" data-en="Create an account">Tạo tài khoản</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <div class="nextbar"><button class="btn" id="nextBtn">▶ Bắt đầu</button></div>
+  <div class="nextbar"><button class="btn" id="nextBtn" data-en="▶ Start">▶ Bắt đầu</button></div>
 
   <div class="page-notes">
-    <div>Bản đồ vẽ từ dữ liệu Natural Earth (theo quan điểm Việt Nam), có đầy đủ quần đảo Hoàng Sa và Trường Sa. Tỉnh, thành ghi theo địa giới mới từ 1/7/2025.</div>
-    <div>Giọng Trâu Con là giọng AI (Google AI Studio). Câu nào chưa có giọng AI sẽ đọc bằng giọng máy của thiết bị. · <a href="https://vietclass.cvcec.org" target="_top">Trường Tiếng Việt Của Em</a></div>
-    <div>Phim, tranh và bài học chỉ để xem trực tuyến, không sao chép · <button type="button" class="linkbtn" id="termsBtn">Lưu ý về sử dụng tài liệu · Terms of use</button></div>
+    <div data-en="The map is drawn from Natural Earth data (following Vietnam’s view) and includes the Hoàng Sa and Trường Sa archipelagos. Provinces follow the new boundaries from 1 July 2025.">Bản đồ vẽ từ dữ liệu Natural Earth (theo quan điểm Việt Nam), có đầy đủ quần đảo Hoàng Sa và Trường Sa. Tỉnh, thành ghi theo địa giới mới từ 1/7/2025.</div>
+    <div><span data-en="Trâu Con’s voice is an AI voice (Google AI Studio). Sentences without an AI recording are read by the device’s voice.">Giọng Trâu Con là giọng AI (Google AI Studio). Câu nào chưa có giọng AI sẽ đọc bằng giọng máy của thiết bị.</span> · <a href="https://vietclass.cvcec.org" target="_top">Trường Tiếng Việt Của Em</a></div>
+    <div><span data-en="Videos, pictures and lessons are for online viewing only; please do not copy them.">Phim, tranh và bài học chỉ để xem trực tuyến, không sao chép</span> · <button type="button" class="linkbtn" id="termsBtn">Lưu ý về sử dụng tài liệu · Terms of use</button></div>
   </div>
   <footer data-ttv-chan></footer>
   <div class="print-block" aria-hidden="true"><b>Khám phá Việt Nam</b><br>Trang này chỉ để xem trực tuyến.<br>This site is for online viewing only.<br><small>© CVCEC · Trường Tiếng Việt Của Em · vietnam.cvcec.org</small></div>
@@ -129,9 +170,10 @@
   <script src="js/audio-manifest.js"></script>
   <script src="js/video-manifest.js"></script>
   <script src="js/phrases.js"></script>
+  <script src="js/song-ngu.js?v=1"></script>
   <script src="js/icons.js"></script>
   <script src="js/scenes.js"></script>
-  <script src="js/games.js"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/games.js?v=2"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

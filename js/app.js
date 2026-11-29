@@ -14,6 +14,12 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = a => a[rand(a.length)];
   KP.$ = $; KP.esc = esc; KP.rand = rand; KP.shuffle = shuffle;
+  /* Song ngữ (js/song-ngu.js): T(vi, en) theo TTV.ngonNgu(); câu chữ bài học giữ tiếng Việt (lang="vi") */
+  const T = (vi, en) => KP.T ? KP.T(vi, en) : vi;
+  const EN = () => !!(KP.en && KP.en());
+  const PHX = k => (EN() && KP.PE && KP.PE[k] != null) ? KP.PE[k] : PH[k];   // chữ hiện của câu cố định
+  const viS = h => `<span lang="vi">${h}</span>`;
+  const tenChang = c => EN() && KP.CHANG_EN ? KP.CHANG_EN[c.id] : c.name;
 
   /* Ảnh Trâu Con & logo chính thức: lấy từ bộ mẫu chung (mau.cvcec.org/assets). */
   const ASSET = {
@@ -103,14 +109,14 @@
       this.stat.fail++; this.stat.last = code;
       if (code === 'nostart') {
         if (this.jamWarned) return; this.jamWarned = true;
-        if (typeof toast === 'function') toast('🔇 Bộ đọc giọng của máy đang bị kẹt nên Trâu Con chưa nói được. Bạn hãy thoát hẳn trình duyệt (trên Mac bấm ⌘Q) rồi mở lại. Phụ đề vẫn chạy để bé đọc theo.', 9000);
+        if (typeof toast === 'function') toast(T('🔇 Bộ đọc giọng của máy đang bị kẹt nên Trâu Con chưa nói được. Bạn hãy thoát hẳn trình duyệt (trên Mac bấm ⌘Q) rồi mở lại. Phụ đề vẫn chạy để bé đọc theo.', '🔇 The device’s speech engine is stuck, so Trâu Con cannot talk yet. Please quit the browser completely (on a Mac press ⌘Q) and open it again. Subtitles keep running so you can read along.'), 9000);
         return;
       }
       if (this.warned >= 2 || (this.warned && this.stat.ok)) return;
       this.warned++;
       const msg = this.warned === 1
-        ? '🔇 Máy chưa phát được giọng đọc. Bạn bấm nút 🔊 hoặc ▶ để nghe lại nhé.'
-        : '🔇 Trình duyệt này đang chặn giọng đọc. Hãy mở trang vietnam.cvcec.org bằng Chrome, Safari hoặc Edge (không mở trong khung xem trước), và kiểm tra loa của máy.';
+        ? T('🔇 Máy chưa phát được giọng đọc. Bạn bấm nút 🔊 hoặc ▶ để nghe lại nhé.', '🔇 The device could not play the voice. Tap 🔊 or ▶ to listen again.')
+        : T('🔇 Trình duyệt này đang chặn giọng đọc. Hãy mở trang vietnam.cvcec.org bằng Chrome, Safari hoặc Edge (không mở trong khung xem trước), và kiểm tra loa của máy.', '🔇 This browser is blocking the voice. Please open vietnam.cvcec.org in Chrome, Safari or Edge (not in a preview frame) and check the speaker.');
       if (typeof toast === 'function') toast(msg, 6000);
     },
     /* Tìm file giọng thu sẵn của một mảnh câu.
@@ -223,7 +229,7 @@
   /* Nút loa nhỏ */
   KP.speakBtn = (parts, lang) => {
     const b = document.createElement('button');
-    b.className = 'speak-btn'; b.type = 'button'; b.setAttribute('aria-label', lang === 'en' ? 'Listen' : 'Nghe đọc'); b.innerHTML = '<span class="emo">🔊</span>';
+    b.className = 'speak-btn'; b.type = 'button'; b.setAttribute('aria-label', lang === 'en' || EN() ? 'Listen' : 'Nghe đọc'); b.innerHTML = '<span class="emo">🔊</span>';
     b.onclick = e => { e.stopPropagation(); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); Voice.say(typeof parts === 'function' ? parts() : parts, { lang }); };
     return b;
   };
@@ -231,6 +237,13 @@
   KP.enBtn = (text, opts) => {
     opts = opts || {};
     const w = document.createElement('div'); w.className = 'en-wrap' + (opts.inline ? ' inline' : '');
+    if (EN()) {
+      /* English: phần giải thích hiện sẵn, kèm nút loa đọc tiếng Anh */
+      w.innerHTML = '<div class="en-say"><div class="en-box" lang="en"></div></div>';
+      w.querySelector('.en-box').textContent = text;
+      w.querySelector('.en-say').insertBefore(KP.speakBtn(text, 'en'), w.querySelector('.en-box'));
+      return w;
+    }
     w.innerHTML = `<button type="button" class="en-btn" aria-label="Explain in English"><b>EN</b><span>Explain in English</span></button><div class="en-box hidden" lang="en"></div>`;
     const box = w.querySelector('.en-box'); box.textContent = text;
     w.querySelector('.en-btn').onclick = e => {
@@ -242,8 +255,9 @@
     return w;
   };
   /* Dòng hướng dẫn có loa */
-  function hintLine(text) {
+  function hintLine(text, textEn) {
     const p = document.createElement('div'); p.className = 'hint-line';
+    if (EN() && textEn) { p.innerHTML = `<span lang="en">${esc(textEn)}</span>`; p.insertBefore(KP.speakBtn(textEn, 'en'), p.firstChild); return p; }
     p.innerHTML = `<span>${esc(text)}</span>`; p.insertBefore(KP.speakBtn(text), p.firstChild);
     return p;
   }
@@ -259,7 +273,7 @@
   function modal(html, opts) {
     opts = opts || {};
     const back = document.createElement('div'); back.className = 'modal-back';
-    back.innerHTML = `<div class="modal ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">${opts.noX ? '' : '<button class="x" data-close aria-label="Đóng">✕</button>'}${html}</div>`;
+    back.innerHTML = `<div class="modal ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">${opts.noX ? '' : `<button class="x" data-close aria-label="${T('Đóng', 'Close')}">✕</button>`}${html}</div>`;
     const close = () => { back.remove(); document.removeEventListener('keydown', onKey); if (opts.onclose) opts.onclose(); };
     const onKey = e => { if (e.key === 'Escape' && !opts.noX) close(); };
     back.addEventListener('click', e => { if ((e.target === back && !opts.noX) || e.target.closest('[data-close]')) close(); });
@@ -273,13 +287,13 @@
 
   function parentGate(reason, onOk) {
     const a = 6 + rand(4), b = 6 + rand(4);
-    const m = modal(`<h2>Dành cho bố mẹ / thầy cô</h2><p>${esc(reason)}</p>
-      <div class="field"><label for="pgIn">Hãy tính: ${a} × ${b} = ?</label><input id="pgIn" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></div>
+    const m = modal(`<h2>${T('Dành cho bố mẹ / thầy cô', 'For parents / teachers')}</h2><p>${esc(reason)}</p>
+      <div class="field"><label for="pgIn">${T('Hãy tính', 'Please work out')}: ${a} × ${b} = ?</label><input id="pgIn" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></div>
       <p class="g-msg no" id="pgMsg"></p>
-      <div class="row"><button class="btn" id="pgOk">Xác nhận</button><button class="btn ghost" data-close>Huỷ</button></div>`);
+      <div class="row"><button class="btn" id="pgOk">${T('Xác nhận', 'Confirm')}</button><button class="btn ghost" data-close>${T('Huỷ', 'Cancel')}</button></div>`);
     const go = () => {
       if (parseInt($('#pgIn', m).value, 10) === a * b) { m.close(); onOk(); }
-      else { $('#pgMsg', m).textContent = 'Chưa đúng, thử lại nhé.'; $('#pgIn', m).value = ''; }
+      else { $('#pgMsg', m).textContent = T('Chưa đúng, thử lại nhé.', 'Not quite, try again.'); $('#pgIn', m).value = ''; }
     };
     $('#pgOk', m).onclick = go;
     $('#pgIn', m).onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -315,8 +329,8 @@
         const [x, y] = P(lo, la);
         s += `<path d="M${(x - 9).toFixed(1)} ${(y + 5).toFixed(1)} l7 -11 l4 5 l3 -4 l7 10Z" fill="#9DBF86" stroke="#6E9A55" stroke-width=".8" opacity=".85"/>`;
       });
-      s += L(108.2, 23.85, 'TRUNG QUỐC', 'm-country') + L(103.0, 19.0, 'LÀO', 'm-country') + L(104.75, 12.85, 'CAMPUCHIA', 'm-country') + L(101.85, 15.6, 'THÁI LAN', 'm-country');
-      s += L(113.7, 14.3, 'Biển Đông', 'm-sea') + L(107.65, 19.55, 'Vịnh Bắc Bộ', 'm-sea sm') + L(102.35, 9.35, 'Vịnh Thái Lan', 'm-sea sm');
+      s += L(108.2, 23.85, T('TRUNG QUỐC', 'CHINA'), 'm-country') + L(103.0, 19.0, T('LÀO', 'LAOS'), 'm-country') + L(104.75, 12.85, T('CAMPUCHIA', 'CAMBODIA'), 'm-country') + L(101.85, 15.6, T('THÁI LAN', 'THAILAND'), 'm-country');
+      s += L(113.7, 14.3, T('Biển Đông', 'East Sea'), 'm-sea') + L(107.65, 19.55, T('Vịnh Bắc Bộ', 'Gulf of Tonkin'), 'm-sea sm') + L(102.35, 9.35, T('Vịnh Thái Lan', 'Gulf of Thailand'), 'm-sea sm');
       const [cx, cy] = P(115.7, 20.4);
       s += `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})" opacity=".85"><circle r="26" fill="#fff" opacity=".7"/><polygon points="0,-24 6,0 0,24 -6,0" fill="#C68B59"/><polygon points="0,-24 6,0 -6,0" fill="#DA251D"/><polygon points="-24,0 0,-5 24,0 0,5" fill="#DDAA55" opacity=".7"/><text y="-30" text-anchor="middle" class="m-lbl" style="font-size:13px;fill:#DA251D">B</text></g>`;
       const [bx, by] = P(110.9, 14.5); s += `<text x="${bx}" y="${by}" font-size="22" class="emo">⛵</text>`;
@@ -326,8 +340,8 @@
     s += arch(111.98, 16.42, 1.2, 0.95) + arch(113.9, 9.66, 2.35, 2.15);
     M.islands.forEach(([x, y, k]) => { s += `<circle class="m-isl-${k}" cx="${x}" cy="${y}" r="${k === 'vn' ? 2.2 : 2.6}"/>`; });
     if (!opts.simple) {
-      s += L(112.05, 17.72, 'Quần đảo Hoàng Sa', 'm-arch-lbl') + L(112.05, 17.45, '(Việt Nam)', 'm-arch-sub');
-      s += L(114.1, 12.25, 'Quần đảo Trường Sa', 'm-arch-lbl') + L(114.1, 11.98, '(Việt Nam)', 'm-arch-sub');
+      s += L(112.05, 17.72, T('Quần đảo Hoàng Sa', 'Hoàng Sa Archipelago'), 'm-arch-lbl') + L(112.05, 17.45, T('(Việt Nam)', '(Vietnam)'), 'm-arch-sub');
+      s += L(114.1, 12.25, T('Quần đảo Trường Sa', 'Trường Sa Archipelago'), 'm-arch-lbl') + L(114.1, 11.98, T('(Việt Nam)', '(Vietnam)'), 'm-arch-sub');
     } else if (opts.labels !== false) {
       s += L(112.0, 17.6, 'Hoàng Sa', 'm-arch-lbl') + L(114.1, 12.1, 'Trường Sa', 'm-arch-lbl');
     }
@@ -362,9 +376,9 @@
     else if (st.locked) badge = `<circle cx="13" cy="-13" r="8.5" fill="#fff" stroke="#CFC8BB"/><text x="13" y="-12.5" font-size="9.5" text-anchor="middle" dominant-baseline="central" class="emo">🔒</text>`;
     else badge = `<circle class="numbg" cx="13" cy="-13" r="8.5"/><text class="num" x="13" y="-12.6">${i + 1}</text>`;
     const lp = { r: ['22', '4.5', 'start'], l: ['-22', '4.5', 'end'], t: ['0', '-26', 'middle'], b: ['0', '34', 'middle'] }[s.lab || 'r'];
-    const label = s.sea ? '' : `<text class="lbl" x="${lp[0]}" y="${lp[1]}" text-anchor="${lp[2]}">${esc(s.mapName || s.name)}</text>`;
+    const label = s.sea ? '' : `<text class="lbl" lang="vi" x="${lp[0]}" y="${lp[1]}" text-anchor="${lp[2]}">${esc(s.mapName || s.name)}</text>`;
     return `<g class="mk ${st.locked ? 'locked' : ''} ${st.done ? 'done' : ''} ${st.current ? 'current' : ''}" data-i="${i}" tabindex="0" role="button"
-      aria-label="Trạm ${i + 1}: ${esc(s.name)}${st.done ? ', đã có sao vàng' : st.locked ? ', chưa mở' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+      aria-label="${T('Trạm', 'Stop')} ${i + 1}: ${esc(s.name)}${st.done ? T(', đã có sao vàng', ', gold star earned') : st.locked ? T(', chưa mở', ', locked') : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
       <circle class="pulse" r="17"/><circle class="disc" r="17" fill="${col}"/>
       ${KP.iconIn(s.icon, -13.5, -13.5, 27, 'ico-svg') || `<text class="ico emo">${s.icon}</text>`}${badge}${label}</g>`;
   }
@@ -375,7 +389,7 @@
     const holder = $('#mapScroll');
     const pts = STOPS.map(mkPos);
     const cur = currentIdx();
-    let s = `<svg id="mapSvg" viewBox="0 0 ${M.W} ${M.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản đồ Việt Nam với hành trình ${N_STOPS} trạm từ Lũng Cú đến Cà Mau, có quần đảo Hoàng Sa và Trường Sa">`;
+    let s = `<svg id="mapSvg" viewBox="0 0 ${M.W} ${M.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T(`Bản đồ Việt Nam với hành trình ${N_STOPS} trạm từ Lũng Cú đến Cà Mau, có quần đảo Hoàng Sa và Trường Sa`, `Map of Vietnam with the ${N_STOPS}-stop journey from Lũng Cú to Cà Mau, including the Hoàng Sa and Trường Sa archipelagos`)}">`;
     s += KP.mapBase();
     const RN = routeNodes(pts);
     for (let i = 1; i < N_STOPS; i++) {
@@ -433,16 +447,17 @@
     $('#starCount').textContent = `${n}/${N_STOPS}`;
     const cur = currentIdx(), cs = STOPS[cur];
     const h = $('#heroTitle'), p = $('#heroText');
-    if (n === 0) { h.textContent = 'Chào các bạn! Mình là Trâu Con.'; p.textContent = `Cùng mình đi dọc chữ S qua ${N_STOPS} trạm, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé! Mỗi trạm khám phá xong, các bạn nhận được một ngôi sao vàng.`; }
-    else if (n < N_STOPS) { h.textContent = `Bạn đã có ${n} ngôi sao vàng!`; p.textContent = `Trạm tiếp theo: ${cs.name} (${cs.place}). Chạm vào trạm có Trâu Con đứng để đi tiếp nhé.`; }
-    else { h.textContent = `Hoan hô${state.name ? ' ' + state.name : ''}! Bạn đã đi trọn hành trình chữ S!`; p.textContent = 'Bạn đã trở thành Nhà thám hiểm nhí Việt Nam. In bằng khen thôi!'; }
+    if (n === 0) { h.textContent = T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.'); p.textContent = T(`Cùng mình đi dọc chữ S qua ${N_STOPS} trạm, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé! Mỗi trạm khám phá xong, các bạn nhận được một ngôi sao vàng.`, `Let’s travel along the S-shaped country through ${N_STOPS} stops, from Lũng Cú Flag Tower to Cà Mau Cape! Each stop you explore earns you a gold star.`); }
+    else if (n < N_STOPS) { h.textContent = T(`Bạn đã có ${n} ngôi sao vàng!`, `You have ${n} gold star${n === 1 ? '' : 's'}!`); p.textContent = T(`Trạm tiếp theo: ${cs.name} (${cs.place}). Chạm vào trạm có Trâu Con đứng để đi tiếp nhé.`, `Next stop: ${cs.name} (${cs.place}). Tap the stop where Trâu Con is standing to continue.`); }
+    else { h.textContent = T(`Hoan hô${state.name ? ' ' + state.name : ''}! Bạn đã đi trọn hành trình chữ S!`, `Hooray${state.name ? ' ' + state.name : ''}! You finished the whole S-shaped journey!`); p.textContent = T('Bạn đã trở thành Nhà thám hiểm nhí Việt Nam. In bằng khen thôi!', 'You are now a Young Explorer of Vietnam. Time to print your certificate!'); }
     $('#changRow').innerHTML = CHANG.map(c => {
       const list = STOPS.filter(s => s.chang === c.id), got = list.filter(s => state.stars[s.id]).length;
-      return `<span class="chip ${got === list.length ? 'done' : ''}"><i style="background:${c.color}"></i>${c.name} · ${got}/${list.length} ⭐</span>`;
+      return `<span class="chip ${got === list.length ? 'done' : ''}"><i style="background:${c.color}"></i>${esc(tenChang(c))} · ${got}/${list.length} ⭐</span>`;
     }).join('');
     const nb = $('#nextBtn');
-    if (n === N_STOPS) { nb.innerHTML = '<span class="emo">🏅</span> In bằng khen Nhà thám hiểm nhí'; nb.onclick = showCertificate; nb.className = 'btn gold'; }
-    else { nb.innerHTML = `<span class="emo">▶</span> ${n ? 'Đi tiếp' : 'Bắt đầu'}: ${cur + 1}. ${esc(cs.name)}`; nb.onclick = () => openStop(cur); nb.className = 'btn'; }
+    nb._vi = null; nb.removeAttribute('data-en');
+    if (n === N_STOPS) { nb.innerHTML = `<span class="emo">🏅</span> ${T('In bằng khen Nhà thám hiểm nhí', 'Print the Young Explorer certificate')}`; nb.onclick = showCertificate; nb.className = 'btn gold'; }
+    else { nb.innerHTML = `<span class="emo">▶</span> ${n ? T('Đi tiếp', 'Continue') : T('Bắt đầu', 'Start')}: ${cur + 1}. ${viS(esc(cs.name))}`; nb.onclick = () => openStop(cur); nb.className = 'btn'; }
   }
 
   /* ---------- Học thử (khách chưa đăng nhập, mở trong cổng): chỉ Trạm 1 ---------- */
@@ -453,10 +468,10 @@
   function moiDangNhap(i) {
     const s = STOPS[i];
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="" style="width:84px">` : ''}
-      <h2 style="margin:6px 0">${esc(s.name)} đang chờ các bạn!</h2>
-      <p>Trạm 1 Cột cờ Lũng Cú mở cho các bạn học thử. Muốn đi tiếp, các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ mở 30 trạm còn lại và cất sao cho các bạn.</p>
-      <div class="row" style="justify-content:center"><a class="btn" href="${esc(duongDangNhap(false))}" target="_top">Đăng nhập để đi tiếp</a><a class="btn ghost sm" href="${esc(duongDangNhap(true))}" target="_top">Tạo tài khoản</a></div>
-      <p style="margin-top:10px"><button type="button" class="btn ghost sm" data-close>Ở lại xem bản đồ</button></p></div>`);
+      <h2 style="margin:6px 0">${T(`${esc(s.name)} đang chờ các bạn!`, `${viS(esc(s.name))} is waiting for you!`)}</h2>
+      <p>${T('Trạm 1 Cột cờ Lũng Cú mở cho các bạn học thử. Muốn đi tiếp, các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ mở 30 trạm còn lại và cất sao cho các bạn.', 'Stop 1, Lũng Cú Flag Tower, is open as a free trial. To continue, please sign in (ask a parent if you need help) and I will open the other 30 stops and keep your stars.')}</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="${esc(duongDangNhap(false))}" target="_top">${T('Đăng nhập để đi tiếp', 'Sign in to continue')}</a><a class="btn ghost sm" href="${esc(duongDangNhap(true))}" target="_top">${T('Tạo tài khoản', 'Create an account')}</a></div>
+      <p style="margin-top:10px"><button type="button" class="btn ghost sm" data-close>${T('Ở lại xem bản đồ', 'Stay on the map')}</button></p></div>`);
     return m;
   }
   function capNhatCheDo() {
@@ -487,18 +502,20 @@
   }
   function lockedInfo(i) {
     const s = STOPS[i], cur = STOPS[currentIdx()];
-    const m = modal(`<div class="welcome"><div class="emo" style="font-size:56px">🔒</div><h2 style="margin:6px 0">${esc(s.name)} chưa mở</h2>
-      <p>Trâu Con đang đợi ở <b>${esc(cur.name)}</b>. Hãy hoàn thành các trạm trước để đi tiếp tới đây nhé!</p>
-      <div class="row" style="justify-content:center"><button class="btn" id="goCur">▶ Tới trạm ${currentIdx() + 1}</button><button class="btn ghost sm" id="adultUnlock">Bố mẹ / thầy cô mở khoá</button></div></div>`);
+    const m = modal(`<div class="welcome"><div class="emo" style="font-size:56px">🔒</div><h2 style="margin:6px 0">${T(`${esc(s.name)} chưa mở`, `${viS(esc(s.name))} is locked`)}</h2>
+      <p>${T(`Trâu Con đang đợi ở <b>${esc(cur.name)}</b>. Hãy hoàn thành các trạm trước để đi tiếp tới đây nhé!`, `Trâu Con is waiting at <b lang="vi">${esc(cur.name)}</b>. Finish the earlier stops to travel here!`)}</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="goCur">▶ ${T('Tới trạm', 'Go to stop')} ${currentIdx() + 1}</button><button class="btn ghost sm" id="adultUnlock">${T('Bố mẹ / thầy cô mở khoá', 'Parent / teacher unlock')}</button></div></div>`);
     $('#goCur', m).onclick = () => { m.close(); openStop(currentIdx()); };
-    $('#adultUnlock', m).onclick = () => { m.close(); parentGate(`Mở khoá đến trạm ${i + 1}: ${s.name}? (Dùng khi bé chuyển sang máy khác hoặc học cùng lớp.)`, () => { state.manual = Math.max(state.manual || 0, i); save(); renderMap(); toast('Đã mở khoá đến trạm ' + (i + 1)); }); };
+    $('#adultUnlock', m).onclick = () => { m.close(); parentGate(T(`Mở khoá đến trạm ${i + 1}: ${s.name}? (Dùng khi bé chuyển sang máy khác hoặc học cùng lớp.)`, `Unlock up to stop ${i + 1}: ${s.name}? (Use this when changing devices or learning with a class.)`), () => { state.manual = Math.max(state.manual || 0, i); save(); renderMap(); toast(T('Đã mở khoá đến trạm ', 'Unlocked up to stop ') + (i + 1)); }); };
   }
 
   /* ---------------- Màn hình trạm: 7 bước ---------------- */
+  /* ts / tsEn: chữ ngắn hiện ở điện thoại (≤ 640px) cạnh biểu tượng */
   const STEPS = [
-    { k: 'video', t: 'Phim', i: '🎬' }, { k: 'keys', t: 'Ghi nhớ', i: '🔑' }, { k: 'cards', t: 'Thẻ từ', i: '🃏' },
-    { k: 'game', t: 'Trò chơi', i: '🎮' }, { k: 'food', t: 'Ăn gì, có gì', i: '🍜' }, { k: 'quiz', t: 'Đố vui', i: '❓' }, { k: 'star', t: 'Nhận sao', i: '⭐' }
+    { k: 'video', t: 'Phim', ts: 'Phim', tsEn: 'Video', i: '🎬' }, { k: 'keys', t: 'Ghi nhớ', ts: 'Nhớ', tsEn: 'Notes', i: '🔑' }, { k: 'cards', t: 'Thẻ từ', ts: 'Thẻ', tsEn: 'Cards', i: '🃏' },
+    { k: 'game', t: 'Trò chơi', ts: 'Chơi', tsEn: 'Game', i: '🎮' }, { k: 'food', t: 'Ăn gì, có gì', ts: 'Ăn gì', tsEn: 'Food', i: '🍜' }, { k: 'quiz', t: 'Đố vui', ts: 'Đố', tsEn: 'Quiz', i: '❓' }, { k: 'star', t: 'Nhận sao', ts: 'Sao', tsEn: 'Star', i: '⭐' }
   ];
+  const tenBuoc = st => T(st.t, KP.STEP_EN ? KP.STEP_EN[st.k] : st.t);
   let SV = null;
 
   function openStop(i) {
@@ -510,17 +527,24 @@
     Voice.preload(['chung', s.id]);
     const ch = CHANG[s.chang - 1];
     const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'stopView'; ov.setAttribute('data-ttv-nen', 'don-gian');
-    ov.innerHTML = `<div class="ov-top"><button class="icon-btn close" id="svClose" aria-label="Về bản đồ"><span class="emo">🗺️</span><span class="lbl">Bản đồ</span></button>
-      <div class="ov-title"><b>${i + 1}. ${esc(s.name)}</b><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${ch.color}"></i> Chặng ${ch.id}: ${esc(ch.name)} · ${esc(s.place)}</span></div>
-      <span class="star-pill">${KP.goldStarSVG(22)}<span>${starCount()}</span></span></div>
+    ov.innerHTML = `<div class="ov-top" id="svTop"></div>
       <div class="steps" id="svSteps"></div>
       <div class="ov-body" id="svBody"><div class="ov-inner" id="svInner"></div><div class="copyline">Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026</div></div>
       <div class="ov-foot" id="svFoot"></div>`;
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
-    $('#svClose').onclick = closeStop;
+    veDauTram();
     try { history.replaceState(null, '', '#tram-' + s.id); } catch (e) { }
     goStep(0);
+  }
+
+  /* Thanh trên của màn trạm (vẽ lại khi đổi ngôn ngữ) */
+  function veDauTram() {
+    const s = SV.s, i = SV.i, ch = CHANG[s.chang - 1];
+    $('#svTop').innerHTML = `<button class="icon-btn close" id="svClose" aria-label="${T('Về bản đồ', 'Back to the map')}"><span class="emo" aria-hidden="true">🗺️</span><span class="lbl">${T('Bản đồ', 'Map')}</span></button>
+      <div class="ov-title"><b>${i + 1}. ${viS(esc(s.name))}</b><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${ch.color}"></i> ${T('Chặng', 'Leg')} ${ch.id}: ${esc(tenChang(ch))} · ${viS(esc(s.place))}</span></div>
+      <span class="star-pill" title="${T('Ngôi sao vàng đã thu thập', 'Gold stars collected')}">${KP.goldStarSVG(22)}<span>${starCount()}</span></span>`;
+    $('#svClose').onclick = closeStop;
   }
 
   function closeStop() {
@@ -535,7 +559,7 @@
 
   function renderSteps() {
     $('#svSteps').innerHTML = STEPS.map((st, k) =>
-      `<button type="button" data-k="${k}" class="${k === SV.cur ? 'cur' : ''} ${k < SV.max || SV.already ? 'ok' : ''}" ${k > SV.max ? 'disabled' : ''} aria-label="${st.t}"><span class="emo">${st.i}</span><span class="t">${st.t}</span></button>`).join('');
+      `<button type="button" data-k="${k}" class="${k === SV.cur ? 'cur' : ''} ${k < SV.max || SV.already ? 'ok' : ''}" ${k > SV.max ? 'disabled' : ''} aria-label="${tenBuoc(st)}"><span class="emo" aria-hidden="true">${st.i}</span><span class="t">${tenBuoc(st)}</span><span class="ts" aria-hidden="true">${T(st.ts, st.tsEn)}</span></button>`).join('');
     $$('#svSteps button').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k <= SV.max) goStep(k); });
   }
 
@@ -548,7 +572,7 @@
   }
   function nextFoot(label, hint) {
     const ready = SV.ok[SV.cur] || SV.already;
-    setFoot(`${hint && !ready ? `<span id="svHint" class="hint" style="margin:0;flex:1;text-align:left;font-size:14px">${hint}</span>` : ''}<button class="btn" id="svNext" ${ready ? '' : 'disabled'}>${label || 'Tiếp tục'} <span class="emo">▶</span></button>`);
+    setFoot(`${hint && !ready ? `<span id="svHint" class="hint" style="margin:0;flex:1;text-align:left;font-size:14px">${hint}</span>` : ''}<button class="btn" id="svNext" ${ready ? '' : 'disabled'}>${label || T('Tiếp tục', 'Next')} <span class="emo">▶</span></button>`);
     $('#svNext').onclick = () => { if (!SV.ok[SV.cur] && !SV.already) return; goStep(SV.cur + 1); };
   }
 
@@ -568,7 +592,7 @@
      phim hoạt hình: các cảnh minh hoạ + lời Trâu Con + phụ đề, cuối phim là
      các từ khoá cần nhớ. */
   function stepVideo(box, s) {
-    box.innerHTML = `<div class="step-h"><h2>🎬 Phim: ${esc(s.name)}</h2></div>`;
+    box.innerHTML = `<div class="step-h"><h2>🎬 ${T('Phim', 'Video')}: ${viS(esc(s.name))}</h2></div>`;
     const vf = window.VIDEO_FILES && window.VIDEO_FILES[s.id];
     if (vf) {
       /* Video MP4 (phim Trâu Con 3D). Phim chỉ có hình và phụ đề; Trâu Con đọc từng câu
@@ -582,9 +606,9 @@
       v.setAttribute('controlsList', 'nodownload noremoteplayback'); v.disablePictureInPicture = true;
       const vw = document.createElement('div'); vw.className = 'vwrap';
       vw.appendChild(v);
-      vw.insertAdjacentHTML('beforeend', '<div class="wm" aria-hidden="true"><span>© CVCEC · Trường Tiếng Việt Của Em · Chỉ xem, không sao chép</span></div>');
+      vw.insertAdjacentHTML('beforeend', '<div class="wm" aria-hidden="true"><span>© CVCEC · Trường Tiếng Việt Của Em · ' + T('Chỉ xem, không sao chép', 'View only, do not copy') + '</span></div>');
       box.appendChild(vw);
-      const wait = document.createElement('div'); wait.className = 'vwait hidden'; wait.textContent = '🗣️ Trâu Con đang đọc, phim chờ một chút nhé…';
+      const wait = document.createElement('div'); wait.className = 'vwait hidden'; wait.textContent = T('🗣️ Trâu Con đang đọc, phim chờ một chút nhé…', '🗣️ Trâu Con is reading, the video will wait a moment…');
       box.appendChild(wait);
       box.appendChild(KP.enBtn(s.en.story));
       let k = 0, speaking = -1, hold = false, selfStop = false, extPause = false, holdResume = false, raf = 0;
@@ -616,7 +640,7 @@
       v.addEventListener('ended', () => { stepOk(); });
       raf = requestAnimationFrame(tick);
       const pr = v.play(); if (pr && pr.catch) pr.catch(() => { });
-      nextFoot('Ghi nhớ', 'Xem hết phim để đi tiếp nhé!');
+      nextFoot(tenBuoc(STEPS[1]), T('Xem hết phim để đi tiếp nhé!', 'Watch the whole video to continue!'));
       setTimeout(() => { if (SV && SV.s === s) stepOk(); }, 40000);
       return;
     }
@@ -625,9 +649,9 @@
       .concat([{ parts: [PH.recap].concat(s.keys.map(k => k.vi)), scene: 'keys', sub: PH.recap }]);
     const pl = document.createElement('div'); pl.className = 'vplayer';
     pl.innerHTML = `<div class="vstage"><div class="vscene"></div>${KP.img.mascot ? `<img class="vmascot" src="${KP.img.mascot}" alt="">` : ''}
-      <button class="vbig hidden" type="button" aria-label="Xem lại">↻</button></div>
-      <div class="vsub" aria-live="polite"></div>
-      <div class="vctrl"><button type="button" class="vbtn" data-a="prev" aria-label="Cảnh trước">⏮</button><button type="button" class="vbtn main" data-a="play" aria-label="Phát / tạm dừng">⏸</button><button type="button" class="vbtn" data-a="next" aria-label="Cảnh sau">⏭</button>
+      <button class="vbig hidden" type="button" aria-label="${T('Xem lại', 'Watch again')}">↻</button></div>
+      <div class="vsub" aria-live="polite" lang="vi"></div>
+      <div class="vctrl"><button type="button" class="vbtn" data-a="prev" aria-label="${T('Cảnh trước', 'Previous scene')}">⏮</button><button type="button" class="vbtn main" data-a="play" aria-label="${T('Phát / tạm dừng', 'Play / pause')}">⏸</button><button type="button" class="vbtn" data-a="next" aria-label="${T('Cảnh sau', 'Next scene')}">⏭</button>
       <div class="vdots">${lines.map(() => '<i></i>').join('')}</div></div>`;
     box.appendChild(pl);
     box.appendChild(KP.enBtn(s.en.story));
@@ -639,9 +663,9 @@
         if (L.scene === 'travel') {
           scene.innerHTML = `<div class="travel-road ${s.leg === 'sea' ? 'sea' : ''}" style="height:100%;margin:0;border:0;border-radius:0"><span class="cloud" style="left:20%;top:8%">☁️</span><span class="cloud" style="left:58%;top:4%;animation-delay:-4s">☁️</span><div class="path"></div><span class="veh emo">${s.travel.icon}</span>${KP.icon(s.icon, 'dest')}</div>`;
         } else if (L.scene === 'post') {
-          scene.innerHTML = `<div class="kb kb${i % 3}">${KP.sceneSVG(s)}</div><div class="vplace">📍 ${esc(s.name)}</div>`;
+          scene.innerHTML = `<div class="kb kb${i % 3}">${KP.sceneSVG(s)}</div><div class="vplace" lang="vi">📍 ${esc(s.name)}</div>`;
         } else {
-          scene.innerHTML = `<div class="board"><b>Các bạn hãy nhớ nhé!</b><ol>${s.keys.map(k => `<li>${KP.icon(k.i)}<span>${esc(k.vi)}</span></li>`).join('')}</ol></div>`;
+          scene.innerHTML = `<div class="board" lang="vi"><b>Các bạn hãy nhớ nhé!</b><ol>${s.keys.map(k => `<li>${KP.icon(k.i)}<span>${esc(k.vi)}</span></li>`).join('')}</ol></div>`;
         }
         shown = i;
       }
@@ -672,46 +696,46 @@
       else { if (idx < lines.length - 1) { idx++; playing ? run() : draw(idx); } else finish(); }
     };
     big.onclick = () => { idx = 0; play(); };
-    nextFoot('Ghi nhớ', 'Xem hết phim để đi tiếp nhé!');
+    nextFoot(tenBuoc(STEPS[1]), T('Xem hết phim để đi tiếp nhé!', 'Watch the whole video to continue!'));
     play();
   }
 
   /* --- Bước 2: Ghi nhớ (từ khoá chính, câu đố sẽ hỏi lại) --- */
   function stepKeys(box, s) {
-    box.innerHTML = `<div class="step-h"><h2>🔑 Ghi nhớ</h2></div>`;
-    box.appendChild(hintLine(PH.keysHint));
+    box.innerHTML = `<div class="step-h"><h2>🔑 ${tenBuoc(STEPS[1])}</h2></div>`;
+    box.appendChild(hintLine(PH.keysHint, KP.PE && KP.PE.keysHint));
     const list = document.createElement('div'); list.className = 'keys';
     box.appendChild(list);
     const heard = new Set();
     s.keys.forEach((k, n) => {
       const c = document.createElement('div'); c.className = 'keycard'; c.tabIndex = 0; c.setAttribute('role', 'button');
-      c.innerHTML = `<div class="kic">${KP.icon(k.i)}</div><div class="ktx"><b>${esc(k.vi)}</b></div>`;
+      c.innerHTML = `<div class="kic">${KP.icon(k.i)}</div><div class="ktx"><b lang="vi">${esc(k.vi)}</b></div>`;
       c.querySelector('.ktx').appendChild(KP.enBtn(k.en, { inline: true }));
       const hear = () => { Snd.pop(); Voice.say(k.vi); c.classList.add('heard'); heard.add(n); if (heard.size === s.keys.length) stepOk(); };
       c.onclick = e => { if (e.target.closest('.en-wrap')) return; hear(); };
       c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hear(); } };
       list.appendChild(c);
     });
-    const all = document.createElement('button'); all.className = 'btn ghost sm'; all.type = 'button'; all.innerHTML = '🔊 Nghe tất cả';
+    const all = document.createElement('button'); all.className = 'btn ghost sm'; all.type = 'button'; all.innerHTML = T('🔊 Nghe tất cả', '🔊 Listen to all');
     all.onclick = () => {
       const cards = $$('.keycard', list);
       Voice.say(s.keys.map(k => k.vi), { onpart: p => { cards.forEach((c, n) => c.classList.toggle('on', n === p)); cards[p].classList.add('heard'); heard.add(p); }, onend: () => { cards.forEach(c => c.classList.remove('on')); if (heard.size === s.keys.length) stepOk(); } });
     };
     const row = document.createElement('div'); row.className = 'row'; row.style.justifyContent = 'center'; row.appendChild(all); box.appendChild(row);
-    nextFoot('Thẻ từ', 'Nghe hết các thẻ ghi nhớ nhé!');
+    nextFoot(tenBuoc(STEPS[2]), T('Nghe hết các thẻ ghi nhớ nhé!', 'Listen to all the cards to continue!'));
     Voice.say([PH.keysHint].concat(s.keys.map(k => k.vi)), { onpart: p => { const cards = $$('.keycard', list); cards.forEach((c, n) => c.classList.toggle('on', n === p - 1)); if (p > 0) { cards[p - 1].classList.add('heard'); heard.add(p - 1); } }, onend: () => { $$('.keycard', list).forEach(c => c.classList.remove('on')); if (heard.size === s.keys.length) stepOk(); } });
   }
 
   /* --- Bước 3: Thẻ từ (flashcards) --- */
   function stepCards(box, s) {
-    box.innerHTML = `<div class="step-h"><h2>🃏 Thẻ từ</h2></div>`;
-    box.appendChild(hintLine(PH.cardsHint));
+    box.innerHTML = `<div class="step-h"><h2>🃏 ${tenBuoc(STEPS[2])}</h2></div>`;
+    box.appendChild(hintLine(PH.cardsHint, KP.PE && KP.PE.cardsHint));
     const grid = document.createElement('div'); grid.className = 'word-grid'; box.appendChild(grid);
     const seen = new Set();
     s.words.forEach((w, k) => {
       const c = document.createElement('div'); c.className = 'flash'; c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', w.w);
-      c.innerHTML = `<div class="fi"><div class="ff">${KP.icon(w.i)}<b>${esc(w.w)}</b><small>Chạm để lật</small></div>
-        <div class="fb"><b>${esc(w.w)}</b><p>${esc(w.ex)}</p><div class="fen" lang="en"><span>EN</span>${esc(w.en)}</div></div></div>`;
+      c.innerHTML = `<div class="fi"><div class="ff">${KP.icon(w.i)}<b lang="vi">${esc(w.w)}</b><small>${T('Chạm để lật', 'Tap to flip')}</small></div>
+        <div class="fb"><b lang="vi">${esc(w.w)}</b><p lang="vi">${esc(w.ex)}</p><div class="fen" lang="en"><span>EN</span>${esc(w.en)}</div></div></div>`;
       const fen = c.querySelector('.fen');
       fen.onclick = e => { e.stopPropagation(); Voice.say(w.en, { lang: 'en' }); };
       const flip = () => {
@@ -724,7 +748,7 @@
       c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
       grid.appendChild(c);
     });
-    nextFoot('Chơi trò chơi', 'Lật đủ các thẻ từ nhé!');
+    nextFoot(T('Chơi trò chơi', 'Play the game'), T('Lật đủ các thẻ từ nhé!', 'Flip all the word cards to continue!'));
     Voice.say(PH.cardsHint);
   }
 
@@ -744,10 +768,12 @@
 
   function stepGame(box, s) {
     const g = s.game, t0 = Date.now(); let daGhi = false;
-    box.innerHTML = `<div class="step-h"><h2>🎮 ${esc(g.title)}</h2></div>`;
-    box.appendChild(hintLine(g.intro));
-    box.appendChild(KP.enBtn(s.en.game));
-    const root = document.createElement('div'); root.id = 'gameRoot'; box.appendChild(root);
+    const gEn = (KP.GAME_EN && KP.GAME_EN[s.id]) || [];
+    box.innerHTML = `<div class="step-h"><h2>🎮 ${EN() && gEn[0] ? esc(gEn[0]) : esc(g.title)}</h2></div>`;
+    /* English: lời giới thiệu trò chơi là phần giải thích tiếng Anh của trạm (s.en.game) */
+    box.appendChild(hintLine(g.intro, s.en.game));
+    if (!EN()) box.appendChild(KP.enBtn(s.en.game));
+    const root = document.createElement('div'); root.id = 'gameRoot'; root.lang = 'vi'; box.appendChild(root);  /* từ cần học trong trò chơi là tiếng Việt; lời nhắc/phản hồi tự đặt lang */
     const api = {
       say: (parts, opts) => Voice.say(parts, opts), speak: (parts, k, cb) => Voice.say(parts, { onend: cb }), stop: () => Voice.stop(),
       sfx: Snd, shuffle, rand, icon: KP.icon, esc, toast, PH,
@@ -755,7 +781,7 @@
         if (!SV || SV.s !== s) return;
         Snd.star();
         const d = document.createElement('div'); d.className = 'g-done';
-        d.innerHTML = `<span class="emo">🎉</span><b>${esc(g.doneMsg || 'Hoàn thành trò chơi!')}</b>`;
+        d.innerHTML = `<span class="emo">🎉</span><b>${esc(EN() ? (gEn[1] || 'Game complete!') : (g.doneMsg || 'Hoàn thành trò chơi!'))}</b>`;
         root.appendChild(d); stepOk(); setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
         if (!daGhi) { daGhi = true; ghiKetQua(s, 'tro-choi', 1, 1, t0); }
         Voice.say(g.doneMsg || pick(PH.praise));
@@ -763,27 +789,27 @@
       alive: () => !!(SV && SV.s === s && SV.cur === 3 && document.body.contains(root))
     };
     const fn = KP.GAMES && KP.GAMES[g.type];
-    nextFoot('Ăn gì, có gì', 'Hoàn thành trò chơi để đi tiếp nhé!');
-    if (fn) fn(root, g, api, s); else { root.innerHTML = '<p>Trò chơi đang được chuẩn bị.</p>'; stepOk(); }
+    nextFoot(tenBuoc(STEPS[4]), T('Hoàn thành trò chơi để đi tiếp nhé!', 'Finish the game to continue!'));
+    if (fn) fn(root, g, api, s); else { root.innerHTML = `<p>${T('Trò chơi đang được chuẩn bị.', 'This game is being prepared.')}</p>`; stepOk(); }
   }
 
   /* --- Bước 5: Ăn gì, có gì --- */
   function stepFood(box, s) {
-    box.innerHTML = `<div class="step-h"><h2>🍜 Ăn gì, có gì ở ${esc(s.mapName || s.name)}?</h2></div>
-      <div class="food"><div class="card fcard"><div class="big">${KP.icon(s.food.i)}</div><h3>${esc(s.food.title)}</h3><p>${esc(s.food.text)}</p><div class="crow"></div></div>
-      <div class="card flip" id="factCard" role="button" tabindex="0"><div class="q emo">💡</div><h3>Bạn có biết?</h3><p style="text-align:center">Chạm vào đây để mở bí mật nhé!</p></div></div>`;
+    box.innerHTML = `<div class="step-h"><h2>🍜 ${T(`Ăn gì, có gì ở ${esc(s.mapName || s.name)}?`, `Food and more in ${viS(esc(s.mapName || s.name))}`)}</h2></div>
+      <div class="food"><div class="card fcard"><div class="big">${KP.icon(s.food.i)}</div><h3 lang="vi">${esc(s.food.title)}</h3><p lang="vi">${esc(s.food.text)}</p><div class="crow"></div></div>
+      <div class="card flip" id="factCard" role="button" tabindex="0"><div class="q emo">💡</div><h3>${T('Bạn có biết?', 'Did you know?')}</h3><p style="text-align:center">${T('Chạm vào đây để mở bí mật nhé!', 'Tap here to open the secret!')}</p></div></div>`;
     const crow = $('.fcard .crow', box);
     crow.appendChild(KP.speakBtn([s.food.title, s.food.text]));
     crow.appendChild(KP.enBtn(s.en.food, { inline: true }));
     const open = () => {
       const f = $('#factCard'); if (f.classList.contains('open')) return;
-      f.classList.add('open'); f.innerHTML = `<div class="q emo">💡</div><h3>Bạn có biết?</h3><p>${esc(s.fact)}</p><div class="crow"></div>`;
+      f.classList.add('open'); f.innerHTML = `<div class="q emo">💡</div><h3>${T('Bạn có biết?', 'Did you know?')}</h3><p lang="vi">${esc(s.fact)}</p><div class="crow"></div>`;
       const r = $('.crow', f); r.appendChild(KP.speakBtn(s.fact)); r.appendChild(KP.enBtn(s.en.fact, { inline: true }));
       Snd.ok(); Voice.say(s.fact); stepOk();
     };
     $('#factCard').onclick = e => { if (e.target.closest('.crow')) return; open(); };
     $('#factCard').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') open(); };
-    nextFoot('Đố vui', 'Mở thẻ "Bạn có biết?" nhé!');
+    nextFoot(tenBuoc(STEPS[5]), T('Mở thẻ "Bạn có biết?" nhé!', 'Open the “Did you know?” card!'));
     Voice.say([s.food.title, s.food.text, PH.factHint]);
   }
 
@@ -793,19 +819,19 @@
     const draw = () => {
       const q = qs[qi], key = s.keys[q.k];
       const order = shuffle(q.o.map((t, k) => ({ t, k })));
-      box.innerHTML = `<div class="step-h"><h2>❓ Đố vui</h2></div>
+      box.innerHTML = `<div class="step-h"><h2>❓ ${tenBuoc(STEPS[5])}</h2></div>
         <div class="qprog">${qs.map((_, k) => `<i class="${res[k] === true ? 'ok' : res[k] === false ? 'no' : k === qi ? 'cur' : ''}"></i>`).join('')}</div>
-        <div class="card"><div class="qhead"><div class="quiz-q">Câu ${qi + 1}: ${esc(q.q)}</div></div>
+        <div class="card"><div class="qhead"><div class="quiz-q">${T('Câu', 'Question')} ${qi + 1}: ${viS(esc(q.q))}</div></div>
         <div class="qtools"></div>
         <div class="qhint hidden"></div>
-        <div class="opts">${order.map((o, n) => `<button class="opt" data-k="${o.k}"><span class="k">${'ABC'[n]}</span>${esc(o.t)}</button>`).join('')}</div>
+        <div class="opts">${order.map((o, n) => `<button class="opt" data-k="${o.k}"><span class="k">${'ABC'[n]}</span><span lang="vi">${esc(o.t)}</span></button>`).join('')}</div>
         <div class="qwhy hidden"></div></div>`;
       $('.qhead', box).appendChild(KP.speakBtn(q.q));
       const tools = $('.qtools', box);
-      const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'chipbtn'; listen.innerHTML = '🔊 Nghe đáp án';
+      const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'chipbtn'; listen.innerHTML = T('🔊 Nghe đáp án', '🔊 Hear the answers');
       listen.onclick = () => { const btns = $$('.opt', box); Voice.say(order.map(o => o.t), { onpart: p => btns.forEach((b, n) => b.classList.toggle('reading', n === p)), onend: () => btns.forEach(b => b.classList.remove('reading')) }); };
-      const hintB = document.createElement('button'); hintB.type = 'button'; hintB.className = 'chipbtn'; hintB.innerHTML = '💡 Gợi ý';
-      hintB.onclick = () => { const h = $('.qhint', box); h.classList.remove('hidden'); h.innerHTML = `${KP.icon(key.i)}<span><b>Ghi nhớ:</b> ${esc(key.vi)}</span>`; Voice.say([PH.hintIs, key.vi]); };
+      const hintB = document.createElement('button'); hintB.type = 'button'; hintB.className = 'chipbtn'; hintB.innerHTML = T('💡 Gợi ý', '💡 Hint');
+      hintB.onclick = () => { const h = $('.qhint', box); h.classList.remove('hidden'); h.innerHTML = `${KP.icon(key.i)}<span><b>${T('Ghi nhớ', 'Remember')}:</b> ${viS(esc(key.vi))}</span>`; Voice.say([PH.hintIs, key.vi]); };
       tools.appendChild(listen); tools.appendChild(hintB); tools.appendChild(KP.enBtn(q.en, { inline: true }));
       Voice.say(q.q);
       $$('.opt', box).forEach(b => b.onclick = () => {
@@ -814,13 +840,13 @@
         if (!right) b.classList.add('wrong');
         res[qi] = right;
         right ? Snd.ok() : Snd.no();
-        const p = pick(PH.praise);
+        const pi = rand(PH.praise.length), p = PH.praise[pi], pHien = PHX('praise')[pi];
         const w = $('.qwhy', box); w.classList.remove('hidden');
         w.className = 'qwhy ' + (right ? 'ok' : 'no');
-        w.innerHTML = `<b>${right ? '✅ ' + esc(p) : '💡 ' + esc(PH.answerIs) + ' ' + esc(q.o[q.a])}</b><p>${esc(q.why)}</p><div class="crow"></div>`;
+        w.innerHTML = `<b>${right ? '✅ ' + esc(pHien) : '💡 ' + esc(PHX('answerIs')) + ' ' + viS(esc(q.o[q.a]))}</b><p lang="vi">${esc(q.why)}</p><div class="crow"></div>`;
         $('.crow', w).appendChild(KP.speakBtn(q.why));
         const nb = document.createElement('button'); nb.className = 'btn sm'; nb.type = 'button';
-        nb.innerHTML = qi < qs.length - 1 ? 'Câu tiếp theo ▶' : 'Xem kết quả ▶';
+        nb.innerHTML = qi < qs.length - 1 ? T('Câu tiếp theo ▶', 'Next question ▶') : T('Xem kết quả ▶', 'See results ▶');
         nb.onclick = () => { qi++; if (qi < qs.length) draw(); else finish(); };
         $('.crow', w).appendChild(nb);
         Voice.say(right ? [p, q.why] : [PH.answerIs, q.o[q.a], q.why]);
@@ -830,9 +856,9 @@
     const finish = () => {
       const n = res.filter(Boolean).length, pass = n >= 2;
       ghiKetQua(s, 'do-vui', n, qs.length, t0, pass);
-      box.innerHTML = `<div class="step-h"><h2>❓ Đố vui</h2></div><div class="card g-done"><span class="emo">${pass ? '🏆' : '💪'}</span>
-        <b>Bạn trả lời đúng ${n}/${qs.length} câu!</b><p style="font-size:18px;font-weight:700">${pass ? esc(PH.quizPass) : 'Gần được rồi! Cần đúng ít nhất 2 câu. Mình xem lại phần Ghi nhớ rồi chơi lại nhé!'}</p>
-        ${pass ? '' : '<div class="row" style="justify-content:center"><button class="btn ghost sm" id="qKeys">🔑 Xem lại Ghi nhớ</button><button class="btn peach" id="qAgain">↻ Chơi lại</button></div>'}</div>`;
+      box.innerHTML = `<div class="step-h"><h2>❓ ${tenBuoc(STEPS[5])}</h2></div><div class="card g-done"><span class="emo">${pass ? '🏆' : '💪'}</span>
+        <b>${T(`Bạn trả lời đúng ${n}/${qs.length} câu!`, `You got ${n}/${qs.length} right!`)}</b><p style="font-size:18px;font-weight:700">${pass ? esc(PHX('quizPass')) : T('Gần được rồi! Cần đúng ít nhất 2 câu. Mình xem lại phần Ghi nhớ rồi chơi lại nhé!', 'Almost! You need at least 2 correct answers. Let’s look at “Remember” again and play once more!')}</p>
+        ${pass ? '' : `<div class="row" style="justify-content:center"><button class="btn ghost sm" id="qKeys">${T('🔑 Xem lại Ghi nhớ', '🔑 Review “Remember”')}</button><button class="btn peach" id="qAgain">${T('↻ Chơi lại', '↻ Play again')}</button></div>`}</div>`;
       if (pass) { stepOk(); Snd.star(); Voice.say(PH.quizPass); }
       else {
         Voice.say(PH.quizFail);
@@ -841,7 +867,7 @@
       }
     };
     draw();
-    nextFoot('Nhận sao vàng', 'Đúng ít nhất 2 câu để nhận sao nhé!');
+    nextFoot(T('Nhận sao vàng', 'Get the gold star'), T('Đúng ít nhất 2 câu để nhận sao nhé!', 'Get at least 2 right to earn the star!'));
   }
 
   /* --- Bước 7: Nhận sao --- */
@@ -857,18 +883,18 @@
     const n = starCount();
     const pill = $('#stopView .star-pill span:last-child'); if (pill) pill.textContent = n;
     box.innerHTML = `<div class="reward">${KP.goldStarSVG(180, 'class="bigstar"')}
-      <h2>${first ? 'Hoan hô!' : 'Giỏi lắm!'}</h2><p>${first ? `Bạn nhận được ngôi sao vàng thứ ${n}!` : esc(PH.starAgain)}</p>
-      <p style="font-size:16px;color:var(--ink-2)">Trạm ${SV.i + 1}: ${esc(s.name)} · ${n}/${N_STOPS} ngôi sao</p>
-      <div>${newBadges.map(b => `<span class="badge-new"><span class="emo">${b.icon}</span>Huy hiệu mới: ${esc(b.name)}</span>`).join('')}</div>
-      <div class="acts"><button class="btn peach sm" id="pcBtn"><span class="emo">📮</span> Gửi bưu thiếp cho ông bà</button>
-      <button class="btn ghost sm" id="passBtn2"><span class="emo">📘</span> Xem hộ chiếu</button></div></div>`;
+      <h2>${first ? T('Hoan hô!', 'Hooray!') : T('Giỏi lắm!', 'Well done!')}</h2><p>${first ? T(`Bạn nhận được ngôi sao vàng thứ ${n}!`, `You earned gold star number ${n}!`) : esc(PHX('starAgain'))}</p>
+      <p style="font-size:16px;color:var(--ink-2)">${T('Trạm', 'Stop')} ${SV.i + 1}: ${viS(esc(s.name))} · ${n}/${N_STOPS} ${T('ngôi sao', 'stars')}</p>
+      <div>${newBadges.map(b => `<span class="badge-new"><span class="emo">${b.icon}</span>${T('Huy hiệu mới', 'New badge')}: ${esc(b.name)}</span>`).join('')}</div>
+      <div class="acts"><button class="btn peach sm" id="pcBtn"><span class="emo">📮</span> ${T('Gửi bưu thiếp cho ông bà', 'Send a postcard to your grandparents')}</button>
+      <button class="btn ghost sm" id="passBtn2"><span class="emo">📘</span> ${T('Xem hộ chiếu', 'See passport')}</button></div></div>`;
     Snd.star();
     Voice.say(first ? (newBadges.length ? [PH.starNew, PH.newBadge] : [PH.starNew]) : [PH.starAgain]);
     $('#pcBtn').onclick = () => showPostcard(s);
     $('#passBtn2').onclick = showPassport;
     SV.ok[SV.cur] = true;
     const next = STOPS[SV.i + 1];
-    setFoot(`<button class="btn gold" id="svBack"><span class="emo">🗺️</span> ${next && !state.stars[next.id] ? 'Về bản đồ, đi tiếp tới ' + esc(next.name) : 'Về bản đồ'}</button>`);
+    setFoot(`<button class="btn gold" id="svBack"><span class="emo">🗺️</span> ${next && !state.stars[next.id] ? T('Về bản đồ, đi tiếp tới ', 'Back to the map, on to ') + viS(esc(next.name)) : T('Về bản đồ', 'Back to the map')}</button>`);
     $('#svBack').onclick = closeStop;
   }
 
@@ -906,30 +932,30 @@
 
   /* ---------------- Huy hiệu ---------------- */
   function allBadges() {
-    const list = CHANG.map(c => ({ id: 'chang' + c.id, name: 'Chặng ' + c.id + ': ' + c.name, icon: c.badge, color: c.color, stops: STOPS.filter(s => s.chang === c.id).map(s => s.id), desc: 'Hoàn thành chặng ' + c.name }));
-    window.SPECIAL_BADGES.forEach(b => list.push(Object.assign({ color: b.id === 'cuc' ? '#F4B89A' : b.id === 'hoc' ? '#B48EAD' : '#5FA8C2' }, b)));
-    list.push({ id: 'all', name: 'Nhà thám hiểm nhí', icon: '🏅', color: '#F7C531', stops: STOPS.map(s => s.id), desc: `Đủ ${N_STOPS} ngôi sao vàng` });
+    const list = CHANG.map(c => ({ id: 'chang' + c.id, name: T('Chặng ', 'Leg ') + c.id + ': ' + tenChang(c), icon: c.badge, color: c.color, stops: STOPS.filter(s => s.chang === c.id).map(s => s.id), desc: T('Hoàn thành chặng ', 'Finish the leg: ') + tenChang(c) }));
+    window.SPECIAL_BADGES.forEach(b => { const e = EN() && KP.BADGE_EN && KP.BADGE_EN[b.id]; list.push(Object.assign({ color: b.id === 'cuc' ? '#F4B89A' : b.id === 'hoc' ? '#B48EAD' : '#5FA8C2' }, b, e ? { name: e[0], desc: e[1] } : {})); });
+    list.push({ id: 'all', name: T('Nhà thám hiểm nhí', 'Young Explorer'), icon: '🏅', color: '#F7C531', stops: STOPS.map(s => s.id), desc: T(`Đủ ${N_STOPS} ngôi sao vàng`, `All ${N_STOPS} gold stars`) });
     return list;
   }
   function earnedBadges() { return allBadges().filter(b => b.stops.every(id => state.stars[id])); }
 
   function showBadges() {
     const got = earnedBadges().map(b => b.id);
-    const m = modal(`<h2>Huy hiệu của bạn</h2><p>Hoàn thành mỗi chặng, đủ 4 điểm cực, thăm Hoàng Sa và Trường Sa, hay học ở Văn Miếu để nhận huy hiệu nhé!</p>
+    const m = modal(`<h2>${T('Huy hiệu của bạn', 'Your badges')}</h2><p>${T('Hoàn thành mỗi chặng, đủ 4 điểm cực, thăm Hoàng Sa và Trường Sa, hay học ở Văn Miếu để nhận huy hiệu nhé!', 'Finish each leg, reach all 4 extreme points, visit Hoàng Sa and Trường Sa, or study at Văn Miếu to earn badges!')}</p>
       <div class="badges">${allBadges().map(b => {
       const n = b.stops.filter(id => state.stars[id]).length;
       return `<div class="badge ${got.indexOf(b.id) >= 0 ? 'got' : 'no'}"><div class="md emo" style="background:${b.color}">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)} · ${n}/${b.stops.length}</small></div>`;
     }).join('')}</div>
-      <div class="row" style="justify-content:center"><button class="btn gold" id="certBtn">🏅 Bằng khen Nhà thám hiểm nhí</button></div>`, { wide: true });
+      <div class="row" style="justify-content:center"><button class="btn gold" id="certBtn">${T('🏅 Bằng khen Nhà thám hiểm nhí', '🏅 Young Explorer certificate')}</button></div>`, { wide: true });
     $('#certBtn', m).onclick = () => { m.close(); showCertificate(); };
   }
 
   function fmtDate(t) { const d = new Date(t); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`; }
   function showPassport() {
-    modal(`<h2>📘 Hộ chiếu Trâu Con</h2><p>Mỗi trạm hoàn thành được đóng một con dấu và ghi lại những chữ bạn đã học.</p>
+    modal(`<h2>${T('📘 Hộ chiếu Trâu Con', '📘 Trâu Con passport')}</h2><p>${T('Mỗi trạm hoàn thành được đóng một con dấu và ghi lại những chữ bạn đã học.', 'Each finished stop gets a stamp and a list of the words you learned.')}</p>
       <div class="pass-grid">${STOPS.map((s, i) => state.stars[s.id]
-      ? `<div class="stamp got" style="border-color:${CHANG[s.chang - 1].color}"><div class="ic">${KP.icon(s.icon)}</div><b>${i + 1}. ${esc(s.name)}</b><small>⭐ ${fmtDate(state.stars[s.id])}</small><div class="w">${s.words.map(w => esc(w.w)).join(' · ')}</div></div>`
-      : `<div class="stamp no"><div class="ic">${KP.icon(s.icon)}</div><b>${i + 1}. ${esc(s.name)}</b><small>Chưa tới</small></div>`).join('')}</div>`, { wide: true });
+      ? `<div class="stamp got" style="border-color:${CHANG[s.chang - 1].color}"><div class="ic">${KP.icon(s.icon)}</div><b>${i + 1}. ${viS(esc(s.name))}</b><small>⭐ ${fmtDate(state.stars[s.id])}</small><div class="w" lang="vi">${s.words.map(w => esc(w.w)).join(' · ')}</div></div>`
+      : `<div class="stamp no"><div class="ic">${KP.icon(s.icon)}</div><b>${i + 1}. ${viS(esc(s.name))}</b><small>${T('Chưa tới', 'Not yet')}</small></div>`).join('')}</div>`, { wide: true });
   }
 
   /* ---------------- Bằng khen ---------------- */
@@ -941,32 +967,32 @@
   function certHTML(name) {
     const today = fmtDate(Date.now());
     return `<div class="cert">${KP.img.logo ? `<img class="logo" src="${KP.img.logo}" alt="Trường Tiếng Việt Của Em">` : '<b>Trường Tiếng Việt Của Em</b>'}
-      <h1>BẰNG KHEN</h1><p style="font-size:20px;font-weight:900;color:var(--green-d);margin:0">NHÀ THÁM HIỂM NHÍ VIỆT NAM</p>
-      <p>Trao tặng bạn</p><div class="nm">${esc(name || '……………………')}</div>
+      <h1>${T('BẰNG KHEN', 'CERTIFICATE')}</h1><p style="font-size:20px;font-weight:900;color:var(--green-d);margin:0">${T('NHÀ THÁM HIỂM NHÍ VIỆT NAM', 'YOUNG EXPLORER OF VIETNAM')}</p>
+      <p>${T('Trao tặng bạn', 'Awarded to')}</p><div class="nm">${esc(name || '……………………')}</div>
       <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap">
       <div class="mini">${miniMapStars()}</div>
-      <div style="max-width:420px;text-align:left"><p>Đã cùng Trâu Con đi trọn hành trình <b>${N_STOPS} trạm</b> dọc dải đất chữ S, từ <b>Cột cờ Lũng Cú</b> tới <b>Đất Mũi Cà Mau</b>, ghé thăm <b>quần đảo Hoàng Sa</b> và <b>quần đảo Trường Sa</b>, thu thập đủ <b>${N_STOPS} ngôi sao vàng</b>.</p>
-      <p style="font-size:15px;color:var(--ink-2)">Ngày ${today}</p></div></div>
+      <div style="max-width:420px;text-align:left"><p>${T(`Đã cùng Trâu Con đi trọn hành trình <b>${N_STOPS} trạm</b> dọc dải đất chữ S, từ <b>Cột cờ Lũng Cú</b> tới <b>Đất Mũi Cà Mau</b>, ghé thăm <b>quần đảo Hoàng Sa</b> và <b>quần đảo Trường Sa</b>, thu thập đủ <b>${N_STOPS} ngôi sao vàng</b>.`, `for travelling with Trâu Con through all <b>${N_STOPS} stops</b> of the S-shaped country, from <b>Lũng Cú Flag Tower</b> to <b>Cà Mau Cape</b>, visiting the <b>Hoàng Sa</b> and <b>Trường Sa</b> archipelagos and collecting all <b>${N_STOPS} gold stars</b>.`)}</p>
+      <p style="font-size:15px;color:var(--ink-2)">${T('Ngày', 'Date:')} ${today}</p></div></div>
       <div class="sig"><span>Trường Tiếng Việt Của Em · CVCEC</span>${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con">` : ''}</div>
       <div class="copyline">Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026</div></div>`;
   }
   function showCertificate() {
     const n = starCount();
     if (n < N_STOPS) {
-      modal(`<div class="welcome"><div class="emo" style="font-size:60px">🏅</div><h2 style="margin:6px 0">Bằng khen Nhà thám hiểm nhí</h2>
-        <p>Bạn đã có <b>${n}/${N_STOPS}</b> ngôi sao vàng. Thu thập đủ ${N_STOPS} ngôi sao để nhận bằng khen nhé!</p>
+      modal(`<div class="welcome"><div class="emo" style="font-size:60px">🏅</div><h2 style="margin:6px 0">${T('Bằng khen Nhà thám hiểm nhí', 'Young Explorer certificate')}</h2>
+        <p>${T(`Bạn đã có <b>${n}/${N_STOPS}</b> ngôi sao vàng. Thu thập đủ ${N_STOPS} ngôi sao để nhận bằng khen nhé!`, `You have <b>${n}/${N_STOPS}</b> gold stars. Collect all ${N_STOPS} stars to get your certificate!`)}</p>
         <div style="max-width:320px;margin:0 auto">${miniMapStars()}</div></div>`);
       return;
     }
-    const m = modal(`<h2>🏅 Bằng khen của bạn</h2><div class="field"><label for="certName">Tên ghi trên bằng khen</label><input id="certName" value="${esc(state.name)}" maxlength="40" placeholder="Ví dụ: Bảo An"></div>
-      <div id="certPrev">${certHTML(state.name)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="printBtn">🖨️ In / Lưu PDF</button></div>`, { wide: true, focus: false });
+    const m = modal(`<h2>${T('🏅 Bằng khen của bạn', '🏅 Your certificate')}</h2><div class="field"><label for="certName">${T('Tên ghi trên bằng khen', 'Name on the certificate')}</label><input id="certName" value="${esc(state.name)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
+      <div id="certPrev">${certHTML(state.name)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="printBtn">${T('🖨️ In / Lưu PDF', '🖨️ Print / Save PDF')}</button></div>`, { wide: true, focus: false });
     $('#certName', m).oninput = e => { state.name = e.target.value.trim(); save(); $('#certPrev', m).innerHTML = certHTML(state.name); };
     $('#printBtn', m).onclick = () => { $('#printArea').innerHTML = certHTML(state.name); document.body.classList.add('cert-print'); window.print(); setTimeout(() => document.body.classList.remove('cert-print'), 1500); };
   }
   function showFinale() {
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con">` : ''}<div class="emo" style="font-size:44px">🎉⭐🎉</div>
-      <h2 style="margin:6px 0">Hoan hô${state.name ? ' ' + esc(state.name) : ''}!</h2><p>Bạn đã đi trọn hành trình từ Lũng Cú tới Cà Mau và thu thập đủ ${N_STOPS} ngôi sao vàng. Cả dải đất chữ S và hai quần đảo Hoàng Sa, Trường Sa đều đã sáng rực!</p>
-      <button class="btn gold" id="finCert">🏅 Nhận bằng khen</button></div>`);
+      <h2 style="margin:6px 0">${T('Hoan hô', 'Hooray')}${state.name ? ' ' + esc(state.name) : ''}!</h2><p>${T(`Bạn đã đi trọn hành trình từ Lũng Cú tới Cà Mau và thu thập đủ ${N_STOPS} ngôi sao vàng. Cả dải đất chữ S và hai quần đảo Hoàng Sa, Trường Sa đều đã sáng rực!`, `You travelled all the way from Lũng Cú to Cà Mau and collected all ${N_STOPS} gold stars. The whole S-shaped country and the Hoàng Sa and Trường Sa archipelagos are shining bright!`)}</p>
+      <button class="btn gold" id="finCert">${T('🏅 Nhận bằng khen', '🏅 Get your certificate')}</button></div>`);
     Snd.star(); Voice.say(PH.finale);
     $('#finCert', m).onclick = () => { m.close(); showCertificate(); };
   }
@@ -1023,14 +1049,14 @@
     return c;
   }
   function showPostcard(s) {
-    const m = modal(`<h2>📮 Gửi bưu thiếp cho ông bà</h2>
-      <p>Đây là bưu thiếp từ <b>${esc(s.name)}</b>. Bạn có thể ghi âm một lời chào bằng tiếng Việt, rồi nhờ bố mẹ gửi cho ông bà qua Zalo, Messenger…</p>
-      <div class="field"><label for="pcName">Tên của bạn</label><input id="pcName" value="${esc(state.name)}" maxlength="40" placeholder="Ví dụ: Bảo An"></div>
-      <div id="pcWrap"></div>
-      <div class="card" style="margin-top:12px"><b>🎙️ Ghi âm lời chào</b><p style="margin:4px 0 10px;font-size:15px">Gợi ý: "Con chào ông bà! Hôm nay con đến ${esc(s.name)}."</p>
-      <div class="row" style="margin:0;align-items:center"><button class="btn peach sm" id="recBtn">⏺ Bắt đầu ghi âm</button><audio id="recAudio" controls class="hidden"></audio></div>
-      <p id="recNote" style="font-size:13px;color:var(--ink-2);margin:8px 0 0">Ghi âm chỉ nằm trên máy này, không được tải lên đâu cả. Bố mẹ tự chọn gửi cho ai.</p></div>
-      <div class="row" style="justify-content:center"><button class="btn" id="shareBtn">📤 Gửi bưu thiếp</button><button class="btn ghost sm" id="dlBtn">⬇️ Tải về máy</button></div>`, { focus: false });
+    const m = modal(`<h2>${T('📮 Gửi bưu thiếp cho ông bà', '📮 Send a postcard to your grandparents')}</h2>
+      <p>${T(`Đây là bưu thiếp từ <b>${esc(s.name)}</b>. Bạn có thể ghi âm một lời chào bằng tiếng Việt, rồi nhờ bố mẹ gửi cho ông bà qua Zalo, Messenger…`, `This is a postcard from <b lang="vi">${esc(s.name)}</b>, written in Vietnamese. You can record a greeting in Vietnamese, then ask a parent to send it to your grandparents by Zalo, Messenger…`)}</p>
+      <div class="field"><label for="pcName">${T('Tên của bạn', 'Your name')}</label><input id="pcName" value="${esc(state.name)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
+      <div id="pcWrap" lang="vi"></div>
+      <div class="card" style="margin-top:12px"><b>${T('🎙️ Ghi âm lời chào', '🎙️ Record a greeting')}</b><p style="margin:4px 0 10px;font-size:15px">${T('Gợi ý', 'Idea')}: <span lang="vi">"Con chào ông bà! Hôm nay con đến ${esc(s.name)}."</span></p>
+      <div class="row" style="margin:0;align-items:center"><button class="btn peach sm" id="recBtn">${T('⏺ Bắt đầu ghi âm', '⏺ Start recording')}</button><audio id="recAudio" controls class="hidden"></audio></div>
+      <p id="recNote" style="font-size:13px;color:var(--ink-2);margin:8px 0 0">${T('Ghi âm chỉ nằm trên máy này, không được tải lên đâu cả. Bố mẹ tự chọn gửi cho ai.', 'The recording stays on this device and is never uploaded. Parents choose who to send it to.')}</p></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="shareBtn">${T('📤 Gửi bưu thiếp', '📤 Send postcard')}</button><button class="btn ghost sm" id="dlBtn">${T('⬇️ Tải về máy', '⬇️ Save to device')}</button></div>`, { focus: false });
     let canvas, audioBlob = null, rec = null;
     const redraw = () => { canvas = drawPostcard(s); canvas.className = 'pc-canvas'; const w = $('#pcWrap', m); w.innerHTML = ''; w.appendChild(canvas); };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(redraw);
@@ -1039,8 +1065,8 @@
     const recFail = msg => { $('#recNote', m).innerHTML = '⚠️ ' + esc(msg); toast(msg, 4000); };
     recBtn.onclick = async () => {
       if (rec && rec.state === 'recording') { rec.stop(); return; }
-      if (!window.isSecureContext) return recFail('Ghi âm chỉ chạy trên trang có https (ví dụ https://vietnam.cvcec.org).');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return recFail('Trình duyệt hoặc khung xem này chưa cho phép ghi âm. Hãy mở trang vietnam.cvcec.org trên Chrome hoặc Safari.');
+      if (!window.isSecureContext) return recFail(T('Ghi âm chỉ chạy trên trang có https (ví dụ https://vietnam.cvcec.org).', 'Recording only works on an https page (for example https://vietnam.cvcec.org).'));
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return recFail(T('Trình duyệt hoặc khung xem này chưa cho phép ghi âm. Hãy mở trang vietnam.cvcec.org trên Chrome hoặc Safari.', 'This browser or frame does not allow recording. Please open vietnam.cvcec.org in Chrome or Safari.'));
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const chunks = []; rec = new MediaRecorder(stream);
@@ -1049,11 +1075,11 @@
           stream.getTracks().forEach(t => t.stop());
           audioBlob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
           const a = $('#recAudio', m); a.src = URL.createObjectURL(audioBlob); a.classList.remove('hidden');
-          recBtn.textContent = '⏺ Ghi âm lại';
+          recBtn.textContent = T('⏺ Ghi âm lại', '⏺ Record again');
         };
-        rec.start(); recBtn.textContent = '⏹ Dừng ghi âm';
+        rec.start(); recBtn.textContent = T('⏹ Dừng ghi âm', '⏹ Stop recording');
         setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 20000);
-      } catch (e) { recFail('Chưa mở được micro. Bố mẹ hãy bấm "Cho phép" (Allow) khi trình duyệt hỏi dùng micro nhé.'); }
+      } catch (e) { recFail(T('Chưa mở được micro. Bố mẹ hãy bấm "Cho phép" (Allow) khi trình duyệt hỏi dùng micro nhé.', 'Could not open the microphone. Please tap “Allow” when the browser asks to use the microphone.')); }
     };
     const files = () => new Promise(res => canvas.toBlob(b => {
       const out = [new File([b], `buu-thiep-${s.id}.png`, { type: 'image/png' })];
@@ -1066,9 +1092,9 @@
       const data = { files: fs, title: 'Bưu thiếp từ ' + s.name, text: 'Con chào ông bà! Bưu thiếp từ ' + s.name + ' – Trường Tiếng Việt Của Em' };
       try {
         if (navigator.canShare && navigator.canShare({ files: fs })) return await navigator.share(data);
-        if (navigator.canShare && navigator.canShare({ files: [fs[0]] })) { await navigator.share(Object.assign(data, { files: [fs[0]] })); if (fs[1]) toast('Lời chào ghi âm chưa gửi kèm được, hãy bấm "Tải về máy".'); return; }
+        if (navigator.canShare && navigator.canShare({ files: [fs[0]] })) { await navigator.share(Object.assign(data, { files: [fs[0]] })); if (fs[1]) toast(T('Lời chào ghi âm chưa gửi kèm được, hãy bấm "Tải về máy".', 'The recorded greeting could not be attached; please tap “Save to device”.')); return; }
       } catch (e) { if (e && e.name === 'AbortError') return; }
-      download(fs); toast('Đã tải bưu thiếp về máy. Bố mẹ có thể gửi qua Zalo, Messenger…');
+      download(fs); toast(T('Đã tải bưu thiếp về máy. Bố mẹ có thể gửi qua Zalo, Messenger…', 'The postcard is saved on this device. Parents can send it by Zalo, Messenger…'));
     };
     $('#dlBtn', m).onclick = async () => download(await files());
   }
@@ -1077,46 +1103,47 @@
   function voiceStatus() {
     const all = KP.allSpeech ? KP.allSpeech() : [];
     const have = all.filter(x => window.AUDIO_FILES && window.AUDIO_FILES[x.key]).length;
-    if (have) return `🗣️ Giọng Trâu Con đã có ${have}/${all.length} câu. Những câu chưa có sẽ đọc bằng giọng máy của thiết bị.`;
-    return Voice.hasVi ? '🗣️ Đang dùng giọng đọc máy tiếng Việt của thiết bị (tạm thời, sẽ thay bằng giọng Trâu Con).' : '🗣️ Thiết bị này chưa có giọng đọc tiếng Việt, nên có thể không nghe được lời đọc. Chữ vẫn hiện đầy đủ trên màn hình.';
+    if (have) return T(`🗣️ Giọng Trâu Con đã có ${have}/${all.length} câu. Những câu chưa có sẽ đọc bằng giọng máy của thiết bị.`, `🗣️ Trâu Con’s voice is ready for ${have}/${all.length} sentences. The rest are read by the device’s voice.`);
+    return Voice.hasVi ? T('🗣️ Đang dùng giọng đọc máy tiếng Việt của thiết bị (tạm thời, sẽ thay bằng giọng Trâu Con).', '🗣️ Using the device’s Vietnamese voice for now (it will be replaced by Trâu Con’s voice).') : T('🗣️ Thiết bị này chưa có giọng đọc tiếng Việt, nên có thể không nghe được lời đọc. Chữ vẫn hiện đầy đủ trên màn hình.', '🗣️ This device has no Vietnamese voice, so you may not hear the reading. All the text is still shown on screen.');
   }
   function showSettings() {
-    const m = modal(`<h2>⚙️ Cài đặt</h2>
-      <div class="field"><label for="setName">Tên của bé (ghi trên bưu thiếp và bằng khen)</label><input id="setName" value="${esc(state.name)}" maxlength="40"></div>
-      <div class="row"><button class="btn ${state.sound ? '' : 'ghost'} sm" id="sndBtn">${state.sound ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt'}</button><button class="btn ghost sm" id="testVoice">▶ Nghe thử giọng</button></div>
+    const amThanh = on => on ? T('🔊 Âm thanh: Bật', '🔊 Sound: On') : T('🔇 Âm thanh: Tắt', '🔇 Sound: Off');
+    const m = modal(`<h2>${T('⚙️ Cài đặt', '⚙️ Settings')}</h2>
+      <div class="field"><label for="setName">${T('Tên của bé (ghi trên bưu thiếp và bằng khen)', 'Learner’s name (shown on the postcard and certificate)')}</label><input id="setName" value="${esc(state.name)}" maxlength="40"></div>
+      <div class="row"><button class="btn ${state.sound ? '' : 'ghost'} sm" id="sndBtn">${amThanh(state.sound)}</button><button class="btn ghost sm" id="testVoice">${T('▶ Nghe thử giọng', '▶ Test the voice')}</button></div>
       <p style="font-size:15px;color:var(--ink-2)">${voiceStatus()}</p>
-      <p id="voiceCheck" style="font-size:14px;color:var(--ink-2);margin-top:-4px">${Voice.log.length ? 'Lần đọc gần đây: ' + Voice.log.slice(-5).map(x => `${x.n} ký tự ${(x.ms / 1000).toFixed(1)} giây (${x.by})`).join(' · ') : ''}</p>
-      <h3 style="margin:16px 0 4px">Dành cho bố mẹ / thầy cô</h3>
-      <div class="row"><button class="btn ghost sm" id="unlockAll">🔓 Mở khoá tất cả trạm</button><button class="btn ghost sm" id="resetAll">↺ Bắt đầu lại hành trình</button></div>
-      <p style="font-size:14px;color:var(--ink-2)">Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút "Mở khoá" để bé học tiếp.</p>
-      <p><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">← Về Trường Tiếng Việt Của Em</a> · <button type="button" class="linkbtn" id="termsBtn2" style="font-weight:700">Lưu ý về sử dụng tài liệu · Terms of use</button></p>`);
+      <p id="voiceCheck" style="font-size:14px;color:var(--ink-2);margin-top:-4px">${Voice.log.length ? T('Lần đọc gần đây: ', 'Recent readings: ') + Voice.log.slice(-5).map(x => T(`${x.n} ký tự ${(x.ms / 1000).toFixed(1)} giây (${x.by})`, `${x.n} characters ${(x.ms / 1000).toFixed(1)} s (${x.by})`)).join(' · ') : ''}</p>
+      <h3 style="margin:16px 0 4px">${T('Dành cho bố mẹ / thầy cô', 'For parents / teachers')}</h3>
+      <div class="row"><button class="btn ghost sm" id="unlockAll">${T('🔓 Mở khoá tất cả trạm', '🔓 Unlock all stops')}</button><button class="btn ghost sm" id="resetAll">${T('↺ Bắt đầu lại hành trình', '↺ Restart the journey')}</button></div>
+      <p style="font-size:14px;color:var(--ink-2)">${T('Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút "Mở khoá" để bé học tiếp.', 'Progress and gold stars are saved in this device’s browser. On a new device, parents can use “Unlock” to continue.')}</p>
+      <p><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a> · <button type="button" class="linkbtn" id="termsBtn2" style="font-weight:700">Lưu ý về sử dụng tài liệu · Terms of use</button></p>`);
     $('#termsBtn2', m).onclick = () => { m.close(); showTerms(); };
     $('#setName', m).oninput = e => { state.name = e.target.value.trim(); save(); };
-    $('#sndBtn', m).onclick = e => { state.sound = !state.sound; save(); if (!state.sound) Voice.stop(); e.target.textContent = state.sound ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt'; e.target.classList.toggle('ghost', !state.sound); };
+    $('#sndBtn', m).onclick = e => { state.sound = !state.sound; save(); if (!state.sound) Voice.stop(); e.target.textContent = amThanh(state.sound); e.target.classList.toggle('ghost', !state.sound); };
     $('#testVoice', m).onclick = () => {
       const out = $('#voiceCheck', m), v = Voice.vi;
       Voice.stat = { ok: 0, fail: 0, last: '' };
-      out.textContent = '… Đang thử đọc' + (v ? ' bằng giọng ' + v.name : '');
+      out.textContent = T('… Đang thử đọc', '… Testing the voice') + (v ? T(' bằng giọng ', ' with ') + v.name : '');
       Voice.say(PH.welcome, { onend: () => {
         out.textContent = Voice.stat.ok && !Voice.stat.fail
-          ? '✅ Máy đọc được' + (v ? ' (giọng ' + v.name + ')' : '') + '. Nếu vẫn không nghe thấy, hãy kiểm tra âm lượng của máy.'
+          ? T('✅ Máy đọc được', '✅ The device can read aloud') + (v ? ' (' + T('giọng ', 'voice ') + v.name + ')' : '') + T('. Nếu vẫn không nghe thấy, hãy kiểm tra âm lượng của máy.', '. If you still hear nothing, check the volume.')
           : Voice.stat.last === 'nostart'
-            ? '⚠️ Bộ đọc giọng của máy đang bị kẹt: máy nhận câu nhưng không đọc. Hãy thoát hẳn trình duyệt (trên Mac bấm ⌘Q) rồi mở lại; nếu vẫn vậy, hãy khởi động lại máy.'
-            : '⚠️ Máy chưa đọc được (mã lỗi: ' + (Voice.stat.last || 'không rõ') + '). Hãy mở trang trực tiếp bằng Chrome, Safari hoặc Edge, không mở trong khung xem trước.';
-        const lg = Voice.log.slice(-4).map(x => `${x.n} ký tự: ${(x.ms / 1000).toFixed(1)} giây (${x.by})`).join(' · ');
+            ? T('⚠️ Bộ đọc giọng của máy đang bị kẹt: máy nhận câu nhưng không đọc. Hãy thoát hẳn trình duyệt (trên Mac bấm ⌘Q) rồi mở lại; nếu vẫn vậy, hãy khởi động lại máy.', '⚠️ The speech engine is stuck: it accepts sentences but does not read. Quit the browser completely (⌘Q on a Mac) and open it again; if it still fails, restart the device.')
+            : T('⚠️ Máy chưa đọc được (mã lỗi: ', '⚠️ The device could not read (error code: ') + (Voice.stat.last || T('không rõ', 'unknown')) + T('). Hãy mở trang trực tiếp bằng Chrome, Safari hoặc Edge, không mở trong khung xem trước.', '). Open the page directly in Chrome, Safari or Edge, not in a preview frame.');
+        const lg = Voice.log.slice(-4).map(x => T(`${x.n} ký tự: ${(x.ms / 1000).toFixed(1)} giây (${x.by})`, `${x.n} characters: ${(x.ms / 1000).toFixed(1)} s (${x.by})`)).join(' · ');
         if (lg) out.textContent += ' [' + lg + ']';
       } });
     };
-    $('#unlockAll', m).onclick = () => { m.close(); parentGate(`Mở khoá tất cả ${N_STOPS} trạm? (Sao vàng vẫn phải tự học để nhận.)`, () => { state.manual = N_STOPS - 1; save(); renderMap(); toast('Đã mở khoá tất cả trạm'); }); };
-    $('#resetAll', m).onclick = () => { m.close(); parentGate('Xoá toàn bộ sao vàng và bắt đầu lại từ Cột cờ Lũng Cú?', () => { const nm = state.name; Object.assign(state, fresh(), { name: nm, seen: true }); save(); renderMap(); KP.centerOnCurrent(true); toast('Đã bắt đầu lại hành trình'); }); };
+    $('#unlockAll', m).onclick = () => { m.close(); parentGate(T(`Mở khoá tất cả ${N_STOPS} trạm? (Sao vàng vẫn phải tự học để nhận.)`, `Unlock all ${N_STOPS} stops? (Gold stars still have to be earned by learning.)`), () => { state.manual = N_STOPS - 1; save(); renderMap(); toast(T('Đã mở khoá tất cả trạm', 'All stops unlocked')); }); };
+    $('#resetAll', m).onclick = () => { m.close(); parentGate(T('Xoá toàn bộ sao vàng và bắt đầu lại từ Cột cờ Lũng Cú?', 'Delete all gold stars and start again from Lũng Cú Flag Tower?'), () => { const nm = state.name; Object.assign(state, fresh(), { name: nm, seen: true }); save(); renderMap(); KP.centerOnCurrent(true); toast(T('Đã bắt đầu lại hành trình', 'The journey has restarted')); }); };
   }
 
   function showWelcome() {
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con vẫy tay chào">` : ''}
-      <h2 style="margin:6px 0">Chào các bạn! Mình là Trâu Con.</h2>
-      <p>Cùng mình đi dọc dải đất hình chữ S qua ${N_STOPS} trạm – từ Cột cờ Lũng Cú ở địa đầu Tổ quốc tới Đất Mũi Cà Mau, ghé thăm cả quần đảo Hoàng Sa và Trường Sa. Mỗi trạm khám phá xong, các bạn nhận được một <b>ngôi sao vàng</b>!</p>
-      <div class="field" style="text-align:left"><label for="wName">Tên của bạn là gì? (không bắt buộc)</label><input id="wName" maxlength="40" placeholder="Ví dụ: Bảo An" value="${esc(state.name)}"></div>
-      <button class="btn gold" id="wGo">▶ Bắt đầu hành trình</button></div>`, { noX: true });
+      <h2 style="margin:6px 0">${T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.')}</h2>
+      <p>${T(`Cùng mình đi dọc dải đất hình chữ S qua ${N_STOPS} trạm – từ Cột cờ Lũng Cú ở địa đầu Tổ quốc tới Đất Mũi Cà Mau, ghé thăm cả quần đảo Hoàng Sa và Trường Sa. Mỗi trạm khám phá xong, các bạn nhận được một <b>ngôi sao vàng</b>!`, `Travel with me along the S-shaped country through ${N_STOPS} stops – from Lũng Cú Flag Tower at the northern tip to Cà Mau Cape, visiting the Hoàng Sa and Trường Sa archipelagos too. Each stop you explore earns you a <b>gold star</b>!`)}</p>
+      <div class="field" style="text-align:left"><label for="wName">${T('Tên của bạn là gì? (không bắt buộc)', 'What is your name? (optional)')}</label><input id="wName" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}" value="${esc(state.name)}"></div>
+      <button class="btn gold" id="wGo">${T('▶ Bắt đầu hành trình', '▶ Start the journey')}</button></div>`, { noX: true });
     $('#wGo', m).onclick = () => {
       state.name = $('#wName', m).value.trim(); state.seen = true; save(); m.close(); Snd.get();
       Voice.say(PH.welcome);
@@ -1128,7 +1155,7 @@
   /* ---------- Lưu ý về sử dụng tài liệu ---------- */
   const TERMS_MAIL = 'contact@cvcec.org';
   function showTerms() {
-    modal(`<div class="terms"><h2>Lưu ý về sử dụng tài liệu · Terms of use</h2>
+    modal(`<div class="terms${EN() ? ' en-truoc' : ''}"><h2>Lưu ý về sử dụng tài liệu · Terms of use</h2>
       <p>Các phim, tranh minh hoạ, bài học và bản ghi âm trên trang Khám phá Việt Nam được đăng tải để các bạn nhỏ học và xem trực tuyến, và có thể được dùng cho nghiên cứu về tiếng Việt như một ngoại ngữ. Các nhà nghiên cứu ngôn ngữ muốn tìm hiểu thêm xin liên hệ <a class="mail" href="mailto:${TERMS_MAIL}">${TERMS_MAIL}</a>.</p>
       <p>Trang hoàn toàn phi lợi nhuận. Tài liệu không được sử dụng vào mục đích thương mại, và không được sao chép, tải xuống hay chia sẻ lại dưới bất kỳ hình thức nào khi chưa có sự đồng ý bằng văn bản của CVCEC.</p>
       <h3 lang="en">English</h3>
@@ -1170,6 +1197,12 @@
     $('#badgeBtn').onclick = showBadges;
     $('#setBtn').onclick = showSettings;
     if ($('#termsBtn')) $('#termsBtn').onclick = showTerms;
+    /* Song ngữ: vẽ lại khi đổi ngôn ngữ (bản đồ, lời chào, chặng, màn trạm đang mở) */
+    if (KP.quetTinh) KP.quetTinh();
+    if (KP.theoNgonNgu) KP.theoNgonNgu(() => {
+      KP.quetTinh(); renderMap();
+      if (SV && $('#stopView')) { veDauTram(); goStep(SV.cur); }
+    });
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => applyZoom(mapZoom, true), 150); });
     const hm = location.hash.match(/^#tram-([\w-]+)/);
     const hi = hm ? STOPS.findIndex(s => s.id === hm[1]) : -1;

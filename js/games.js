@@ -8,6 +8,11 @@
   const KP = window.KP = window.KP || {};
   const G = KP.GAMES = {};
   const PH = KP.PH, NUM = PH.num;
+  /* Song ngữ: chữ HIỆN của lời nhắc/phản hồi qua KP.hien (English khi người học chọn English);
+     giọng Trâu Con vẫn đọc tiếng Việt; từ cần học giữ tiếng Việt. */
+  const T = (vi, en) => KP.T ? KP.T(vi, en) : vi;
+  const EN = () => !!(KP.en && KP.en());
+  const hien = t => KP.hien ? KP.hien(t) : t;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -76,23 +81,23 @@
 
   /* ---------- Lời nhắc của Trâu Con ---------- */
   function mkHead(root, api) {
-    const h = el('div', 'g-head', '<div class="say"></div>');
-    const b = el('button', 'speak-btn', '<span class="emo">🔊</span>'); b.type = 'button'; b.setAttribute('aria-label', 'Nghe lại');
+    const h = el('div', 'g-head', '<div class="say"></div>'); h.querySelector('.say').lang = EN() ? 'en' : 'vi';
+    const b = el('button', 'speak-btn', '<span class="emo">🔊</span>'); b.type = 'button'; b.setAttribute('aria-label', T('Nghe lại', 'Listen again'));
     h.appendChild(b); root.appendChild(h);
     let parts = null;
     b.onclick = () => { if (parts) api.say(parts); };
     return {
       /* text: chữ hiện ra · speak: các mảnh để đọc (false = không đọc) */
       set(text, speak) {
-        h.querySelector('.say').textContent = text;
+        h.querySelector('.say').textContent = hien(text);
         parts = speak === false ? null : (speak || [text]);
         if (parts) api.say(parts);
       }
     };
   }
   function mkMsg(root) {
-    const m = el('p', 'g-msg'); root.appendChild(m);
-    return { set(t, ok) { m.textContent = t || ''; m.className = 'g-msg ' + (ok === true ? 'ok' : ok === false ? 'no' : ''); } };
+    const m = el('p', 'g-msg'); m.lang = EN() ? 'en' : 'vi'; root.appendChild(m);
+    return { set(t, ok) { m.textContent = hien(t || ''); m.className = 'g-msg ' + (ok === true ? 'ok' : ok === false ? 'no' : ''); } };
   }
   function optButtons(box, options, onPick, two) {
     box.innerHTML = '';
@@ -212,11 +217,11 @@
       if (d === r.a) {
         lock = true; api.sfx.ok(); b.classList.add('right');
         needle.style.transform = `rotate(${ang[d]}deg)`;
-        const p = pick(PH.praise); M.set(`${p} ${PH.dir[d]}.`, true); api.say([p, PH.dir[d]]);
+        const p = pick(PH.praise); M.set(EN() ? `${hien(p)} ${KP.PE.dir[d]} (${PH.dir[d]}).` : `${p} ${PH.dir[d]}.`, true); api.say([p, PH.dir[d]]);
         k++;
         if (k < cfg.rounds.length) wait(api, 1700, round); else wait(api, 1300, () => api.done());
       } else {
-        api.sfx.no(); b.classList.add('wrong'); M.set(`${PH.thisIs} ${PH.dir[d].toLowerCase()}. ${PH.tryAgain}`, false); api.say([PH.thisIs, PH.dir[d], PH.tryAgain]);
+        api.sfx.no(); b.classList.add('wrong'); M.set(EN() ? `That is ${KP.PE.dir[d]} (${PH.dir[d]}). ${KP.PE.tryAgain}` : `${PH.thisIs} ${PH.dir[d].toLowerCase()}. ${PH.tryAgain}`, false); api.say([PH.thisIs, PH.dir[d], PH.tryAgain]);
       }
     });
     round();
@@ -241,7 +246,7 @@
     if (stage >= 4) s += '<rect x="132" y="82" width="36" height="36" rx="4" fill="#E58C8A"/>';
     if (stage >= 5) s += '<rect x="80" y="30" width="140" height="140" rx="10" fill="#2F7A35"/><path d="M80 75 h140 M80 125 h140 M125 30 v140 M175 30 v140" stroke="#F4E7C5" stroke-width="5"/>';
     if (stage >= 6) s += '<text x="150" y="26" text-anchor="middle" font-size="26" class="emo">♨️♨️♨️</text><text x="250" y="190" font-size="34" class="emo">🔥</text>';
-    if (stage === 0) s += '<text x="150" y="110" text-anchor="middle" font-size="18" font-weight="800" fill="#766E62">Chưa có gì cả…</text>';
+    if (stage === 0) s += '<text x="150" y="110" text-anchor="middle" font-size="18" font-weight="800" fill="#766E62">' + T('Chưa có gì cả…', 'Nothing here yet…') + '</text>';
     return s + '</svg>';
   }
   function towerVis(stage) {
@@ -250,7 +255,7 @@
     if (stage >= 2) s += '<rect x="108" y="100" width="84" height="78" fill="#B5552E"/><rect x="138" y="128" width="24" height="50" rx="10" fill="#5A2A14"/><rect x="116" y="112" width="12" height="40" fill="#9C4524"/><rect x="172" y="112" width="12" height="40" fill="#9C4524"/>';
     if (stage >= 3) s += '<path d="M104 102 L196 102 L184 80 L116 80Z" fill="#A04A28"/><path d="M118 80 L182 80 L172 60 L128 60Z" fill="#B5552E"/><path d="M130 60 L170 60 L162 44 L138 44Z" fill="#A04A28"/>';
     if (stage >= 4) s += '<path d="M140 44 L160 44 L150 18Z" fill="#C8673C"/><text x="200" y="40" font-size="26" class="emo">✨</text>';
-    if (stage === 0) s += '<text x="150" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#656057">Bãi đất trống…</text>';
+    if (stage === 0) s += '<text x="150" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#656057">' + T('Bãi đất trống…', 'An empty field…') + '</text>';
     return s + '</svg>';
   }
   function orderGame(root, items, api, opts) {
@@ -279,7 +284,7 @@
   }
   G.order = function (root, cfg, api) {
     const items = cfg.items;
-    const stepsVis = n => `<div class="stepcard"><div class="big emo">${n ? items[n - 1].i : '❔'}</div><b>${n ? esc(items[n - 1].t) : 'Bắt đầu nào!'}</b><div class="bar">${items.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>`;
+    const stepsVis = n => `<div class="stepcard"><div class="big emo">${n ? items[n - 1].i : '❔'}</div><b>${n ? `<span lang="vi">${esc(items[n - 1].t)}</span>` : T('Bắt đầu nào!', 'Let’s start!')}</b><div class="bar">${items.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>`;
     const vis = { rice: riceVis, banhchung: banhVis, tower: towerVis, steps: stepsVis }[cfg.visual] || stepsVis;
     orderGame(root, items, api, { vis, prompt: cfg.prompt || PH.orderWrong });
   };
@@ -298,7 +303,7 @@
       const lb = box.querySelector(`#mL [data-k="${L}"]`), rb = box.querySelector(`#mR [data-k="${R}"]`);
       if (L === R) {
         api.sfx.ok(); [lb, rb].forEach(b => { b.classList.remove('sel'); b.classList.add('matched'); b.disabled = true; });
-        const p = cfg.pairs[L]; M.set(`${pick(PH.praise)} ${PH.street} ${p.a} ${PH.sells} ${p.b}.`, true); api.say([PH.street + ' ' + p.a, PH.sells, p.b]);
+        const p = cfg.pairs[L]; M.set(EN() ? `${hien(pick(PH.praise))} ${PH.street} ${p.a} sells ${p.b}.` : `${pick(PH.praise)} ${PH.street} ${p.a} ${PH.sells} ${p.b}.`, true); api.say([PH.street + ' ' + p.a, PH.sells, p.b]);
         done++; if (done === cfg.pairs.length) wait(api, 1800, () => api.done());
       } else {
         api.sfx.no(); [lb, rb].forEach(b => { b.classList.remove('sel'); shake(b); setTimeout(() => b.classList.remove('wrong'), 450); });
@@ -307,12 +312,12 @@
       L = R = null;
     };
     KP.shuffle(cfg.pairs.map((p, k) => ({ p, k }))).forEach(({ p, k }) => {
-      const b = el('button', 'tile', `<span>${PH.street} ${esc(p.a)}</span>`); b.dataset.k = k; b.type = 'button';
+      const b = el('button', 'tile', `<span lang="vi">${PH.street} ${esc(p.a)}</span>`); b.dataset.k = k; b.type = 'button';
       b.onclick = () => { box.querySelectorAll('#mL .sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); L = k; api.say(PH.street + ' ' + p.a); check(); };
       box.querySelector('#mL').appendChild(b);
     });
     KP.shuffle(cfg.pairs.map((p, k) => ({ p, k }))).forEach(({ p, k }) => {
-      const b = el('button', 'tile', `${KP.icon(p.i)}<span>${esc(p.b)}</span>`); b.dataset.k = k; b.type = 'button';
+      const b = el('button', 'tile', `${KP.icon(p.i)}<span lang="vi">${esc(p.b)}</span>`); b.dataset.k = k; b.type = 'button';
       b.onclick = () => { box.querySelectorAll('#mR .sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); R = k; api.say(p.b); check(); };
       box.querySelector('#mR').appendChild(b);
     });
@@ -333,7 +338,7 @@
     let k = 0, busy = false;
     items.forEach((it, i) => {
       const cover = shell ? SHELL(i % 2 ? '#F6D2BE' : '#F9DFCF') : ROCK(i % 2 ? '#5C7E68' : '#6F8F7A', '#8DB59B');
-      const b = el('button', 'rock', `<span class="itm emo">${it.i}</span>${cover}`); b.type = 'button'; b.setAttribute('aria-label', shell ? 'Vỏ sò' : 'Hòn đảo');
+      const b = el('button', 'rock', `<span class="itm emo">${it.i}</span>${cover}`); b.type = 'button'; b.setAttribute('aria-label', shell ? T('Vỏ sò', 'Shell') : T('Hòn đảo', 'Island'));
       b.onclick = () => {
         if (busy || b.classList.contains('found')) return;
         b.classList.add('up');
@@ -342,7 +347,7 @@
           k++;
           wait(api, 1500, () => { busy = false; if (k < targets.length) ask(); else api.done(); });
         } else {
-          busy = true; api.sfx.pop(); M.set(`${PH.thisIs} ${it.w}.`, false); api.say([PH.thisIs, it.w]);
+          busy = true; api.sfx.pop(); M.set(EN() ? `This is: ${it.w}.` : `${PH.thisIs} ${it.w}.`, false); api.say([PH.thisIs, it.w]);
           wait(api, 1400, () => { b.classList.remove('up'); busy = false; });
         }
       };
@@ -410,7 +415,7 @@
           const p = pick(PH.praise);
           api.sfx.ok(); b.classList.add('found'); M.set(`${p} ${PH.foundIt}`, true); api.say([p, PH.thisIs, it.w]);
           k++; if (k < targets.length) wait(api, 1400, ask); else wait(api, 1400, () => { box.querySelector('.dark').style.opacity = '.25'; api.done(); });
-        } else { api.sfx.pop(); M.set(`${PH.thisIs} ${it.w}.`, false); api.say([PH.thisIs, it.w]); }
+        } else { api.sfx.pop(); M.set(EN() ? `This is: ${it.w}.` : `${PH.thisIs} ${it.w}.`, false); api.say([PH.thisIs, it.w]); }
       };
       box.appendChild(b);
     });
@@ -433,7 +438,7 @@
     st.innerHTML = `<svg viewBox="0 0 320 230" style="display:block;width:100%;max-height:60vh;margin:0 auto;background:linear-gradient(#9ED8F0,#F4F0EA)">
       <g id="rays" opacity="0" style="transition:opacity .8s"><path d="M270 40 L150 130 M270 40 L120 170 M270 40 L190 190" stroke="#FFE27A" stroke-width="10" opacity=".6"/></g>
       <g id="sunBtn" style="cursor:pointer"><circle cx="270" cy="40" r="30" fill="#FFC94A"/><circle cx="270" cy="40" r="20" fill="#FFE27A"/>
-        <text x="270" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#8A5A00">Chạm vào</text><text x="270" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#8A5A00">mặt trời</text></g>
+        <text x="270" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#8A5A00">${T('Chạm vào', 'Tap the')}</text><text x="270" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#8A5A00">${T('mặt trời', 'sun')}</text></g>
       <g transform="translate(20 0)">
         <path d="M140 30 L250 190 Q140 222 30 190Z" fill="#EAD9A6" stroke="#C9A65E" stroke-width="3"/>
         <g id="hidden" opacity="0" style="transition:opacity 1.2s">
@@ -454,7 +459,7 @@
     const phase2 = () => {
       if (p2) return; p2 = true;
       const box = el('div', 'card'); box.style.marginTop = '12px';
-      box.innerHTML = '<b style="font-size:18px">Xếp lại câu ca dao trên nón:</b><div class="slots" style="margin-top:10px"></div><div class="tiles"></div>';
+      box.innerHTML = '<b style="font-size:18px">' + T('Xếp lại câu ca dao trên nón:', 'Put the folk verse on the hat back in order:') + '</b><div class="slots" style="margin-top:10px"></div><div class="tiles"></div>';
       root.insertBefore(box, root.querySelector('.g-msg'));
       H.set(PH.verseHint);
       const slots = box.querySelector('.slots'), tiles = box.querySelector('.tiles');
@@ -489,7 +494,7 @@
     const order = KP.shuffle(cfg.colors);
     let k = 0;
     KP.shuffle(cfg.colors).forEach((c, i) => {
-      const b = el('button', 'lantern dim', LANTERN(c.c)); b.type = 'button'; b.style.marginTop = (18 + (i % 3) * 22) + 'px'; b.setAttribute('aria-label', 'Đèn lồng ' + c.w);
+      const b = el('button', 'lantern dim', LANTERN(c.c)); b.type = 'button'; b.style.marginTop = (18 + (i % 3) * 22) + 'px'; b.setAttribute('aria-label', T('Đèn lồng ', 'Lantern: ') + c.w);
       b.onclick = () => {
         if (b.classList.contains('lit')) return;
         if (c === order[k]) {
@@ -517,7 +522,7 @@
     box.style.background = turtles ? 'linear-gradient(#5FB3D0 0 34%, #F1DFB5 34%)' : 'linear-gradient(#BFE6F5 0 30%, #5FB3D0 30% 78%, #F1DFB5 78%)';
     box.innerHTML = turtles ? '<span class="emo" style="position:absolute;right:4%;top:40%;font-size:44px">🌴</span><span class="emo" style="position:absolute;left:46%;top:6%;font-size:30px;opacity:.7">🌊</span>'
       : '<span class="emo" style="position:absolute;right:6%;top:6%;font-size:36px">🌋</span><span class="emo" style="position:absolute;left:6%;top:4%;font-size:30px">☀️</span>';
-    capEl.textContent = turtles ? PH.turtlesHint : PH.boatsHint;
+    capEl.textContent = hien(turtles ? PH.turtlesHint : PH.boatsHint);
     H.set(turtles ? PH.turtlesHint : PH.boatsHint);
     let n = 0;
     list.forEach((it, i) => {
@@ -531,11 +536,11 @@
         api.sfx.pop();
         if (turtles) {
           b.style.transform = 'translate(-50%,-50%) translateY(-' + (box.clientHeight * (y - 14) / 100) + 'px) rotate(90deg) scale(.7)'; b.style.opacity = '0';
-          capEl.textContent = `${cap(NUM[n])} ${PH.turtleHome}`; api.say([NUM[n], PH.turtleHome]);
+          capEl.textContent = EN() ? `${n} ${n === 1 ? 'turtle is' : 'turtles are'} back in the sea!` : `${cap(NUM[n])} ${PH.turtleHome}`; api.say([NUM[n], PH.turtleHome]);
           if (n === list.length) wait(api, 1800, () => api.done());
         } else {
           b.style.transform = 'translate(-50%,-50%) translate(' + (box.clientWidth * .25) + 'px,-' + (box.clientHeight * .5) + 'px) scale(.4)'; b.style.opacity = '0';
-          capEl.textContent = it.t;
+          capEl.textContent = it.t; capEl.lang = 'vi';
           if (n === list.length) api.say(it.t, { onend: () => wait(api, 400, () => api.done()) });
           else api.say(it.t);
         }
@@ -590,8 +595,9 @@
         const [han, viet] = cfg.meaning[i];
         const others = ['xanh', 'đỏ', 'nước', 'núi', 'trắng'].filter(x => x !== viet);
         const q = `"${han}" ${PH.meaningQ}`;
-        box.innerHTML = `<div class="card"><div class="quiz-q">"${esc(han)}" trong "Hoàng Sa" ${esc(PH.meaningQ)}</div><div class="ob"></div></div>`;
+        box.innerHTML = `<div class="card"><div class="quiz-q" lang="vi">"${esc(han)}" trong "Hoàng Sa" ${esc(PH.meaningQ)}</div><div class="ob" lang="vi"></div></div>`;
         H.set(q, [q]);
+        if (EN()) root.querySelector('.g-head .say').textContent = `What does “${han}” in “Hoàng Sa” mean?`;
         optButtons(box.querySelector('.ob'), [viet].concat(KP.shuffle(others).slice(0, 2)), (v, b) => {
           if (v === viet) {
             api.sfx.ok(); b.classList.add('right'); api.say(`${han} ${PH.meaningIs} ${viet}.`);
@@ -632,14 +638,14 @@
         if (v === NUM[r.n]) {
           const p = pick(PH.praise);
           api.sfx.ok(); b.classList.add('right'); opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
-          M.set(`${p} ${PH.countIs} ${NUM[r.n]}.`, true); api.say([p, PH.countIs, NUM[r.n]]);
+          M.set(EN() ? `${hien(p)} There are ${r.n} (${NUM[r.n]}).` : `${p} ${PH.countIs} ${NUM[r.n]}.`, true); api.say([p, PH.countIs, NUM[r.n]]);
           k++; if (k < cfg.rounds.length) wait(api, 1800, round); else wait(api, 1600, () => api.done());
         } else { api.sfx.no(); b.classList.add('wrong'); b.disabled = true; M.set(PH.tryAgain, false); api.say(PH.tryAgain); }
       });
     };
     if (cfg.sunrise) {
       box.style.background = 'linear-gradient(#5B6EA8 0 45%, #2F6F96 45%)';
-      box.innerHTML = `<button class="it" id="sun" aria-label="Mặt trời" style="left:50%;top:50%;font-size:72px;transition:top 1.4s ease-out">🌞</button>`;
+      box.innerHTML = `<button class="it" id="sun" aria-label="${T('Mặt trời', 'Sun')}" style="left:50%;top:50%;font-size:72px;transition:top 1.4s ease-out">🌞</button>`;
       H.set(PH.sunrise);
       box.querySelector('#sun').onclick = function () {
         this.onclick = null; api.sfx.star(); this.style.top = '20%';
@@ -693,7 +699,7 @@
     let si = 0;
     const one = () => {
       const words = cfg.sentences[si];
-      right.innerHTML = `<div class="card" style="background:#FFFBEF"><b>${cfg.visual === 'vanmieu' ? '📜 Câu' : '✉️ Lá thư'} ${si + 1}</b><div class="slots" style="margin-top:8px"></div><div class="tiles"></div></div>`;
+      right.innerHTML = `<div class="card" style="background:#FFFBEF"><b>${cfg.visual === 'vanmieu' ? T('📜 Câu', '📜 Sentence') : T('✉️ Lá thư', '✉️ Letter')} ${si + 1}</b><div class="slots" style="margin-top:8px"></div><div class="tiles"></div></div>`;
       H.set(PH.sentenceHint);
       const slots = right.querySelector('.slots'), tiles = right.querySelector('.tiles');
       let k = 0;
@@ -730,9 +736,9 @@
     const freqs = [196, 247, 294, 349], tints = ['#D9A43A', '#C98E25', '#E2B84A', '#B97A1E'];
     const gongs = freqs.map((f, i) => {
       const b = el('button', 'gong', `<svg viewBox="0 0 64 70"><path d="M14 6 Q32 -2 50 6" fill="none" stroke="#3A2A1A" stroke-width="3"/><circle cx="32" cy="38" r="28" fill="${tints[i]}" stroke="#6B4A1A" stroke-width="3"/><circle cx="32" cy="38" r="18" fill="#EFC86A" opacity=".6"/><circle cx="32" cy="38" r="9" fill="${tints[i]}" stroke="#6B4A1A" stroke-width="2"/></svg>`);
-      b.type = 'button'; b.setAttribute('aria-label', 'Chiêng số ' + (i + 1)); row.appendChild(b); return b;
+      b.type = 'button'; b.setAttribute('aria-label', T('Chiêng số ', 'Gong ') + (i + 1)); row.appendChild(b); return b;
     });
-    const again = el('button', 'btn ghost sm', '↻ Nghe lại'); ctr.appendChild(again);
+    const again = el('button', 'btn ghost sm', T('↻ Nghe lại', '↻ Listen again')); ctr.appendChild(again);
     let lvl = 0, seq = [], pos = 0, playing = true;
     const flash = i => { api.sfx.gong(freqs[i]); gongs[i].classList.add('lit'); setTimeout(() => gongs[i].classList.remove('lit'), 420); };
     const play = () => {
@@ -813,11 +819,11 @@
     const draw = () => {
       const it = cfg.items[k];
       const total = paid.reduce((a, b) => a + b, 0);
-      card.innerHTML = `<div class="price-card">${KP.icon(it.i)}<div><b style="font-size:20px">${esc(it.w)}</b><div class="price-tag">${fmt(it.price)} đồng</div></div></div>
-        <div class="tray" aria-label="Tiền đã đưa">${paid.length ? paid.map((b, i) => `<button class="bill mini" data-i="${i}" style="background:${BILL[b]}">${fmt(b)}<small>đồng</small></button>`).join('') : '<span style="color:#A39C90;font-weight:800">Chạm vào tờ tiền bên dưới để trả</span>'}</div>
-        <p style="text-align:center;font-weight:900;font-size:19px;margin:0 0 10px">Bạn đưa: ${fmt(total)} đồng</p>
+      card.innerHTML = `<div class="price-card">${KP.icon(it.i)}<div><b style="font-size:20px" lang="vi">${esc(it.w)}</b><div class="price-tag">${fmt(it.price)} đồng</div></div></div>
+        <div class="tray" aria-label="${T('Tiền đã đưa', 'Money given')}">${paid.length ? paid.map((b, i) => `<button class="bill mini" data-i="${i}" style="background:${BILL[b]}">${fmt(b)}<small>đồng</small></button>`).join('') : `<span style="color:#A39C90;font-weight:800">${T('Chạm vào tờ tiền bên dưới để trả', 'Tap the notes below to pay')}</span>`}</div>
+        <p style="text-align:center;font-weight:900;font-size:19px;margin:0 0 10px">${T('Bạn đưa', 'You give')}: ${fmt(total)} đồng</p>
         <div class="bills">${cfg.bills.map(b => `<button class="bill" data-b="${b}" style="background:${BILL[b]}">${fmt(b)}<small>đồng</small></button>`).join('')}</div>
-        <div class="row" style="justify-content:center;margin-top:14px"><button class="btn sm" id="payBtn">💵 Trả tiền</button><button class="btn ghost sm" id="clrBtn">↺ Làm lại</button></div>`;
+        <div class="row" style="justify-content:center;margin-top:14px"><button class="btn sm" id="payBtn">${T('💵 Trả tiền', '💵 Pay')}</button><button class="btn ghost sm" id="clrBtn">${T('↺ Làm lại', '↺ Start over')}</button></div>`;
       card.querySelectorAll('.bills .bill').forEach(b => b.onclick = () => { paid.push(+b.dataset.b); api.sfx.pop(); api.say(KP.priceWords(+b.dataset.b)); draw(); });
       card.querySelectorAll('.tray .bill').forEach(b => b.onclick = () => { paid.splice(+b.dataset.i, 1); draw(); });
       card.querySelector('#clrBtn').onclick = () => { paid = []; draw(); };
@@ -831,7 +837,8 @@
         else { api.sfx.no(); M.set(`${PH.payLess} Còn thiếu ${fmt(it.price - total)} đồng.`, false); api.say(PH.payLess); }
       };
     };
-    const ask = () => { const it = cfg.items[k]; H.set(`${cap(it.w)} ${PH.price} ${fmt(it.price)} đồng (${k + 1}/${cfg.items.length})`, [it.w, PH.price, KP.priceWords(it.price), PH.payNow]); };
+    const ask = () => { const it = cfg.items[k]; H.set(`${cap(it.w)} ${PH.price} ${fmt(it.price)} đồng (${k + 1}/${cfg.items.length})`, [it.w, PH.price, KP.priceWords(it.price), PH.payNow]);
+      if (EN()) root.querySelector('.g-head .say').textContent = `${cap(it.w)} costs ${fmt(it.price)} đồng. ${KP.PE.payNow} (${k + 1}/${cfg.items.length})`; };
     draw(); ask();
   };
 
@@ -846,7 +853,7 @@
     const asks = KP.shuffle(cfg.items).slice(0, cfg.ask || 4);
     let k = 0, lock = false;
     KP.shuffle(cfg.items).forEach(it => {
-      const b = el('button', 'ghe', GHE + `<span class="fruit emo">${it.i}</span>`); b.type = 'button'; b.setAttribute('aria-label', 'Ghe bán ' + it.w);
+      const b = el('button', 'ghe', GHE + `<span class="fruit emo">${it.i}</span>`); b.type = 'button'; b.setAttribute('aria-label', T('Ghe bán ', 'Boat selling ') + it.w);
       b.onclick = () => {
         if (lock) return;
         if (it === asks[k]) {
@@ -877,12 +884,12 @@
     const n = cfg.count || 6;
     let planted = 0;
     for (let i = 0; i < n; i++) {
-      const s = el('button', 'spot'); s.type = 'button'; s.setAttribute('aria-label', 'Chỗ trồng cây');
+      const s = el('button', 'spot'); s.type = 'button'; s.setAttribute('aria-label', T('Chỗ trồng cây', 'Planting spot'));
       s.style.left = (10 + i * (64 / (n - 1))) + '%'; s.style.top = (66 + (i % 2) * 18) + '%';
       s.onclick = () => {
         if (s.classList.contains('planted')) return;
         s.classList.add('planted'); s.innerHTML = DUOC; planted++; api.sfx.pop();
-        M.set(`${cap(NUM[planted])} ${PH.plantOne}`, true); api.say([NUM[planted], PH.plantOne]);
+        M.set(EN() ? `${planted} mangrove tree${planted === 1 ? '' : 's'}!` : `${cap(NUM[planted])} ${PH.plantOne}`, true); api.say([NUM[planted], PH.plantOne]);
         if (planted === n) wait(api, 1300, flagStep);
       };
       box.appendChild(s);
@@ -890,7 +897,7 @@
     const flagStep = () => {
       H.set(PH.plantFlag);
       const f = el('button', 'spot'); f.type = 'button'; f.style.left = '88%'; f.style.top = '62%'; f.style.borderColor = '#F7C531'; f.style.animation = 'pulse2 1s infinite';
-      f.setAttribute('aria-label', 'Cắm cờ ở mũi đất');
+      f.setAttribute('aria-label', T('Cắm cờ ở mũi đất', 'Plant the flag at the tip of the land'));
       f.innerHTML = '<span class="emo" style="font-size:26px">📍</span>';
       f.onclick = () => {
         f.onclick = null; f.classList.add('planted'); f.style.animation = 'none';
