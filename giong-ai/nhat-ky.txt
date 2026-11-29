@@ -18,3 +18,14 @@ Lô 9 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 1.00  Dòng sông trong xanh.  |  dòng sông trong xanh
 1.00  Cơm cháy Ninh Bình  |  Cơm cháy Ninh Bình
 0.89  Lớp cơm vàng giòn dưới đáy nồi được phơi khô, rán giòn rụm, ăn kèm nước sốt thơm ngon.  |  Lốc cơm vàng giòn dưới đáy nồi, được phơi khô, rán giòn rụng, ăn kèm nước sốt thơm ngon.
+Lô 20 câu bị cắt lệch (ví dụ: Đò đã qua hết các hang động Tràng An!) – chia đôi để đọc lại
+1.00  Quần thể danh thắng Tràng An là di sản thế giới "kép" – được UNESCO công nhận cả về văn hoá lẫn thiên nhiên.  |  Quần thể danh thắng Tràng An là di sản thế giới kép, được UNESCO công nhận cả về văn hóa, lẫn thiên nhiên.
+0.78  Ở Tràng An, khách đi tham quan bằng gì?  |  Ở Chàng An, khách đi thăm quan bằng gì?
+1.00  Máy bay  |  Máy bay!
+0.00  Tàu hoả  |  đậu hòa
+0.00  Thuyền  |  Tuyền
+0.92  Ở Tràng An, khách ngồi thuyền đi qua sông và hang động.  |  Ở Chàng An, khách ngồi thuyền đi qua sông và hang động.
+0.90  Món đặc sản giòn rụm của Ninh Bình là gì?  |  Món đặc sản giòn rụng của Ninh Bình là gì?
+1.00  Cơm cháy  |  Cơm cháy
+0.00  Phở  |  Phô
+1.00  Bánh xèo  |  Bánh xèo
