@@ -18,3 +18,15 @@ Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.60  Cổng thành có mái vòm.  |  cùng thành có máy vòm.
 1.00  Nhà vua cho xây thành.  |  Nhà vua cho xây thành
 1.00  Nem chua Thanh Hoá  |  Nem chua thanh hóa
+Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 20 câu có đoạn cắt hỏng (đá: đoạn quá ngắn) – chia đôi để đọc lại
+0.89  Nem chua gói trong lá chuối, có vị chua chua, là món quà quê nổi tiếng của Thanh Hoá.  |  Nêm chua gói trong lá chuối, có vị chua chua, là món quả quê nổi tiếng của Thanh Hóa
+1.00  Thành nhà Hồ đã được UNESCO công nhận là di sản văn hoá thế giới năm 2011.  |  thành nhà hồ đã được UNESCO công nhận là di sản văn hóa thế giới năm 2011.
+0.86  Thành nhà Hồ được xây bằng gì?  |  thành nhà hồ được xây bằng dí.
+1.00  Những phiến đá lớn  |  những phiến đá lớn.
+1.00  Gỗ và lá  |  gỗ và lá
+1.00  Thành nhà Hồ được xây bằng những phiến đá rất lớn.  |  thành nhà hồ được xây bằng những phiến đá rất lớn.
+1.00  Thành nhà Hồ được xây trong khoảng bao lâu?  |  thành nhà hồ được xây trong khoảng bao lâu?
+1.00  Ba trăm năm  |  Ba trăm năm
+0.50  Ba tháng  |  Ba thẳng
+0.00  Một ngày  |  bụt ngay.
