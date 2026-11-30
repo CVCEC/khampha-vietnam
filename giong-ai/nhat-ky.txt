@@ -50,3 +50,18 @@ Lô 4 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 0.00  tường  |  TƯƠNG
 0.00  tưởng  |  TƯƠNG
 0.00  tượng  |  Được
+0.90  Trâu Con đi tàu hoả Thống Nhất vào miền Trung, rồi ngồi thuyền trên sông Son để vào động Phong Nha.  |  Châu Con đi tàu hỏa thống nhất vào miền Trung, rồi ngồi thuyền trên sông Son để vào động phong nhà.
+1.00  Các bạn ơi, mình đang ở trong hang động Phong Nha!  |  Các bạn ơi! Mình đang ở trong hang động phong nha!
+1.00  Trong hang có những nhũ đá lấp lánh đủ hình thù.  |  Trong hang có những nhũ đá lấp lánh đủ hình thù.
+0.95  Gần đây còn có hang Sơn Đoòng – được xem là hang động tự nhiên lớn nhất thế giới đấy!  |  Gần đây còn có hang sơn đòn, được xem là hang động tự nhiên lớn nhất thế giới đấy
+0.94  Phong Nha – Kẻ Bàng có nhiều hang động đẹp, là di sản thiên nhiên thế giới.  |  Phong Nha, kẻ bằng, có nhiều hang động đẹp, là di sản thiên nhiên thế giới.
+0.93  Hang Sơn Đoòng được xem là hang động tự nhiên lớn nhất thế giới.  |  Hang Sơn Đòn được xem là hang động tự nhiên lớn nhất thế giới.
+0.91  Muốn vào động Phong Nha, ta đi thuyền trên sông Son.  |  Muốn vào động phong nhà, ta đi thuyền trên sông Son
+0.62  Trong hang có dơi, chúng ngủ treo ngược.  |  Trong hàng cáo rơi, chúng ngủ treo ngược.
+0.93  Hôm nay, mình đưa các bạn đến Phong Nha – Kẻ Bàng ở tỉnh Quảng Trị.  |  Hôm nay mình đưa các bạn đến Phong Nha, Kẻ Bàng ở tỉnh Quảng Chị.
+1.00  nhũ đá  |  nhũ đá
+0.00  con dơi  |  Còn Rồi
+0.50  đèn pin  |  Đền pin
+1.00  Hang động rất rộng và tối.  |  hang động rất rộng và tối.
+0.83  Nhũ đá lấp lánh trong hang.  |  Nhũ đá lấp lảnh trong hang
+0.80  Con dơi ngủ treo ngược.  |  Con rơi ngủ treo ngược.
