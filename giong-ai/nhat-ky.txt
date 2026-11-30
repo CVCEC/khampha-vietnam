@@ -83,3 +83,22 @@ Lô 4 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 0.95  Trong hang tối lắm! Kéo đèn pin để soi, rồi chạm vào đồ vật Trâu Con nhờ tìm nhé.  |  Trong hang tối lắm, kéo đèn pin để soi, rồi chạm vào đồ vật châu con nhờ tìm nhé.
 1.00  Bạn đã soi sáng cả hang động!  |  Bạn đã soi sáng cả hang động
 1.00  giọt nước  |  Giọt nước
+Lô 18 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.93  Trâu Con tiếp tục đi tàu hoả Thống Nhất dọc miền Trung để tới Huế.  |  Châu Con tiếp tục đi tàu hỏa thống nhất dọc miền Trung để tới Huế
+1.00  Mình tới Huế rồi!  |  Mình tới Huế rồi!
+1.00  Huế từng là kinh đô của triều Nguyễn.  |  Huế từng là kinh đô của Triều Nguyễn.
+1.00  Dòng sông Hương hiền hoà chảy qua thành phố, bên bờ có chùa Thiên Mụ với ngọn tháp bảy tầng.  |  dòng sông hương hiền hòa chảy qua thành phố, bên bờ có chùa thiên mụ với ngọn tháp 7 tầng.
+0.81  Các cô gái Huế đội nón bài thơ – nón lá có giấu thơ bên trong đấy!  |  Các cô gái Hủy đội nón bảy thơ, nón lá có dấu thơ bên trong đấy.
+1.00  Sông Hương chảy qua thành phố Huế.  |  sông Hương chảy qua thành phố Huế.
+0.89  Người Huế nói "mô" là "đâu", "răng" là "sao".  |  Người Huế nói mưu là đâu, răng là sao
+0.92  Nón bài thơ có hình và chữ giấu giữa các lớp lá.  |  Nón bài thơ có hình và chữ dấu giữa các lớp lá.
+0.90  Hôm nay, mình đưa các bạn đến Cố đô Huế.  |  Hôm nay mình đưa các bạn đến Cú Đô Huế.
+1.00  nón bài thơ  |  Nón bài thơ
+0.00  ngọn tháp  |  ngọt táp
+1.00  cơn mưa  |  Cơn mưa
+1.00  Cô gái đội nón bài thơ.  |  Cô gái đội nón bài thơ
+1.00  Dòng sông Hương hiền hoà.  |  dòng sông hương hiền hòa.
+1.00  Ngọn tháp có bảy tầng.  |  ngọn tháp có 7 tầng
+0.80  Huế có nhiều cơn mưa.  |  Hủy có nhiều cơn mưa
+0.67  Bún bò Huế  |  Bún bò hủy
+0.95  Bún bò Huế có sợi bún to, nước dùng thơm mùi sả, hơi cay – món ăn nổi tiếng khắp nơi.  |  Bún bò Huế có sợi bún to, nước dùng thơm mùi xà, hơi cay, món ăn nổi tiếng khắp nơi
