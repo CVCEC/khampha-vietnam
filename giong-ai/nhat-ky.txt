@@ -65,3 +65,21 @@ Lô 4 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 1.00  Hang động rất rộng và tối.  |  hang động rất rộng và tối.
 0.83  Nhũ đá lấp lánh trong hang.  |  Nhũ đá lấp lảnh trong hang
 0.80  Con dơi ngủ treo ngược.  |  Con rơi ngủ treo ngược.
+1.00  Em bật đèn pin để soi đường.  |  Em bật đèn pin để soi đường
+0.00  Cháo canh  |  chảo gánh
+1.00  Cháo canh là món ăn sáng quen thuộc của vùng đất Quảng Bình xưa, sợi bánh dai, nước dùng ngọt thơm.  |  Cháo canh là món ăn sáng quen thuộc của vùng đất Quảng Bình xưa, sợi bánh dai, nước dùng ngọt thơm.
+0.89  Vườn quốc gia Phong Nha – Kẻ Bàng được UNESCO công nhận là di sản thiên nhiên thế giới.  |  Vườn quốc gia phong nhà kẻ bằng được UNESCO công nhận là di sản thiên nhiên thế giới.
+0.40  Hang Sơn Đoòng nổi tiếng vì điều gì?  |  Hàng Sơn Đồng, nổi tiếng video di
+1.00  Có nhiều tuyết  |  Có nhiều tuyết
+1.00  Rất lớn, một trong những hang lớn nhất thế giới  |  Rất lớn, một trong những hang lớn nhất thế giới.
+0.33  Có tháp cao  |  Của thấp cao
+0.89  Muốn vào động Phong Nha, ta đi bằng gì?  |  Muốn vào động phong nhà, ta đi bằng gì?
+1.00  Xe đạp  |  Xe đạp
+0.00  Cáp treo  |  
+0.82  Ta ngồi thuyền trên sông Son để vào động Phong Nha.  |  Tăng ngũi thuyền trên sông Son để vào động phong nha
+1.00  Con vật nào hay ngủ treo ngược trong hang?  |  Con vật nào hay ngủ treo ngược trong hang?
+1.00  Con mèo  |  con mèo
+0.89  Con dơi sống trong hang và ngủ treo ngược.  |  con rơi sống trong hang và ngủ treo ngược.
+0.95  Trong hang tối lắm! Kéo đèn pin để soi, rồi chạm vào đồ vật Trâu Con nhờ tìm nhé.  |  Trong hang tối lắm, kéo đèn pin để soi, rồi chạm vào đồ vật châu con nhờ tìm nhé.
+1.00  Bạn đã soi sáng cả hang động!  |  Bạn đã soi sáng cả hang động
+1.00  giọt nước  |  Giọt nước
