@@ -1214,7 +1214,7 @@
     const hm = location.hash.match(/^#tram-([\w-]+)/);
     const hi = hm ? STOPS.findIndex(s => s.id === hm[1]) : -1;
     if (hi >= 0) { if (isUnlocked(hi)) openStop(hi); else lockedInfo(hi); }
-    // Bỏ hộp chào hỏi tên (16-11-2026): Tổng quan và Hướng dẫn đã ở đầu trang, tên không cần thu thập ở đây
+    // Bỏ hộp chào hỏi tên (16-11-2026): tên không cần thu thập. Tổng quan và Hướng dẫn ở Sổ tay hướng dẫn của cổng (30-11-2026)
     else if (!state.seen) { state.seen = true; save(); setTimeout(() => KP.centerOnCurrent(false, true), 50); }
     else setTimeout(() => KP.centerOnCurrent(false, true), 50);
   }
