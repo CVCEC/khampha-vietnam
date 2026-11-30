@@ -1,2 +1,20 @@
 0.50  con vịt  |  Còn vịt
 0.50  con vít  |  Con vi...
+Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.91  Từ Tràng An, Trâu Con đi xe khách vào Thanh Hoá.  |  Từ Tràng An, châu con đi xe khách vào Thanh Hóa.
+1.00  Các bạn nhìn bức tường đá khổng lồ này nhé!  |  Các bạn nhìn bức tường đá khổng lồ này nhé!
+1.00  Đây là Thành nhà Hồ, được vua Hồ Quý Ly cho xây năm 1397, chỉ trong khoảng ba tháng.  |  Đây là thành nhà Hồ, được vua Hồ Quý Ly cho xây năm 1397, chỉ trong khoảng 3 tháng.
+1.00  Những phiến đá rất to, có phiến nặng hơn mười tấn, được xếp khít vào nhau mà không cần vữa.  |  Những phiến đá rất to, có phiến nặng hơn 10 tấn, được xếp khít vào nhau mà không cần vữa.
+1.00  Thành nhà Hồ ở Thanh Hoá, được xây bằng những phiến đá rất lớn.  |  thành nhà hồ ở Thanh Hóa, được xây bằng những phiến đá rất lớn.
+1.00  Thành được xây năm 1397, chỉ trong khoảng ba tháng.  |  thành được xây năm 1397, chỉ trong khoảng 3 tháng.
+1.00  Thành nhà Hồ là di sản văn hoá thế giới.  |  thành nhà hồ là di sản văn hóa thế giới.
+1.00  Hôm nay, mình đưa các bạn đến Thành nhà Hồ ở tỉnh Thanh Hoá.  |  Hôm nay, mình đưa các bạn đến thành nhà hồ ở tỉnh Thanh Hóa.
+1.00  bức tường  |  Bức tường
+1.00  phiến đá  |  phiến đá
+0.00  cổng thành  |  Cùng thanh
+0.50  nhà vua  |  Nhà vô
+1.00  Bức tường làm bằng đá.  |  Bức tường làm bằng đá
+0.75  Phiến đá rất nặng.  |  phiến đá sức nặng
+0.60  Cổng thành có mái vòm.  |  cùng thành có máy vòm.
+1.00  Nhà vua cho xây thành.  |  Nhà vua cho xây thành
+1.00  Nem chua Thanh Hoá  |  Nem chua thanh hóa
