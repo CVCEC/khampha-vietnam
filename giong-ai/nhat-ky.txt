@@ -41,3 +41,7 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.67  đã  |  Đã à?
 0.00  cổng  |  Công
 1.00  công  |  Công
+Lô 7 câu có 6 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+0.00  cộng  |  Go
+1.00  vua  |  Vua
+0.00  vừa  |  Vũa

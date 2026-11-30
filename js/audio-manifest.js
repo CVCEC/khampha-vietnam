@@ -219,6 +219,7 @@ window.AUDIO_FILES = {
 "v5a6f5f37": "audio/kore/v5a6f5f37.mp3",
 "v5baa37a2": "audio/kore/v5baa37a2.mp3",
 "v5bf6a894": "audio/kore/v5bf6a894.mp3",
+"v5bfc3078": "audio/kore/v5bfc3078.mp3",
 "v5c0561f6": "audio/kore/v5c0561f6.mp3",
 "v5c0a9ddd": "audio/kore/v5c0a9ddd.mp3",
 "v5d807d81": "audio/kore/v5d807d81.mp3",
@@ -405,6 +406,7 @@ window.AUDIO_FILES = {
 "vacf3a218": "audio/kore/vacf3a218.mp3",
 "vad1268a7": "audio/kore/vad1268a7.mp3",
 "vad1de67c": "audio/kore/vad1de67c.mp3",
+"vad352382": "audio/kore/vad352382.mp3",
 "vad8998ef": "audio/kore/vad8998ef.mp3",
 "vae18d8c9": "audio/kore/vae18d8c9.mp3",
 "vae1a690a": "audio/kore/vae1a690a.mp3",
@@ -582,5 +584,6 @@ window.AUDIO_FILES = {
 "vfe1df10e": "audio/kore/vfe1df10e.mp3",
 "vfe2271d5": "audio/kore/vfe2271d5.mp3",
 "vfe274714": "audio/kore/vfe274714.mp3",
+"vfeac311b": "audio/kore/vfeac311b.mp3",
 "vfef45528": "audio/kore/vfef45528.mp3"
 };
