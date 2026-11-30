@@ -36,3 +36,8 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.57  Thành nhà Hồ ở tỉnh Thanh Hoá.  |  Thanh Nha Hô ở tỉnh Thanh Hóa
 1.00  Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!  |  Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!
 0.71  Bức tường thành đá đã xây xong!  |  Bước tường thành đã, đã xây xong
+1.00  đá  |  Đá!
+0.00  đà  |  Đá!
+0.67  đã  |  Đã à?
+0.00  cổng  |  Công
+1.00  công  |  Công
