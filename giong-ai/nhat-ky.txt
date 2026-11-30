@@ -102,3 +102,10 @@ Lô 18 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.80  Huế có nhiều cơn mưa.  |  Hủy có nhiều cơn mưa
 0.67  Bún bò Huế  |  Bún bò hủy
 0.95  Bún bò Huế có sợi bún to, nước dùng thơm mùi sả, hơi cay – món ăn nổi tiếng khắp nơi.  |  Bún bò Huế có sợi bún to, nước dùng thơm mùi xà, hơi cay, món ăn nổi tiếng khắp nơi
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 10 câu có đoạn cắt hỏng (đâu: đoạn quá ngắn) – chia đôi để đọc lại
+Lô 5 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 5 câu không cắt được, chia đôi để đọc lại
+1.00  Người Huế nói "mô" là "đâu", "tê" là "kia", "răng" là "sao", "rứa" là "thế". Ví dụ: "Đi mô rứa?" nghĩa là "Đi đâu thế?"  |  Người Huế nói mô là đâu? Tê là kia Răng là sao? Rứa là thế Ví dụ Đi mô rứa Nghĩa là Đi đâu thế?
+1.00  Người Huế nói "mô" nghĩa là gì?  |  Người Huế nói mô nghĩa là gì?
