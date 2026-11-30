@@ -30,3 +30,9 @@ Lô 20 câu có đoạn cắt hỏng (đá: đoạn quá ngắn) – chia đôi 
 1.00  Ba trăm năm  |  Ba trăm năm
 0.50  Ba tháng  |  Ba thẳng
 0.00  Một ngày  |  bụt ngay.
+Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.33  Thành nhà Hồ ở tỉnh nào?  |  Thanh Nha Hô ở Tỉnh Náo
+0.50  Thanh Hoá  |  thanh hỏa
+0.57  Thành nhà Hồ ở tỉnh Thanh Hoá.  |  Thanh Nha Hô ở tỉnh Thanh Hóa
+1.00  Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!  |  Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!
+0.71  Bức tường thành đá đã xây xong!  |  Bước tường thành đã, đã xây xong

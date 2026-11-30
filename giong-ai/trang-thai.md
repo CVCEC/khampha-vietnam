@@ -1,7 +1,7 @@
 # Giọng đọc AI – trạng thái (Khám phá Việt Nam)
 
-- Lần chạy gần nhất: 2026-11-30 08:57 UTC
+- Lần chạy gần nhất: 2026-11-30 08:58 UTC
 - Mô hình: gemini-3.1-flash-tts-preview · giọng Kore · miền Bắc
-- Đã có tiếng: **568 / 1256** câu (lần này thêm 29, dùng 4 lượt gọi)
-- Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): 133
+- Đã có tiếng: **573 / 1256** câu (lần này thêm 34, dùng 6 lượt gọi)
+- Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): 137
 - Câu bỏ qua theo yêu cầu (bo.txt): 0 · câu lỗi: 0
