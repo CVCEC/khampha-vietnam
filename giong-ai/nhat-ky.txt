@@ -48,3 +48,5 @@ Lô 7 câu có 6 câu lệch nhiều – có thể cắt sai, chia đôi để �
 Lô 4 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 0.00  vữa  |  Vỡ?
 0.00  tường  |  TƯƠNG
+0.00  tưởng  |  TƯƠNG
+0.00  tượng  |  Được
