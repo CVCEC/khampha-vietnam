@@ -221,7 +221,7 @@
         k++;
         if (k < cfg.rounds.length) wait(api, 1700, round); else wait(api, 1300, () => api.done());
       } else {
-        api.sfx.no(); b.classList.add('wrong'); M.set(EN() ? `That is ${KP.PE.dir[d]} (${PH.dir[d]}). ${KP.PE.tryAgain}` : `${PH.thisIs} ${PH.dir[d].toLowerCase()}. ${PH.tryAgain}`, false); api.say([PH.thisIs, PH.dir[d], PH.tryAgain]);
+        api.sfx.no(); b.classList.add('wrong'); M.set(EN() ? `${KP.PE.tryAgain} That is ${KP.PE.dir[d]} (${PH.dir[d]}).` : `${PH.tryAgain} ${PH.thisIs} ${PH.dir[d].toLowerCase()}.`, false); api.say([PH.tryAgain, PH.thisIs, PH.dir[d]]);
       }
     });
     round();
@@ -277,7 +277,7 @@
           slots.appendChild(el('span', 'tile', `<span class="n">${k + 1}</span>` + (it.i ? KP.icon(it.i) : '') + `<span>${esc(it.t)}</span>`));
           k++; vis.innerHTML = opts.vis(k); M.set(k < items.length ? pick(PH.praise) : '', true);
           if (k === items.length) wait(api, 1200, () => api.done());
-        } else { api.sfx.no(); shake(t); M.set(PH.orderWrong, false); api.say([it.t, PH.orderWrong]); }
+        } else { api.sfx.no(); shake(t); M.set(`${PH.tryAgain} ${PH.orderNext}`, false); api.say([it.t, PH.tryAgain, PH.orderNext]); }
       };
       tiles.appendChild(t);
     });
@@ -286,7 +286,7 @@
     const items = cfg.items;
     const stepsVis = n => `<div class="stepcard"><div class="big emo">${n ? items[n - 1].i : '❔'}</div><b>${n ? `<span lang="vi">${esc(items[n - 1].t)}</span>` : T('Bắt đầu nào!', 'Let’s start!')}</b><div class="bar">${items.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>`;
     const vis = { rice: riceVis, banhchung: banhVis, tower: towerVis, steps: stepsVis }[cfg.visual] || stepsVis;
-    orderGame(root, items, api, { vis, prompt: cfg.prompt || PH.orderWrong });
+    orderGame(root, items, api, { vis, prompt: cfg.prompt || PH.orderNext });
   };
 
   /* =====================================================
@@ -387,7 +387,7 @@
             forks.querySelectorAll('button').forEach(x => x.disabled = true);
             k++;
             if (k < cfg.rounds.length) wait(api, 1600, round); else wait(api, 1300, () => api.done());
-          } else { api.sfx.no(); shake(b); M.set(`${PH.notThis} "${o}"`, false); api.say([PH.notThis, o]); }
+          } else { api.sfx.no(); shake(b); M.set(`${PH.tryAgain} ${PH.notThis} "${o}"`, false); api.say([PH.tryAgain, PH.notThis, o]); }
         };
         forks.appendChild(b);
       });
@@ -501,7 +501,7 @@
           const p = pick(PH.praise);
           api.sfx.ok(); b.classList.remove('dim'); b.classList.add('lit'); M.set(`${p} ${PH.lantern} ${c.w}!`, true); api.say([p, c.w]);
           k++; if (k < order.length) wait(api, 1400, ask); else wait(api, 1400, () => api.done());
-        } else { api.sfx.no(); shake(b); M.set(`${PH.lanternIs} ${c.w}. ${PH.tryAgain}`, false); api.say([PH.lanternIs, c.w]); }
+        } else { api.sfx.no(); shake(b); M.set(`${PH.tryAgain} ${PH.lanternIs} ${c.w}.`, false); api.say([PH.tryAgain, PH.lanternIs, c.w]); }
       };
       st.appendChild(b);
     });
@@ -756,7 +756,7 @@
           M.set(pick(PH.praise), true); lvl++; playing = true;
           if (lvl < cfg.lengths.length) wait(api, 1300, newLevel); else wait(api, 1300, () => api.done());
         }
-      } else { api.sfx.no(); playing = true; M.set(PH.simonWrong, false); api.say(PH.simonWrong, { onend: () => wait(api, 300, play) }); }
+      } else { api.sfx.no(); playing = true; M.set(`${PH.tryAgain} ${PH.simonListen}`, false); api.say([PH.tryAgain, PH.simonListen], { onend: () => wait(api, 300, play) }); }
     });
     again.onclick = () => { if (!playing) play(); };
     H.set(PH.simonListen, false);
@@ -796,7 +796,7 @@
             if (b.classList.contains('got')) return;
             b.classList.add('got'); got++; upd(); api.sfx.ok(); api.say(NUM[got] || String(got));
             if (got === r.n) { M.set(pick(PH.praise), true); k++; if (k < cfg.rounds.length) wait(api, 1400, round); else wait(api, 1300, () => api.done()); }
-          } else { api.sfx.no(); b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); M.set(PH.collectWrong, false); }
+          } else { api.sfx.no(); b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); M.set(`${PH.tryAgain} ${PH.collectWrong}`, false); }
         };
         box.appendChild(b);
       });
@@ -833,8 +833,8 @@
           api.sfx.ok(); M.set(`${p} ${PH.payOk}`, true); api.say([p, PH.payOk]);
           k++; paid = [];
           if (k < cfg.items.length) wait(api, 2400, () => { M.set(''); draw(); ask(); }); else wait(api, 2200, () => api.done());
-        } else if (total > it.price) { api.sfx.no(); M.set(PH.payMore, false); api.say(PH.payMore); }
-        else { api.sfx.no(); M.set(`${PH.payLess} Còn thiếu ${fmt(it.price - total)} đồng.`, false); api.say(PH.payLess); }
+        } else if (total > it.price) { api.sfx.no(); M.set(`${PH.tryAgain} ${PH.payMore}`, false); api.say([PH.tryAgain, PH.payMore]); }
+        else { api.sfx.no(); M.set(`${PH.tryAgain} ${PH.payLess} Còn thiếu ${fmt(it.price - total)} đồng.`, false); api.say([PH.tryAgain, PH.payLess]); }
       };
     };
     const ask = () => { const it = cfg.items[k]; H.set(`${cap(it.w)} ${PH.price} ${fmt(it.price)} đồng (${k + 1}/${cfg.items.length})`, [it.w, PH.price, KP.priceWords(it.price), PH.payNow]);

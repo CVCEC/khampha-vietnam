@@ -9,8 +9,9 @@
 
   KP.PH = {
     welcome: 'Chào các bạn! Mình là Trâu Con. Cùng mình đi từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé!',
-    praise: ['Đúng rồi!', 'Giỏi quá!', 'Tuyệt vời!', 'Chính xác!', 'Hay lắm!'],
-    tryAgain: 'Chưa đúng rồi, thử lại nhé!',
+    /* Phản hồi thống nhất (29-11-2026): nhãn chính "Đúng rồi!" / "Thử lại nhé!"; câu gợi ý (nếu có) đặt sau nhãn chính */
+    praise: ['Đúng rồi!'],
+    tryAgain: 'Thử lại nhé!',
     thisIs: 'Đây là',
     num: ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'],
 
@@ -32,7 +33,7 @@
     /* trò chơi */
     whichWord: 'Hình này là chữ nào?',
     dir: { B: 'Hướng Bắc', 'Đ': 'Hướng Đông', N: 'Hướng Nam', T: 'Hướng Tây' },
-    orderWrong: 'Chưa đúng thứ tự. Bước tiếp theo là gì nhỉ?',
+    orderNext: 'Bước tiếp theo là gì nhỉ?',
     matchHint: 'Chạm vào tên phố, rồi chạm vào món hàng của phố đó!',
     street: 'Phố', sells: 'bán',
     findWho: 'Tìm giúp mình:',
@@ -59,7 +60,6 @@
     sentenceHint: 'Chạm vào các chữ theo đúng thứ tự để viết câu nhé!',
     simonListen: 'Nghe Trâu Con gõ nhé!',
     simonYou: 'Đến lượt bạn! Gõ lại đúng như vậy nhé.',
-    simonWrong: 'Chưa đúng, nghe lại nhé!',
     collectWrong: 'Không phải cái này rồi!',
     price: 'giá',
     payNow: 'Bạn trả tiền nhé!',
