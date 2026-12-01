@@ -109,3 +109,7 @@ Lô 9 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để �
 0.50  Bóng bay  |  Bỏng bay
 0.94  Nghe Trâu Con đọc tên màu, rồi chạm vào chiếc đèn lồng đúng màu để thắp sáng nhé!  |  Nghe châu con đọc tên màu, rồi chạm vào chiếc đèn lồng đúng màu để thắp sáng nhé.
 1.00  Phố cổ Hội An đã rực rỡ ánh đèn lồng!  |  Phố Cổ Hội An đã rực rỡ ánh đèn lồng.
+Lô 5 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 5 câu không cắt được, chia đôi để đọc lại
+1.00  màu vàng  |  màu vàng
+1.00  màu xanh lá  |  màu xanh lá
