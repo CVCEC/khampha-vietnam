@@ -39,3 +39,15 @@ Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.75  Ngọn lửa đỏ rực.  |  ngọn lửa đỏ dực
 0.83  Bãi biển Mỹ Khê cát trắng.  |  Bãi biển Mỹ Khe, Cát Trắng
 0.50  Mì Quảng  |  mì quàng
+Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 20 câu có đoạn cắt hỏng (lừa: đoạn quá ngắn) – chia đôi để đọc lại
+1.00  Sợi mì vàng, ít nước dùng, ăn với bánh tráng nướng giòn. Từ năm 2025, Quảng Nam và Đà Nẵng hợp thành thành phố Đà Nẵng, nên mì Quảng là đặc sản của cả thành phố!  |  sợi mì vàng, ít nước dùng, ăn với bánh tráng nướng giòn. Từ năm 2025, Quảng Nam và Đà Nẵng hợp thành thành phố Đà Nẵng, nên mì Quảng là đặc sản của cả thành phố.
+0.95  Biển Mỹ Khê ở Đà Nẵng có bãi cát trắng dài, là một trong những bãi biển đẹp nhất Việt Nam.  |  Biển Mỹ Khe ở Đà Nẵng có bãi cát trắng dài, là một trong những bãi biển đẹp nhất Việt Nam.
+1.00  Cầu Rồng ở Đà Nẵng có thể phun ra gì?  |  Cầu rồng ở Đà Nẵng có thể phun ra gì?
+0.00  Kẹo  |  kéo
+1.00  Lửa và nước  |  Lửa và nước
+0.00  Hoa  |  Hóa
+0.82  Cầu Rồng phun lửa và phun nước vào tối cuối tuần.  |  Cầu dòng phun lửa và phun nước vào túi cuối tuần.
+0.83  Cầu Rồng bắc qua sông nào?  |  Cầu rồng bắt qua sông nào?
+0.00  Sông Hàn  |  Sung Han
+0.83  Cầu Rồng bắc qua sông Hàn.  |  Cầu rồng bắt qua sông Hàn
