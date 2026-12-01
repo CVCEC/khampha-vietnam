@@ -11,3 +11,14 @@ Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.00  Triều Trần  |  chiều chân
 0.90  Con sông thơ mộng chảy qua Huế tên là gì?  |  Còn sông Thơ Mộng chảy qua Huế tên là gì?
 1.00  Sông Hồng  |  sông hồng
+Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+1.00  Sông Cửu Long  |  Sông Cửu Long
+0.50  Sông Hương  |  SONG HƯƠNG
+0.96  Nón bài thơ có hình và chữ giấu giữa các lớp lá. Chạm vào ông mặt trời để soi nón lên nắng nhé!  |  Nón bài thơ có hình và chữ dấu giữa các lớp lá. Chạm vào ông mặt trời để soi nón lên nắng nhé!
+1.00  Bạn đã tìm ra bí mật của nón bài thơ!  |  bạn đã tìm ra bí mật của nón bài thơ.
+1.00  Đường  |  Đường
+1.00  vô  |  Vô
+0.00  xứ  |  Su
+0.00  quanh  |  Quán.
+1.00  Đường vô xứ Huế quanh quanh  |  Đường vô xứ Huế quanh quanh
+1.00  Non xanh nước biếc như tranh hoạ đồ  |  non xanh nước biếc như tranh họa đồ
