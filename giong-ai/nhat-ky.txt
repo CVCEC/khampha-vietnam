@@ -68,3 +68,5 @@ Lô 2 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 Lô 7 câu có 6 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
 Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
 0.00  rỗng  |  ZÔN
+0.00  cầu  |  Go!
+0.00  câu  |  Go!
