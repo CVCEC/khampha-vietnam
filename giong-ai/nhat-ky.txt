@@ -92,3 +92,15 @@ Lô 4 câu có 4 câu lệch nhiều – có thể cắt sai, chia đôi để �
 0.83  Mái ngói nhà cổ màu nâu.  |  Mãi ngói nhà cổ màu nâu
 0.50  Cao lầu  |  cao lâu
 1.00  Cao lầu có sợi mì vàng dai, ăn với thịt xá xíu và rau sống – món ăn đặc biệt của Hội An.  |  Cao lầu có sợi mì vàng dai, ăn với thịt xá xíu và rau sống, món ăn đặc biệt của Hội An.
+Lô 18 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 18 câu có đoạn cắt hỏng (màu vàng: đoạn quá ngắn) – chia đôi để đọc lại
+Lô 9 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.95  Chùa Cầu – biểu tượng của Hội An – có hình in trên tờ tiền 20.000 đồng của Việt Nam.  |  Chùa Cầu, biểu tượng của Hội An, có hình im trên tờ tiền 20.000 đồng của Việt Nam.
+1.00  Hội An nổi tiếng với loại đèn nào?  |  Hội An nổi tiếng với loại đèn nào
+1.00  Đèn giao thông  |  Đèn giao thông
+1.00  Chùa Cầu Hội An có hình trên tờ tiền nào?  |  Chùa cầu Hội An có hình trên tờ tiền nào?
+1.00  20.000 đồng  |  20.000 đồng
+1.00  500.000 đồng  |  500.000 đồng.
+0.67  1.000 đồng  |  Một nghìn đồng
+1.00  Chùa Cầu có hình trên tờ tiền 20.000 đồng.  |  Chùa Cầu có hình trên tờ tiền 20.000 đồng.
+0.91  Đêm rằm ở phố cổ, mọi người thả gì trên sông?  |  đem rằm ở phố cổ, mọi người thả gì trên sông.
