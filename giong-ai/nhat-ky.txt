@@ -64,3 +64,4 @@ Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để �
 0.00  lừa  |  lửa
 Lô 2 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 0.00  rồng  |  ZÔN
+0.00  rộng  |  Rồi
