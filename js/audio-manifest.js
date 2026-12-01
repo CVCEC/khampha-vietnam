@@ -213,6 +213,7 @@ window.AUDIO_FILES = {
 "v48842ff8": "audio/kore/v48842ff8.mp3",
 "v489a7914": "audio/kore/v489a7914.mp3",
 "v48d7b401": "audio/kore/v48d7b401.mp3",
+"v49701ecc": "audio/kore/v49701ecc.mp3",
 "v49b47567": "audio/kore/v49b47567.mp3",
 "v49e2a541": "audio/kore/v49e2a541.mp3",
 "v4a608e08": "audio/kore/v4a608e08.mp3",

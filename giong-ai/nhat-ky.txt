@@ -65,3 +65,6 @@ Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để �
 Lô 2 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 0.00  rồng  |  ZÔN
 0.00  rộng  |  Rồi
+Lô 7 câu có 6 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+0.00  rỗng  |  ZÔN
