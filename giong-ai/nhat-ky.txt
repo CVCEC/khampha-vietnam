@@ -75,3 +75,20 @@ Lô 4 câu có 4 câu lệch nhiều – có thể cắt sai, chia đôi để �
 0.00  biển  |  BÌN
 1.00  biến  |  Biến
 0.00  biên  |  Biến!
+0.93  Trâu Con đi thuyền trên sông Hoài, ngắm phố cổ lung linh ánh đèn.  |  Châu con đi thuyền trên sông Hoài, ngắm phố cổ lung linh ánh đèn.
+0.86  Mình đang ở phố cổ Hội An!  |  Mình đang ở phú cổ Hội An
+0.86  Những ngôi nhà mái ngói, tường vàng, đèn lồng đủ màu treo khắp phố.  |  những môi nhà mái ngói, tương vàng, đèn lồng đủ màu treo khắp phố.
+1.00  Đêm rằm, phố cổ tắt đèn điện, mọi người thả hoa đăng xuống sông Hoài để cầu chúc bình an.  |  Đêm rằm, phố cổ tắt đèn điện, mọi người thả hoa đăng xuống sông Hoài để cầu chúc bình an.
+1.00  Phố cổ Hội An nổi tiếng với đèn lồng nhiều màu.  |  phố cổ Hội An nổi tiếng với đèn lồng nhiều màu.
+0.94  Chùa Cầu là biểu tượng của Hội An, có hình trên tờ tiền 20.000 đồng.  |  Chua cầu là biểu tượng của Hội An, có hình trên tờ tiền 20.000 đồng.
+0.90  Đêm rằm, mọi người thả hoa đăng trên sông Hoài.  |  Đêm dằm, mọi người thả hoa đăng trên sông hoài
+0.88  Hôm nay, mình đưa các bạn đến phố cổ Hội An ở thành phố Đà Nẵng.  |  Hôm nay mình đưa các bạn đến phú cổ Hụy An ở thành phố Đà Nẵng.
+0.00  đèn lồng  |  Đen Lung
+0.50  hoa đăng  |  Hòa đăng
+0.50  mái ngói  |  Mãi ngói
+1.00  Đèn lồng treo khắp phố.  |  đèn lồng treo khắp phố
+1.00  Phố cổ có nhiều nhà cũ.  |  Phố cổ có nhiều nhà cũ
+1.00  Em thả hoa đăng xuống sông.  |  Em thả hoa đăng xuống sông
+0.83  Mái ngói nhà cổ màu nâu.  |  Mãi ngói nhà cổ màu nâu
+0.50  Cao lầu  |  cao lâu
+1.00  Cao lầu có sợi mì vàng dai, ăn với thịt xá xíu và rau sống – món ăn đặc biệt của Hội An.  |  Cao lầu có sợi mì vàng dai, ăn với thịt xá xíu và rau sống, món ăn đặc biệt của Hội An.
