@@ -51,3 +51,9 @@ Lô 20 câu có đoạn cắt hỏng (lừa: đoạn quá ngắn) – chia đôi
 0.83  Cầu Rồng bắc qua sông nào?  |  Cầu rồng bắt qua sông nào?
 0.00  Sông Hàn  |  Sung Han
 0.83  Cầu Rồng bắc qua sông Hàn.  |  Cầu rồng bắt qua sông Hàn
+Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  Cây cầu trên núi Bà Nà có đôi bàn tay khổng lồ nâng đỡ tên là gì?  |  Cây cầu trên núi Bà Nà Có đôi bàn tay khổng lồ nâng đỡ Tên là gì?
+0.00  Cầu Rồng  |  Câu rong
+1.00  Cầu Long Biên  |  Cầu Long Biên
+0.00  Cầu Vàng  |  Của vang
+1.00  Đó là Cầu Vàng trên núi Bà Nà.  |  Đó là Cầu Vàng trên núi Bà Nà.
