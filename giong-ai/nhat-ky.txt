@@ -104,3 +104,8 @@ Lô 9 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.67  1.000 đồng  |  Một nghìn đồng
 1.00  Chùa Cầu có hình trên tờ tiền 20.000 đồng.  |  Chùa Cầu có hình trên tờ tiền 20.000 đồng.
 0.91  Đêm rằm ở phố cổ, mọi người thả gì trên sông?  |  đem rằm ở phố cổ, mọi người thả gì trên sông.
+Lô 9 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+0.00  Diều giấy  |  Giờ là gì?
+0.50  Bóng bay  |  Bỏng bay
+0.94  Nghe Trâu Con đọc tên màu, rồi chạm vào chiếc đèn lồng đúng màu để thắp sáng nhé!  |  Nghe châu con đọc tên màu, rồi chạm vào chiếc đèn lồng đúng màu để thắp sáng nhé.
+1.00  Phố cổ Hội An đã rực rỡ ánh đèn lồng!  |  Phố Cổ Hội An đã rực rỡ ánh đèn lồng.
