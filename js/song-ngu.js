@@ -17,8 +17,8 @@
   /* Câu cố định của Trâu Con (KP.PH) – bản tiếng Anh để HIỆN chữ; giọng đọc vẫn là tiếng Việt */
   KP.PE = {
     welcome: 'Hello! I am Trâu Con. Let’s travel from Lũng Cú Flag Tower to Cà Mau Cape together!',
-    praise: ['Correct!', 'Great job!', 'Wonderful!', 'Exactly!', 'Well done!'],
-    tryAgain: 'Not quite, try again!',
+    praise: ['Correct!'],
+    tryAgain: 'Try again!',
     videoHint: 'Watch the film with Trâu Con!',
     recap: 'Remember:',
     keysHint: 'These are the things to remember. Tap each card to listen!',
@@ -34,7 +34,7 @@
     finale: 'Hooray! You travelled all the way from Lũng Cú to Cà Mau and became a Young Explorer of Vietnam!',
     whichWord: 'Which word matches this picture?',
     dir: { B: 'North', 'Đ': 'East', N: 'South', T: 'West' },
-    orderWrong: 'Not the right order. What comes next?',
+    orderNext: 'What comes next?',
     matchHint: 'Tap a street name, then tap what that street sells!',
     findWho: 'Help me find:',
     foundIt: 'Found it!',
@@ -57,7 +57,6 @@
     sentenceHint: 'Tap the words in the right order to make the sentence!',
     simonListen: 'Listen to Trâu Con play!',
     simonYou: 'Your turn! Play it back the same way.',
-    simonWrong: 'Not quite, listen again!',
     collectWrong: 'Not this one!',
     payNow: 'Please pay!',
     payOk: 'You paid the right amount. Thank you!',

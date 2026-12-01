@@ -293,7 +293,7 @@
       <div class="row"><button class="btn" id="pgOk">${T('Xác nhận', 'Confirm')}</button><button class="btn ghost" data-close>${T('Huỷ', 'Cancel')}</button></div>`);
     const go = () => {
       if (parseInt($('#pgIn', m).value, 10) === a * b) { m.close(); onOk(); }
-      else { $('#pgMsg', m).textContent = T('Chưa đúng, thử lại nhé.', 'Not quite, try again.'); $('#pgIn', m).value = ''; }
+      else { $('#pgMsg', m).textContent = T('Thử lại nhé!', 'Try again!'); $('#pgIn', m).value = ''; }
     };
     $('#pgOk', m).onclick = go;
     $('#pgIn', m).onkeydown = e => { if (e.key === 'Enter') go(); };
