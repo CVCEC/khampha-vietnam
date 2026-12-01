@@ -22,3 +22,20 @@ Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.00  quanh  |  Quán.
 1.00  Đường vô xứ Huế quanh quanh  |  Đường vô xứ Huế quanh quanh
 1.00  Non xanh nước biếc như tranh hoạ đồ  |  non xanh nước biếc như tranh họa đồ
+0.86  Trâu Con đi tàu hoả qua đèo Hải Vân – con đèo uốn lượn giữa núi và biển – để tới Đà Nẵng.  |  Châu con đi tàu hòa qua đèo Hải Vân, còn đèo uốn lượn giữa núi và biển để tới Đà Nẵng.
+1.00  Đà Nẵng đây rồi!  |  Đà Nẵng đây rồi!
+0.93  Các bạn thấy cây cầu hình con rồng vàng bắc qua sông Hàn không?  |  Các bạn thấy cây cầu hình con rồng vàng bắt qua sông hàn không?
+1.00  Đó là Cầu Rồng.  |  Đó là cầu rồng.
+0.87  Vào tối thứ Bảy và Chủ nhật, rồng phun lửa và phun nước rất đẹp.  |  vào tối thứ bảy và chủ nhật, dòng phun lừa và phun nước rất đẹp.
+1.00  Trên núi Bà Nà còn có Cầu Vàng với đôi bàn tay khổng lồ nâng đỡ nữa!  |  Trên núi Bà Nà còn có cầu vàng với đôi bàn tay khổng lồ nâng đỡ nữa.
+0.75  Cầu Rồng bắc qua sông Hàn, biết phun lửa và phun nước.  |  Cầu dòng bắt qua sông Hàn, biết phun lừa và phun nước.
+1.00  Trên núi Bà Nà có Cầu Vàng với đôi bàn tay khổng lồ.  |  trên núi Bà Nà có cầu vàng với đôi bàn tay khổng lồ.
+0.92  Mì Quảng là đặc sản của Đà Nẵng và Quảng Nam xưa.  |  Mì quàng là đặc sản của Đà Nẵng và Quảng Nam xưa.
+1.00  Hôm nay, mình đưa các bạn đến thành phố Đà Nẵng, xem Cầu Rồng.  |  Hôm nay mình đưa các bạn đến thành phố Đà Nẵng xem cầu rồng.
+0.00  ngọn lửa  |  Ngọt lừa
+1.00  bãi biển  |  Bãi biển
+1.00  Cây cầu bắc qua sông.  |  cây cầu bắc qua sông.
+1.00  Con rồng vàng rất đẹp.  |  Con rồng vàng, rất đẹp!
+0.75  Ngọn lửa đỏ rực.  |  ngọn lửa đỏ dực
+0.83  Bãi biển Mỹ Khê cát trắng.  |  Bãi biển Mỹ Khe, Cát Trắng
+0.50  Mì Quảng  |  mì quàng
