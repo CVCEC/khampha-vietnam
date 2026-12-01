@@ -1,2 +1,13 @@
 1.00  Thử lại nhé!  |  Thử lại nhé!
 1.00  Bước tiếp theo là gì nhỉ?  |  Bước tiếp theo là gì nhỉ?
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.00  gì  |  Z
+1.00  đâu  |  Đâu?
+0.00  ai  |  Ây
+0.86  Người Huế nói "mô" nghĩa là "đâu".  |  Người Huế nói mô, nghĩa là đau.
+1.00  Huế từng là kinh đô của triều đại nào?  |  Huế từng là kinh đô của triều đại nào.
+0.50  Triều Nguyễn  |  Kiều Nguyễn
+0.50  Triều Lý  |  Chịu lý
+0.00  Triều Trần  |  chiều chân
+0.90  Con sông thơ mộng chảy qua Huế tên là gì?  |  Còn sông Thơ Mộng chảy qua Huế tên là gì?
+1.00  Sông Hồng  |  sông hồng
