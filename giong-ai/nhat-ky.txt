@@ -57,3 +57,6 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Cầu Long Biên  |  Cầu Long Biên
 0.00  Cầu Vàng  |  Của vang
 1.00  Đó là Cầu Vàng trên núi Bà Nà.  |  Đó là Cầu Vàng trên núi Bà Nà.
+Lô 5 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
+0.89  Mỗi lần chọn đúng chữ, Rồng vàng sẽ sáng thêm một khúc. Sáng hết là rồng phun lửa đấy!  |  Mỗi lần chọn đúng chữ, dòng vàng sẽ sáng thêm một khúc. Sáng hết là dòng phun lửa đấy!
+0.80  Rồng vàng phun lửa rồi!  |  Dông vàng phun lửa rồi!
