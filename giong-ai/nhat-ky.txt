@@ -41,3 +41,4 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Nền tháp  |  Nền tháp
 1.00  Thân tháp  |  thân tháp
 0.00  Mái tháp  |  MẠI TẤP
+0.50  Đỉnh tháp  |  Đình Tháp
