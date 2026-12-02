@@ -1,3 +1,20 @@
 1.00  màu xanh dương  |  màu xanh dương
 0.00  màu tím  |  Mô điểm?
 0.00  màu cam  |  MÔ CÁM
+0.94  Từ Hội An, Trâu Con đi xe máy vào một thung lũng xanh giữa núi rừng.  |  Từ Hội An, châu con đi xe máy vào một thung lũng xanh giữa núi rừng.
+0.89  Đây là Thánh địa Mỹ Sơn, nơi có những ngôi đền tháp bằng gạch đỏ của người Chăm.  |  Đây là thánh địa Mỹ Sơn, nơi có những ngôi đền tháp bằng rạch đỏ của người Trâm.
+1.00  Các đền tháp được xây từ hơn 1.000 năm trước.  |  Các đền tháp được xây từ hơn 1.000 năm trước.
+1.00  Lạ chưa, những viên gạch được xếp khít vào nhau mà ngày nay người ta vẫn chưa biết hết bí mật!  |  Lạ chưa? Những viên gạch được xếp khít vào nhau mà ngày nay người ta vẫn chưa biết hết bí mật.
+0.91  Mỹ Sơn có những đền tháp gạch đỏ của người Chăm.  |  Mỹ Sơn có những đền tháp gạch đỏ của người Trâm.
+1.00  Thánh địa Mỹ Sơn là di sản văn hoá thế giới.  |  Thánh địa Mỹ Sơn là di sản văn hóa thế giới.
+1.00  Hôm nay, mình đưa các bạn đến Thánh địa Mỹ Sơn ở thành phố Đà Nẵng.  |  Hôm nay, mình đưa các bạn đến Thánh địa Mỹ Sơn ở thành phố Đà Nẵng.
+1.00  ngôi tháp  |  Ngôi tháp
+0.50  viên gạch  |  Viên Rạch
+1.00  điệu múa  |  Điệu múa
+0.50  thung lũng  |  Thông lũng
+0.50  Ngôi tháp làm bằng gạch đỏ.  |  Nguôi tháp làm bằng rạch đo
+1.00  Viên gạch được xếp khít nhau.  |  Viên gạch được xếp khít nhau.
+1.00  Cô gái Chăm múa rất đẹp.  |  Cô gái chăm, múa rất đẹp
+1.00  Mỹ Sơn nằm trong thung lũng.  |  Mỹ Sơn nằm trong thung lũng.
+0.75  Chè bắp Cẩm Nam  |  Chè bắp cầm nam
+0.89  Chè bắp nấu từ bắp non ngọt thơm, là món chè quen thuộc ở vùng Hội An xưa.  |  Trẻ bắp nấu từ bắp non ngọt thơm là món trẻ quen thuộc ở vùng Hội An xưa.
