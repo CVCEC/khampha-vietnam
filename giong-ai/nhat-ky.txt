@@ -77,3 +77,5 @@ Lô 14 câu không cắt được, chia đôi để đọc lại
 1.00  Những con thuyền đã ra khơi, mang theo lời nhớ thương!  |  những con thuyền đã ra khơi, mang theo lời nhớ thương.
 0.94  Hơn 300 năm trước, Hải đội Hoàng Sa đã giương buồm từ Lý Sơn ra khơi.  |  Hơn 300 năm trước, hải đội Hoàng Sa đã dương buồm từ Lý Sơn ra khơi.
 1.00  Các chiến sĩ đo đạc, vẽ bản đồ và cắm mốc trên các đảo Hoàng Sa.  |  các chiến sĩ đo đạc, vẽ bản đồ và cắm mốc trên các đảo Hoàng Sa.
+1.00  Người Lý Sơn mãi nhớ ơn các chiến sĩ trong Lễ Khao lề thế lính Hoàng Sa.  |  Người Lý Sơn, mãi nhớ ơn các chiến sĩ Trong lễ Khao Lề Thế Lính Hoàng Sa
+0.93  Những con thuyền nhỏ ra khơi, mang theo lời nhớ thương của quê hương.  |  những con thuyền nhỏ già khơi, mang theo lời nhớ thương của quê hương.
