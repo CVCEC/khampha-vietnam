@@ -61,3 +61,12 @@ Lô 9 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.75  Thuyền buồm ra khơi.  |  Thuyền buồng, ra khơi
 0.67  Tỏi Lý Sơn  |  tội lý sơn
 1.00  Lý Sơn được gọi là "vương quốc tỏi". Tỏi ở đây củ nhỏ nhưng rất thơm.  |  Lý Sơn được gọi là vương quốc tỏi Tỏi ở đây củ nhỏ nhưng rất thơm
+Lô 14 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 14 câu không cắt được, chia đôi để đọc lại
+1.00  Mỗi năm, người Lý Sơn làm Lễ Khao lề thế lính Hoàng Sa để tưởng nhớ các chiến sĩ Hải đội Hoàng Sa xưa.  |  Mỗi năm, người Lý Sơn làm lễ khao lề thế lính Hoàng Sa để tưởng nhớ các chiến sĩ hải đội Hoàng Sa xưa.
+1.00  Lý Sơn nổi tiếng trồng loại cây gia vị nào?  |  Lý Sơn nổi tiếng trồng loại cây gia vị nào?
+1.00  Ớt chuông  |  ớt chuông
+1.00  Quế  |  Quế?
+0.00  Tỏi  |  Đói!
+1.00  Lý Sơn được gọi là vương quốc tỏi.  |  Lý Sơn được gọi là vương quốc tỏi.
+1.00  Đảo Lý Sơn được tạo nên từ gì?  |  Đảo lý sơn được tạo nên từ gì?
