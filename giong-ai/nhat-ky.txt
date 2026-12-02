@@ -18,3 +18,11 @@
 1.00  Mỹ Sơn nằm trong thung lũng.  |  Mỹ Sơn nằm trong thung lũng.
 0.75  Chè bắp Cẩm Nam  |  Chè bắp cầm nam
 0.89  Chè bắp nấu từ bắp non ngọt thơm, là món chè quen thuộc ở vùng Hội An xưa.  |  Trẻ bắp nấu từ bắp non ngọt thơm là món trẻ quen thuộc ở vùng Hội An xưa.
+Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 20 câu không cắt được, chia đôi để đọc lại
+Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.76  Thánh địa Mỹ Sơn được UNESCO công nhận là di sản văn hoá thế giới. Người Chăm có điệu múa Apsara rất uyển chuyển.  |  Thánh địa Mỹ Sơn được Chiunesco công nhận là di sản văn hóa thế giới. Người Trâm có điệu múa áp sa ra rất nguyền truyền.
+1.00  Đền tháp ở Mỹ Sơn làm bằng gì?  |  Đền tháp ở Mỹ Sơn làm bằng gì?
+0.50  Gạch đỏ  |  Rạch đỏ
+1.00  Băng đá  |  Băng đá!
+0.89  Đền tháp Mỹ Sơn được xây bằng gạch đỏ.  |  Đền tháp mỹ sơn được xây bằng rạch đỏ.
