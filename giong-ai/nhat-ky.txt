@@ -31,3 +31,13 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Người Chăm  |  Người chăm
 1.00  Người tuyết  |  Người Tuyết
 0.90  Người Chăm đã xây những đền tháp ở Mỹ Sơn.  |  Người Trăm đã xây những đền tháp ở Mỹ Sơn
+1.00  Các đền tháp được xây từ khi nào?  |  Các đền tháp được xây từ khi nào?
+1.00  Hôm qua  |  Hôm qua
+1.00  Năm ngoái  |  năm ngoái.
+0.67  Hơn 1.000 năm trước  |  hơn 1000 năm trước.
+0.95  Cùng xây một ngôi tháp Chăm! Chạm vào các phần của tháp theo thứ tự từ dưới lên trên nhé.  |  Cùng xây một ngôi tháp trăm, chạm vào các phần của tháp theo thứ tự từ dưới lên trên nhé.
+1.00  Xây tháp thì bắt đầu từ phần nào?  |  Xây tháp thì bắt đầu từ phần nào.
+0.67  Ngôi tháp Chăm đã xây xong!  |  Ngôi Tháp Trâm đã suy xong.
+1.00  Nền tháp  |  Nền tháp
+1.00  Thân tháp  |  thân tháp
+0.00  Mái tháp  |  MẠI TẤP
