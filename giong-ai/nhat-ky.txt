@@ -79,3 +79,19 @@ Lô 14 câu không cắt được, chia đôi để đọc lại
 1.00  Các chiến sĩ đo đạc, vẽ bản đồ và cắm mốc trên các đảo Hoàng Sa.  |  các chiến sĩ đo đạc, vẽ bản đồ và cắm mốc trên các đảo Hoàng Sa.
 1.00  Người Lý Sơn mãi nhớ ơn các chiến sĩ trong Lễ Khao lề thế lính Hoàng Sa.  |  Người Lý Sơn, mãi nhớ ơn các chiến sĩ Trong lễ Khao Lề Thế Lính Hoàng Sa
 0.93  Những con thuyền nhỏ ra khơi, mang theo lời nhớ thương của quê hương.  |  những con thuyền nhỏ già khơi, mang theo lời nhớ thương của quê hương.
+0.89  Theo đường biển của Hải đội Hoàng Sa xưa, Trâu Con giương buồm ra quần đảo Hoàng Sa.  |  Theo đường biển của hải đội Hoàng Sa xưa, châu con dương buồm ra quần đảo Hoàng Sa.
+1.00  Mình đang ở giữa Biển Đông, nơi có quần đảo Hoàng Sa – một phần lãnh thổ thiêng liêng của Tổ quốc Việt Nam.  |  Mình đang ở giữa Biển Đông, nơi có quần đảo Hoàng Sa, một phần lãnh thổ thiêng liêng của tổ quốc Việt Nam.
+1.00  "Hoàng Sa" nghĩa là "cát vàng".  |  Hoàng sa nghĩa là cát vàng.
+1.00  Trên những tấm bản đồ cổ của Việt Nam, nơi này được ghi là "Bãi Cát Vàng".  |  trên những tấm bản đồ cổ của Việt Nam, nơi này được ghi là bãi cát vàng.
+1.00  Quần đảo Hoàng Sa thuộc thành phố Đà Nẵng.  |  quần đảo Hoàng Sa thuộc thành phố Đà Nẵng.
+1.00  Hoàng Sa nằm ở Biển Đông, là một phần lãnh thổ của Việt Nam.  |  Hoàng Sa nằm ở Biển Đông, là một phần lãnh thổ của Việt Nam.
+1.00  Hôm nay, mình đưa các bạn ra quần đảo Hoàng Sa, thuộc thành phố Đà Nẵng.  |  Hôm nay mình đưa các bạn ra quần đảo Hoàng Sa thuộc thành phố Đà Nẵng.
+0.50  quần đảo  |  quần đạo
+1.00  bãi cát  |  Bãi cát
+0.00  chim hải âu  |  Chìm hại ô
+0.50  Quần đảo có nhiều đảo nhỏ.  |  Quân đạo có nhiều đạo nhỏ
+0.75  Bãi cát vàng óng.  |  bãi cát vàng ống
+1.00  Cát có màu vàng.  |  Cát có màu vàng
+0.83  Chim hải âu bay trên biển.  |  Chìm hải Âu bay trên biển
+1.00  Ngư trường Hoàng Sa  |  Ngư Trường Hoàng Sa
+1.00  Từ bao đời nay, ngư dân Việt Nam vẫn ra khơi đánh cá ở vùng biển Hoàng Sa.  |  Từ bao đời nay, ngư dân Việt Nam vẫn ra khơi đánh cá ở vùng biển Hoàng Sa.
