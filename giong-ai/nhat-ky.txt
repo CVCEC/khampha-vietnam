@@ -51,3 +51,13 @@ Lô 17 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.88  Lý Sơn được gọi là "vương quốc tỏi".  |  Lý Sôn được gọi là vương quốc tỏi.
 1.00  Hải đội Hoàng Sa xưa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.  |  Hải đội Hoàng Sa xưa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.
 1.00  Hôm nay, mình đưa các bạn ra đảo Lý Sơn ở tỉnh Quảng Ngãi.  |  Hôm nay, mình đưa các bạn ra đảo Lý Sơn ở tỉnh Quảng Ngãi.
+Lô 9 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.00  củ tỏi  |  Của đôi
+0.50  núi lửa  |  Núi lừa
+0.50  thuyền buồm  |  Thuyền buông
+1.00  Lý Sơn là hòn đảo đẹp.  |  Lý Sơn là hòn đảo đẹp
+0.83  Củ tỏi Lý Sơn rất thơm.  |  Cù tỏi lý sơn, rất thơm
+1.00  Núi lửa đã tắt từ lâu.  |  núi lửa đã tắt từ lâu
+0.75  Thuyền buồm ra khơi.  |  Thuyền buồng, ra khơi
+0.67  Tỏi Lý Sơn  |  tội lý sơn
+1.00  Lý Sơn được gọi là "vương quốc tỏi". Tỏi ở đây củ nhỏ nhưng rất thơm.  |  Lý Sơn được gọi là vương quốc tỏi Tỏi ở đây củ nhỏ nhưng rất thơm
