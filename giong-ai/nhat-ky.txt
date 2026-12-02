@@ -26,3 +26,8 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.50  Gạch đỏ  |  Rạch đỏ
 1.00  Băng đá  |  Băng đá!
 0.89  Đền tháp Mỹ Sơn được xây bằng gạch đỏ.  |  Đền tháp mỹ sơn được xây bằng rạch đỏ.
+1.00  Ai đã xây những đền tháp ở Mỹ Sơn?  |  Ai đã xây những đền tháp ở Mỹ Sơn?
+0.50  Người máy  |  Người mảy
+1.00  Người Chăm  |  Người chăm
+1.00  Người tuyết  |  Người Tuyết
+0.90  Người Chăm đã xây những đền tháp ở Mỹ Sơn.  |  Người Trăm đã xây những đền tháp ở Mỹ Sơn
