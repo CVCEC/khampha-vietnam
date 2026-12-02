@@ -42,3 +42,12 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Thân tháp  |  thân tháp
 0.00  Mái tháp  |  MẠI TẤP
 0.50  Đỉnh tháp  |  Đình Tháp
+Lô 17 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.88  Trâu Con đi tàu cao tốc từ cảng Sa Kỳ, vượt sóng ra đảo Lý Sơn.  |  Châu Con đi tàu cao tốc từ càng Sa Kỳ, vượt sóng ra đảo Lý Sơn.
+1.00  Mình đã ra tới đảo Lý Sơn!  |  Mình đã ra tới đảo Lý Sơn
+1.00  Hòn đảo này được tạo nên từ núi lửa từ rất lâu rồi.  |  Hòn đảo này được tạo nên từ núi lửa từ rất lâu rồi.
+0.97  Hơn 300 năm trước, những chiến sĩ Hải đội Hoàng Sa đã đi thuyền buồm từ Lý Sơn ra quần đảo Hoàng Sa để đo đạc, vẽ bản đồ và cắm mốc chủ quyền.  |  Hơn 300 năm trước, những chiến sĩ hải đội Hoàng Sa đã đi thuyền buồm từ Lý Sơn ra quần đảo Hoàng Sa để đo đạc, vẽ bản đồ và cấm mốc chủ quyền.
+1.00  Đảo Lý Sơn được tạo nên từ núi lửa.  |  Đảo Lý Sơn được tạo nên từ núi lửa.
+0.88  Lý Sơn được gọi là "vương quốc tỏi".  |  Lý Sôn được gọi là vương quốc tỏi.
+1.00  Hải đội Hoàng Sa xưa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.  |  Hải đội Hoàng Sa xưa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.
+1.00  Hôm nay, mình đưa các bạn ra đảo Lý Sơn ở tỉnh Quảng Ngãi.  |  Hôm nay, mình đưa các bạn ra đảo Lý Sơn ở tỉnh Quảng Ngãi.
