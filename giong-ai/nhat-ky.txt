@@ -127,3 +127,6 @@ Lô 10 câu có đoạn cắt hỏng (chúc: đoạn quá ngắn) – chia đôi
 0.00  Cháu  |  Chào!
 1.00  chúc  |  Chúc!
 1.00  các chú  |  Các chú
+Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  luôn  |  Luôn
+0.50  mạnh khoẻ  |  Mạnh khóe!
