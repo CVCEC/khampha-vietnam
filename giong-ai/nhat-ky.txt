@@ -133,3 +133,5 @@ Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 1.00  Cháu chúc các chú luôn mạnh khoẻ!  |  Cháu chúc các chú luôn mạnh khỏe!
 1.00  yêu  |  Yêu
 0.50  biển đảo  |  Biển đạo
+1.00  Việt Nam  |  Việt Nam
+1.00  Cháu yêu biển đảo Việt Nam!  |  Cháu yêu biển đảo Việt Nam
