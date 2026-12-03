@@ -81,3 +81,14 @@ Lô 8 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.67  San hô có nhiều màu.  |  Shanho có nhiều màu
 0.67  Cá biển bơi quanh san hô.  |  Cá biển bơi quanh shan hồ
 0.40  Bún chả cá Nha Trang  |  Bún Chà Cả Nhà Trang
+Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.65  Bún ăn với chả cá chiên vàng và nước dùng ngọt thanh – món ăn sáng nổi tiếng của Nha Trang.  |  Bún, ăn với chả cá chiên vàng và nước dùng ngọt thanh, món ăn sáng nổi tiếng của Nha Trang, khu bảo tồn biển Hòn Môn ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.
+0.95  Khu bảo tồn biển Hòn Mun ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.  |  Khu bảo tồn biển Hòn Môn ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.
+1.00  Mũi Đôi là điểm cực nào của Việt Nam (trên đất liền)?  |  mũi đôi là điểm cực nào của Việt Nam trên đất liền.
+0.50  Cực Bắc  |  cực mắc
+1.00  Ở Mũi Đôi, ta được đón gì sớm nhất Việt Nam?  |  Ở mũi đôi, ta được đón gì sớm nhất Việt Nam?
+1.00  Hoàng hôn  |  Hoàng hôn
+1.00  Mũi Đôi đón bình minh sớm nhất Việt Nam.  |  mũi đôi đón bình minh sớm nhất Việt Nam.
+1.00  Dưới biển Nha Trang có nhiều gì đẹp?  |  dưới biển Nha Trang có nhiều gì đẹp.
+0.50  Cây thông  |  Gây thông
+1.00  Chạm vào ông mặt trời để đón bình minh. Sau đó, đếm xem có bao nhiêu chú cá nhé!  |  chạm vào ông mặt trời để đón bình minh, sau đó đếm xem có bao nhiêu chú cá nhé.
