@@ -21,3 +21,5 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  "Hoàng" nghĩa là gì?  |  Hoàng nghĩa là gì?
 1.00  Hoàng nghĩa là vàng.  |  Hoàng nghĩa là Vàng
 1.00  "Sa" nghĩa là gì?  |  Sa nghĩa là gì?
+0.75  Sa nghĩa là cát.  |  XA nghĩa là CÁT
+0.89  Hoàng Sa = Cát Vàng  |  Hoàng sa bằng cát vàng
