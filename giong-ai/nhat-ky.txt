@@ -16,3 +16,8 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.92  Trâu Con đố các bạn tìm trên bản đồ Việt Nam nhé!  |  Châu con đố các bạn tìm trên bản đồ Việt Nam nhé!
 1.00  Bạn đã tìm thấy quần đảo Hoàng Sa – Bãi Cát Vàng của Việt Nam!  |  Bạn đã tìm thấy quần đảo Hoàng Sa, bãi cát vàng của Việt Nam.
 1.00  Chạm vào thành phố Đà Nẵng  |  chạm vào thành phố Đà Nẵng.
+1.00  Chạm vào quần đảo Hoàng Sa  |  chạm vào quần đảo Hoàng Sa.
+1.00  Chạm vào Thủ đô Hà Nội  |  chạm vào thủ đô Hà Nội
+1.00  "Hoàng" nghĩa là gì?  |  Hoàng nghĩa là gì?
+1.00  Hoàng nghĩa là vàng.  |  Hoàng nghĩa là Vàng
+1.00  "Sa" nghĩa là gì?  |  Sa nghĩa là gì?
