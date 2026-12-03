@@ -10,3 +10,9 @@ Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 1.00  Quần đảo Hoàng Sa nằm ở đâu?  |  Quần đảo Hoàng Sa nằm ở đâu?
 1.00  Biển Đông  |  Biển Đông
 0.50  Hồ Gươm  |  Hồ gơm
+Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.50  Trên núi  |  Chén Núi
+0.83  Hoàng Sa nằm ở Biển Đông.  |  Hoàng xa nằm ở Biển Đông
+0.92  Trâu Con đố các bạn tìm trên bản đồ Việt Nam nhé!  |  Châu con đố các bạn tìm trên bản đồ Việt Nam nhé!
+1.00  Bạn đã tìm thấy quần đảo Hoàng Sa – Bãi Cát Vàng của Việt Nam!  |  Bạn đã tìm thấy quần đảo Hoàng Sa, bãi cát vàng của Việt Nam.
+1.00  Chạm vào thành phố Đà Nẵng  |  chạm vào thành phố Đà Nẵng.
