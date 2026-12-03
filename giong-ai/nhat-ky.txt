@@ -73,3 +73,11 @@ Lô 8 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 1.00  Biển Nha Trang có nhiều san hô và cá đầy màu sắc.  |  Biển Nha Trang có nhiều san hô, và cá đầy màu sắc.
 1.00  Hôm nay, mình đưa các bạn đến Mũi Đôi ở tỉnh Khánh Hoà.  |  Hôm nay mình đưa các bạn đến mũi đôi ở tỉnh Khánh Hòa.
 1.00  bình minh  |  Bình minh
+1.00  mặt trời  |  Mặt trời!
+0.00  san hô  |  Chanh hồ
+0.50  cá biển  |  Cá biên
+1.00  Bình minh lên trên biển.  |  Bình minh lên trên biển
+0.75  Mặt trời đỏ rực.  |  Mặt trời đỏ giực
+0.67  San hô có nhiều màu.  |  Shanho có nhiều màu
+0.67  Cá biển bơi quanh san hô.  |  Cá biển bơi quanh shan hồ
+0.40  Bún chả cá Nha Trang  |  Bún Chà Cả Nhà Trang
