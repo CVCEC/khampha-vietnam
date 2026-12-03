@@ -130,3 +130,6 @@ Lô 10 câu có đoạn cắt hỏng (chúc: đoạn quá ngắn) – chia đôi
 Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 1.00  luôn  |  Luôn
 0.50  mạnh khoẻ  |  Mạnh khóe!
+1.00  Cháu chúc các chú luôn mạnh khoẻ!  |  Cháu chúc các chú luôn mạnh khỏe!
+1.00  yêu  |  Yêu
+0.50  biển đảo  |  Biển đạo
