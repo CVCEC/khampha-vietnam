@@ -62,3 +62,14 @@ Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.86  Chạm vào tất cả hình sáu cạnh  |  chạm vào tất cả hình xấu cạnh.
 1.00  Chạm vào tất cả hình tròn  |  chạm vào tất cả hình tròn.
 0.50  Nhặt 4 vỏ ốc  |  Nhật bốn phò ốc
+Lô 16 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 16 câu không cắt được, chia đôi để đọc lại
+Lô 8 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.93  Trâu Con đi tiếp về phía Nam tới Khánh Hoà, rồi đi bộ băng qua đồi cát và ghềnh đá để lên Mũi Đôi đón bình minh.  |  Châu con đi tiếp về phía nam, tới Khánh Hòa, rồi đi bộ băng qua đồi cát và gành đá để lên mũi đôi đón Bình Minh.
+1.00  Mình đang ở Mũi Đôi – điểm cực Đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất cả nước!  |  Mình đang ở Mũi Đôi, điểm cực đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất cả nước.
+0.84  Gần đây là Nha Trang với vịnh biển xanh và những rạn san hô đầy màu sắc dưới nước.  |  gần đây là Nha Trang với vịnh biển xanh và những dạn sàn hồ đầy màu sắc dưới nước.
+1.00  Mũi Đôi là điểm cực Đông trên đất liền của Việt Nam.  |  mũi đôi là điểm cực đông trên đất liền của Việt Nam.
+1.00  Ở Mũi Đôi, ta đón bình minh sớm nhất Việt Nam.  |  Ở mũi đôi, ta đón bình minh sớm nhất Việt Nam.
+1.00  Biển Nha Trang có nhiều san hô và cá đầy màu sắc.  |  Biển Nha Trang có nhiều san hô, và cá đầy màu sắc.
+1.00  Hôm nay, mình đưa các bạn đến Mũi Đôi ở tỉnh Khánh Hoà.  |  Hôm nay mình đưa các bạn đến mũi đôi ở tỉnh Khánh Hòa.
+1.00  bình minh  |  Bình minh
