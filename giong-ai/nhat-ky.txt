@@ -41,3 +41,24 @@ Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.83  Núi lửa phun ra dung nham.  |  Núi Lửa, Phun Gia Dung Nham
 0.86  Tổ ong có nhiều ô sáu cạnh.  |  Tổ ong có nhiều ô sấu cạnh
 1.00  Bánh canh hẹ  |  Bánh canh hẹ
+Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+1.00  Bánh canh hẹ là món ăn dân dã của Phú Yên xưa, sợi bánh mềm, ăn với lá hẹ xanh.  |  Bánh canh hẹ là món ăn dân dã của Phú Yên xưa. Sợi bánh mềm ăn với lá hẹ xanh.
+0.92  Ghềnh Đá Đĩa được tạo nên từ dung nham núi lửa. Trên thế giới chỉ có ít nơi có những cột đá đẹp như vậy.  |  Gành đá đĩa được tạo nên từ dung nham núi lửa, trên thế giới chỉ có ít nơi có những cụt đá đẹp như vậy.
+0.89  Cột đá ở Ghềnh Đá Đĩa giống cái gì?  |  Cột đá ở gầnh đá đĩa, giống cái gì?
+0.50  Cây kem  |  Cứi kem
+0.50  Chồng đĩa  |  Trồng đĩa
+0.50  Quả bóng  |  quả bỏng
+0.80  Các cột đá xếp sát nhau như những chồng đĩa.  |  Các cụt đá xếp sát nhau như những trồng đĩa.
+1.00  Các cột đá được tạo ra từ đâu?  |  Các cột đá được tạo ra từ đâu?
+0.50  Dung nham núi lửa  |  dung nham đối lừa
+1.00  Tuyết rơi  |  Tuyết rơi!
+0.73  Dung nham núi lửa nguội đi và nứt thành cột đá.  |  dùng nham núi lửa ngụi đi và nứt thành cụt đá.
+1.00  Nhiều cột đá ở đây có mấy cạnh?  |  Nhiều cột đá ở đây có mấy cạnh
+0.00  Hai cạnh  |  Hãy đăng ký kênh để ủng hộ kênh mình nhé.
+1.00  Không có cạnh  |  Không có cạnh
+0.00  Sáu cạnh  |  sẩu gây
+0.85  Nghe Trâu Con nhờ, rồi chạm vào đúng những hình cần tìm nhé!  |  Nghe châu con nhở, rồi chạm vào đúng những hình cần tìm nhé!
+0.86  Bạn nhận biết các hình rất giỏi!  |  Bạn nhận biết các hình rất xói
+0.86  Chạm vào tất cả hình sáu cạnh  |  chạm vào tất cả hình xấu cạnh.
+1.00  Chạm vào tất cả hình tròn  |  chạm vào tất cả hình tròn.
+0.50  Nhặt 4 vỏ ốc  |  Nhật bốn phò ốc
