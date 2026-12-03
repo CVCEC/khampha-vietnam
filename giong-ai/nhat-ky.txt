@@ -109,3 +109,14 @@ Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 1.00  Con tàu ra đảo xa.  |  Con tàu ra đảo xa
 1.00  Em viết lá thư gửi chú bộ đội.  |  Em viết lá thư, gửi chú bộ đội.
 1.00  Vườn rau giữa biển  |  Vườn rau giữa biển
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  Nước ngọt trên đảo rất quý. Các chú bộ đội chăm chút từng luống rau xanh để có bữa cơm ngon giữa biển khơi.  |  Nước ngọt trên đảo rất quý Các chú bộ đội chăm chút từng luống rau xanh để có bữa cơm ngon giữa biển khơi
+0.90  Cây bàng vuông là biểu tượng của Trường Sa – cây chịu được gió mạnh, nắng nóng và hơi muối của biển.  |  cây bảng vuông là biểu tượng của trường xa, cây chịu được gió mạnh, nắng nóng và hơi muối của biển.
+0.83  "Trường Sa" có nghĩa là gì?  |  Trường xa có nghĩa là gì?
+0.50  Cát dài  |  Cắt dài
+0.67  "Trường" là dài, "Sa" là cát. Trường Sa nghĩa là cát dài.  |  Chuồng là dài, sa là cắt, chuồng sa nghĩa là cắt dài
+1.00  Cây gì là biểu tượng của quần đảo Trường Sa?  |  Cây gì là biểu tượng của quần đảo Trường Sa?
+0.50  Cây táo  |  cây tảo
+0.86  Quần đảo Trường Sa thuộc tỉnh nào?  |  Quân đảo Trường Sa thuộc tỉnh nào.
+0.50  Khánh Hoà  |  Hình hòa
+1.00  Điện Biên  |  Điện biên
