@@ -92,3 +92,20 @@ Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 1.00  Dưới biển Nha Trang có nhiều gì đẹp?  |  dưới biển Nha Trang có nhiều gì đẹp.
 0.50  Cây thông  |  Gây thông
 1.00  Chạm vào ông mặt trời để đón bình minh. Sau đó, đếm xem có bao nhiêu chú cá nhé!  |  chạm vào ông mặt trời để đón bình minh, sau đó đếm xem có bao nhiêu chú cá nhé.
+0.94  Trâu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.  |  Châu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.
+1.00  Mình đã tới quần đảo Trường Sa!  |  Mình đã tới quần đảo Trường Sa
+0.83  "Trường Sa" nghĩa là "cát dài".  |  trường xa, nghĩa là cát dài
+1.00  Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của Tổ quốc.  |  Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của tổ quốc.
+0.93  Trên đảo Trường Sa Lớn còn có trường học cho các bạn nhỏ nữa đấy.  |  Trên đảo trường xa lớn còn có trường học cho các bạn nhỏ nữa đấy.
+0.78  Cây bàng vuông là biểu tượng của Trường Sa.  |  cây bảng vuông là biểu tượng của trường xa.
+1.00  Quần đảo Trường Sa thuộc tỉnh Khánh Hoà.  |  quần đảo Trường Sa thuộc tỉnh Khánh Hòa.
+1.00  Hôm nay, mình đưa các bạn ra quần đảo Trường Sa, thuộc tỉnh Khánh Hoà.  |  Hôm nay, mình đưa các bạn ra quần đảo Trường Sa thuộc tỉnh Khánh Hòa.
+0.67  cây bàng vuông  |  cây bằng vuông.
+1.00  chú bộ đội  |  Chú Bộ đội
+1.00  con tàu  |  Con tàu
+0.50  lá thư  |  Lả thư
+0.86  Cây bàng vuông đứng vững trước gió.  |  cây bảng vuông đứng vững trước gió.
+1.00  Chú bộ đội canh giữ đảo.  |  Chú bộ đội canh giữ đảo
+1.00  Con tàu ra đảo xa.  |  Con tàu ra đảo xa
+1.00  Em viết lá thư gửi chú bộ đội.  |  Em viết lá thư, gửi chú bộ đội.
+1.00  Vườn rau giữa biển  |  Vườn rau giữa biển
