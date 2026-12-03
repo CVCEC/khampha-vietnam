@@ -120,3 +120,10 @@ Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.86  Quần đảo Trường Sa thuộc tỉnh nào?  |  Quân đảo Trường Sa thuộc tỉnh nào.
 0.50  Khánh Hoà  |  Hình hòa
 1.00  Điện Biên  |  Điện biên
+Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 10 câu có đoạn cắt hỏng (chúc: đoạn quá ngắn) – chia đôi để đọc lại
+1.00  Cùng viết thư gửi các chú bộ đội nhé! Chạm vào các chữ theo đúng thứ tự để tạo thành câu.  |  Cùng viết thư gửi các chú bộ đội nhé. Chạm vào các chữ theo đúng thứ tự để tạo thành câu.
+1.00  Thư đã gửi tới các chú bộ đội, cây bàng vuông đã lớn!  |  Thư đã gửi tới các chú bộ đội, cây bàng vuông đã lớn.
+0.00  Cháu  |  Chào!
+1.00  chúc  |  Chúc!
+1.00  các chú  |  Các chú
