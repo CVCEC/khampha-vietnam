@@ -23,3 +23,21 @@ Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  "Sa" nghĩa là gì?  |  Sa nghĩa là gì?
 0.75  Sa nghĩa là cát.  |  XA nghĩa là CÁT
 0.89  Hoàng Sa = Cát Vàng  |  Hoàng sa bằng cát vàng
+Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+0.94  Từ Hoàng Sa, Trâu Con quay thuyền về đất liền, cập bờ biển Phú Yên xưa.  |  Từ Hoàng Sa, châu con quay thuyền về đất liền, cập bờ biển phú yên xưa.
+0.94  Các bạn nhìn kìa, những cột đá xếp sát nhau như những chồng đĩa khổng lồ!  |  Các bạn nhìn kìa, những cột đá xếp sát nhau như những trồng đĩa khổng lồ.
+0.80  Đây là Ghềnh Đá Đĩa.  |  Đây là gình đá đĩa.
+0.90  Từ rất lâu rồi, dung nham núi lửa chảy ra biển, nguội đi và nứt thành những cột đá này.  |  từ rất lâu rồi, dùng nham núi lửa chảy ra biển, ngụi đi và nứt thành những cột đá này.
+0.90  Nhiều cột đá có sáu cạnh, giống như tổ ong.  |  nhiều cụt đá có 6 cạnh, giống như tổ ong.
+0.85  Ghềnh Đá Đĩa có những cột đá xếp sát nhau như chồng đĩa.  |  Gành đá đĩa có những cột đá xếp sát nhau như trồng đĩa.
+0.77  Các cột đá được tạo ra khi dung nham núi lửa nguội đi.  |  Các cột đá được tạo ra khi dùng nhàm núi lửa ngụi đi.
+0.89  Nhiều cột đá có sáu cạnh, giống tổ ong.  |  nhiều cụt đá có 6 cạnh, giống tổ ong
+0.79  Hôm nay, mình đưa các bạn đến Ghềnh Đá Đĩa ở tỉnh Đắk Lắk.  |  Hôm nay, mình đưa các bạn đến khảnh đá đĩa ở tỉnh Đắc Lắc.
+0.50  cột đá  |  Cụt đá
+1.00  cái đĩa  |  Cái đĩa
+0.00  tổ ong  |  Độ ông
+0.80  Cột đá đứng sát nhau.  |  Cột đã đứng sát nhau
+0.83  Mẹ xếp chồng đĩa lên bàn.  |  Mẹ xếp chổm đĩa lên bàn.
+0.83  Núi lửa phun ra dung nham.  |  Núi Lửa, Phun Gia Dung Nham
+0.86  Tổ ong có nhiều ô sáu cạnh.  |  Tổ ong có nhiều ô sấu cạnh
+1.00  Bánh canh hẹ  |  Bánh canh hẹ
