@@ -38,3 +38,12 @@ Lô 18 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Đà Lạt trồng nhiều dâu tây.  |  Đà Lạt trồng nhiều dâu tây.
 1.00  Hôm nay, mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.  |  Hôm nay mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.
 1.00  bông hoa  |  Bông hoa
+0.67  quả dâu tây  |  quà dâu Tây
+0.50  khăn quàng  |  khăn quang
+1.00  Bông hoa nở thật đẹp.  |  Bông hoa nở thật đẹp!
+0.80  Quả dâu tây đỏ mọng.  |  quả dấu tây đỏ mọng
+1.00  Cây thông xanh quanh năm.  |  cây thông xanh quanh năm
+1.00  Trời lạnh, em quàng khăn.  |  Trời lạnh, em quàng khăn
+0.67  Bánh tráng nướng  |  Bánh tráng lướng
+1.00  Bánh tráng nướng giòn với trứng và hành, được gọi vui là "pizza Việt Nam".  |  Bánh tráng nướng giòn với trứng và hành được gọi vui là Pizza Việt Nam
+1.00  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.  |  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.
