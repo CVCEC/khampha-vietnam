@@ -73,3 +73,75 @@ Lô 4 câu – Gemini không trả tiếng: 402: {
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
 1.00  Đà Lạt được gọi là thành phố gì?  |  Đà Lạt được gọi là thành phố gì?
 1.00  Thành phố biển  |  Thành Phố Biển
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 5 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 5 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 3 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 3 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
