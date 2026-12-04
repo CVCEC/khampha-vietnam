@@ -10,3 +10,6 @@ Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai
 - **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp (cột `tep`) vào `bo.txt`, mỗi dòng một tệp.
 - **Tệp đã có không bị ghi đè**, kể cả bản thu giọng người thật đặt vào sau.
 - Cột `cach` trong `can-doc.tsv`: trống = câu thường · `van` = chữ cái, vần, đánh vần (đọc theo âm) · `truyen` = kể chuyện · `nhip` / `ca-bai` = đồng dao, vè đọc theo nhịp.
+- `en` = câu **tiếng Anh** (thêm 04-12-2026, CVCEC báo giọng máy đọc tiếng Anh bị bóp nghẹt): phần giải thích EN của mỗi trạm, thẻ Ghi nhớ, nghĩa thẻ từ, câu đố và hai dòng hướng dẫn có loa. Robot đọc bằng **giọng nữ Kore** (đổi bằng `GIONG_EN=` trong `chay.txt`), lời nhắc tiếng Anh, Whisper nghe lại bằng tiếng Anh; tệp là `audio/kore/e<mã>.mp3`, trang tự phát tệp này thay giọng máy.
+- **Thêm câu tiếng Anh sau khi sửa `js/stops.js`:** chạy `node tools/tao_can_doc_en.js` (chỉ thêm câu còn thiếu, không đổi dòng tiếng Việt).
+- **Làm câu tiếng Anh trước:** thêm dòng `UU_TIEN=en` vào `chay.txt` (lưu tệp là robot chạy ngay một lần); bỏ dòng đó để về thứ tự cũ.

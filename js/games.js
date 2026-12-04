@@ -25,6 +25,10 @@
   .rocks.sandy{background:linear-gradient(#9ED3E6,#CDE9E2 40%,#F1DFB5 40%)}
   .rock{position:relative;height:clamp(110px,22vw,150px);border:0;background:none;padding:0}
   .rock .itm{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:clamp(36px,7vw,50px)}
+  .pic-svg{width:1em;height:1em;display:block;pointer-events:none}
+  .torch .it .pic-svg,.rock .itm .pic-svg{width:1.35em;height:1.35em}
+  .g-ask{order:-1}
+  .g-pic.khung{display:flex;justify-content:center;align-items:center;margin:0 auto 10px;width:clamp(130px,34vw,170px);height:clamp(130px,34vw,170px);background:#fff;border:4px solid #F2C230;border-radius:24px;box-shadow:0 4px 0 rgba(0,0,0,.08);font-size:clamp(78px,22vw,104px);padding:0}
   .rock svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .45s}
   .rock.up svg{transform:translateY(-46%) scale(.86);opacity:.55;pointer-events:none}
   .rock.found::after{content:'✓';position:absolute;top:4px;right:8px;background:#3E7B32;color:#fff;border-radius:50%;width:28px;height:28px;font:900 17px/28px Nunito,sans-serif}
@@ -37,7 +41,7 @@
   .river-strip.sand{background:linear-gradient(#F3C98B,#E9B36E)}
   .river-strip .boat{position:absolute;left:50%;top:6px;font-size:46px;transform:translateX(-50%);transition:transform .9s,opacity .9s}
   .torch{position:relative;width:100%;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 120%,#6E5D4E,#3A322B 60%,#231E1A);overflow:hidden;touch-action:none;cursor:crosshair}
-  .torch .it{position:absolute;transform:translate(-50%,-50%);font-size:clamp(30px,6vw,46px);border:0;background:none;padding:6px;line-height:1}
+  .torch .it{position:absolute;transform:translate(-50%,-50%);font-size:clamp(30px,6vw,46px);border:0;background:none;padding:6px;line-height:1;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center}
   .torch .it.found{filter:drop-shadow(0 0 10px #FFE27A)}
   .torch .it.found::after{content:'✓';position:absolute;top:-6px;right:-6px;background:#3E7B32;color:#fff;border-radius:50%;width:22px;height:22px;font:900 14px/22px Nunito,sans-serif}
   .torch .dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(0,0,0,0) 0,rgba(0,0,0,0) 62px,rgba(12,9,7,.97) 104px)}
@@ -116,6 +120,11 @@
       return [box[0] + cw * (c + .5) + (Math.random() - .5) * cw * .4, box[2] + rh * (r + .5) + (Math.random() - .5) * rh * .4];
     });
   }
+  /* Hình của một mục trò chơi: emoji, hoặc biểu tượng vẽ riêng "svg:…" (hiện bằng <img> để không lẫn với SVG che phủ của trò) */
+  const picHTML = i => {
+    const im = KP.iconImg && KP.iconImg(i);
+    return im ? `<img class="pic-svg" src="${im.src}" alt="" draggable="false">` : i;
+  };
   const shake = b => { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); };
 
   /* =====================================================
@@ -135,7 +144,7 @@
     const H = mkHead(root, api);
     const row = el('div', 'g-row'); root.appendChild(row);
     const vis = el('div', 'g-stage'); row.appendChild(vis);
-    const right = el('div'); row.appendChild(right);
+    const right = el('div', 'g-ask'); row.appendChild(right);   /* hình câu hỏi + đáp án đứng NGAY dưới câu hỏi, trước khung kéo cờ / xếp đá / rồng (04-12-2026) */
     const N = cfg.rounds.length;
     if (cfg.visual === 'flag') {
       vis.innerHTML = `<svg viewBox="0 0 220 260" style="display:block;width:100%;max-height:340px;background:linear-gradient(#9ED8F0,#E6F6FB)">
@@ -168,7 +177,7 @@
     let k = 0;
     const round = () => {
       const r = cfg.rounds[k];
-      right.innerHTML = `<div class="g-pic emo">${r.pic}</div><div class="opts-box"></div>`;
+      right.innerHTML = `<div class="g-pic khung emo" role="img" aria-label="${T('Hình', 'Picture')}">${picHTML(r.pic)}</div><div class="opts-box"></div>`;
       const M = mkMsg(right);
       H.set(`${PH.whichWord} (${k + 1}/${N})`, [PH.whichWord, r.say]);
       optButtons(right.querySelector('.opts-box'), r.options, (v, b) => {
@@ -338,7 +347,7 @@
     let k = 0, busy = false;
     items.forEach((it, i) => {
       const cover = shell ? SHELL(i % 2 ? '#F6D2BE' : '#F9DFCF') : ROCK(i % 2 ? '#5C7E68' : '#6F8F7A', '#8DB59B');
-      const b = el('button', 'rock', `<span class="itm emo">${it.i}</span>${cover}`); b.type = 'button'; b.setAttribute('aria-label', shell ? T('Vỏ sò', 'Shell') : T('Hòn đảo', 'Island'));
+      const b = el('button', 'rock', `<span class="itm emo">${picHTML(it.i)}</span>${cover}`); b.type = 'button'; b.setAttribute('aria-label', shell ? T('Vỏ sò', 'Shell') : T('Hòn đảo', 'Island'));
       b.onclick = () => {
         if (busy || b.classList.contains('found')) return;
         b.classList.add('up');
@@ -407,7 +416,7 @@
     const targets = KP.shuffle(cfg.items).slice(0, 4);
     let k = 0;
     cfg.items.forEach((it, i) => {
-      const b = el('button', 'it emo', it.i); b.type = 'button'; b.style.left = pos[i][0] + '%'; b.style.top = pos[i][1] + '%';
+      const b = el('button', 'it emo', picHTML(it.i)); b.type = 'button'; b.style.left = pos[i][0] + '%'; b.style.top = pos[i][1] + '%';
       b.setAttribute('aria-label', it.w);
       b.onclick = () => {
         if (b.classList.contains('found')) return;

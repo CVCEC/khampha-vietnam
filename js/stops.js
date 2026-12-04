@@ -496,7 +496,7 @@ window.STOPS = [
       intro: 'Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!',
       doneMsg: 'Bức tường thành đá đã xây xong!',
       rounds: [
-        { pic: '🪨', say: 'đá', options: ['đá', 'đà', 'đã'] }, { pic: '🚪', say: 'cổng', options: ['công', 'cổng', 'cộng'] },
+        { pic: '🪨', say: 'đá', options: ['đá', 'đà', 'đã'] }, { pic: 'svg:citygate', say: 'cổng', options: ['công', 'cổng', 'cộng'] },
         { pic: '👑', say: 'vua', options: ['vừa', 'vữa', 'vua'] }, { pic: '🧱', say: 'tường', options: ['tường', 'tưởng', 'tượng'] }
       ]
     },
@@ -536,7 +536,7 @@ window.STOPS = [
       type: 'flashlight', title: 'Soi đèn trong hang',
       intro: 'Trong hang tối lắm! Kéo đèn pin để soi, rồi chạm vào đồ vật Trâu Con nhờ tìm nhé.',
       doneMsg: 'Bạn đã soi sáng cả hang động!',
-      items: [{ w: 'con dơi', i: '🦇' }, { w: 'nhũ đá', i: '🪨' }, { w: 'giọt nước', i: '💧' }, { w: 'con cá', i: '🐟' }, { w: 'con cua', i: '🦀' }]
+      items: [{ w: 'con dơi', i: '🦇' }, { w: 'nhũ đá', i: 'svg:stalactite' }, { w: 'giọt nước', i: '💧' }, { w: 'con cá', i: '🐟' }, { w: 'con cua', i: '🦀' }]
     },
     quiz: [
       { q: 'Hang Sơn Đoòng nổi tiếng vì điều gì?', o: ['Có nhiều tuyết', 'Rất lớn, một trong những hang lớn nhất thế giới', 'Có tháp cao'], a: 1, k: 1, why: 'Hang Sơn Đoòng được xem là hang động tự nhiên lớn nhất thế giới.', en: 'What is Son Doong Cave famous for?' },
@@ -1205,7 +1205,7 @@ window.STOPS = [
       type: 'hideseek', cover: 'shell', title: 'Tìm ngọc trai',
       intro: 'Những người bạn biển đang trốn dưới vỏ sò. Nghe Trâu Con gọi tên, rồi chạm vào vỏ sò để tìm nhé!',
       doneMsg: 'Bạn đã tìm thấy ngọc trai và các bạn biển!',
-      items: [{ w: 'ngọc trai', i: '⚪' }, { w: 'con cua', i: '🦀' }, { w: 'con ốc', i: '🐚' }, { w: 'con cá', i: '🐠' }, { w: 'con tôm', i: '🦐' }, { w: 'con sao biển', i: '⭐' }],
+      items: [{ w: 'ngọc trai', i: '⚪' }, { w: 'con cua', i: '🦀' }, { w: 'con ốc', i: '🐚' }, { w: 'con cá', i: '🐠' }, { w: 'con tôm', i: '🦐' }, { w: 'con sao biển', i: 'svg:starfish' }],
       find: 4
     },
     quiz: [
