@@ -34,6 +34,12 @@
   --font-tap-doc: var(--ttv-phong-tap-doc, 'Andika', 'Nunito', sans-serif);
   /* màu riêng của bản đồ (giữ nguyên như trước) */
   --map-ink: #3A3B3C;
+  /* màu chức năng riêng của tranh banner (04-12-2026) */
+  --kp-troi-sang: #E8F6FD;
+  --kp-bien: var(--sea);
+  --kp-nui: #7FA996;
+  --kp-nui-dam: #5E8B76;
+  --kp-mai: #A0643A;
 }
 
 * { box-sizing: border-box; }
@@ -638,3 +644,45 @@ html:not([data-kp-nn="en"]) .kp-en { display: none !important; }
 .terms.en-truoc h2 { order: -2; }
 .terms.en-truoc [lang="en"] { order: -1; }
 
+
+/* ---------- Banner tranh vẽ 2D (CVCEC 04-12-2026) ----------
+   Trời, đồi, ruộng bậc thang, vịnh đá vôi và thẻ bản đồ chữ S vẽ bằng SVG phẳng;
+   Trâu Con đeo ba lô là ảnh chính thức trau-hiking.png của bộ mẫu. */
+.kp-banner { position: relative; overflow: hidden; isolation: isolate; padding: 0; background: var(--ttv-troi); }
+.kp-tranh { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.kp-tranh svg, .kp-t-trau { position: absolute; display: block; }
+.kp-t-nen { inset: 0; width: 100%; height: 100%; }
+.kp-t-troi { left: 3%; top: 14px; width: 96px; height: 96px; }
+.kp-t-may { height: auto; animation: kp-may 26s ease-in-out infinite alternate; }
+.kp-t-may.m1 { left: 40%; top: 18px; width: 150px; }
+.kp-t-may.m2 { left: 64%; top: 70px; width: 110px; animation-delay: -9s; }
+.kp-t-ruong { left: 40%; bottom: 40px; width: 30%; max-width: 360px; height: 66%; }
+.kp-t-vinh { right: 0; bottom: 30px; width: 40%; max-width: 470px; height: 88%; }
+.kp-t-trau { left: 50%; bottom: 58px; height: 168px; width: auto; max-width: none; aspect-ratio: 292 / 353; animation: bob 2.6s ease-in-out infinite; }
+@keyframes kp-may { from { transform: translateX(0); } to { transform: translateX(36px); } }
+.kp-noi-dung { position: relative; z-index: 1; max-width: 48%; padding: 22px 0 0 26px; }
+.kp-ten { margin: 0; font-family: var(--font-tieu-de); font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.1; color: var(--ttv-chu); }
+.kp-phu { margin: 2px 0 12px; font-weight: 800; color: var(--ttv-chu); font-size: 17px; }
+.kp-ten, .kp-phu { text-shadow: 0 0 6px var(--ttv-troi), 0 0 3px var(--ttv-troi); }
+.kp-banner .hero { margin: 0; padding: 0; }
+.kp-banner .bubble::before { display: none; }
+.kp-chao { margin: 0 0 2px; font-family: var(--font-tieu-de); font-size: 21px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+.kp-banner .kp-so-tay { text-align: left; margin: 12px 0 0; }
+.hero-canh.kp-banner { padding-bottom: 0; min-height: 360px; display: flex; flex-direction: column; }
+.kp-banner .chang-row { position: relative; z-index: 1; margin-top: auto; padding: 14px 16px 12px; }
+@media (max-width: 719px) {
+  .hero-canh.kp-banner { min-height: 0; }
+  .kp-tranh { position: relative; inset: auto; height: 210px; flex: none; }
+  .kp-t-troi { width: 70px; height: 70px; top: 8px; }
+  .kp-t-may.m1 { left: 30%; top: 10px; width: 104px; }
+  .kp-t-may.m2 { display: none; }
+  .kp-t-ruong { left: -4%; width: 56%; height: 78%; bottom: 12px; }
+  .kp-t-vinh { width: 64%; height: 96%; bottom: 6px; }
+  .kp-t-trau { left: 22%; bottom: 10px; height: 132px; }
+  .kp-noi-dung { max-width: none; padding: 12px 16px 0; text-align: center; }
+  .kp-phu { margin-bottom: 10px; }
+  .kp-banner .kp-so-tay { text-align: center; }
+  .kp-banner .bubble { text-align: left; }
+  .kp-banner .chang-row { padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .kp-t-may, .kp-t-trau { animation: none; } }

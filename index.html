@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
   <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -32,13 +32,85 @@
   </header>
 
   <main class="wrap">
-    <div class="ttv-canh hero-canh">
-      <section class="hero">
-        <img class="mascot hidden" data-asset="mascot" alt="Trâu Con vẫy tay chào" data-en-alt="Trâu Con waving hello">
-        <div class="bubble"><h1 id="heroTitle">Chào các bạn! Mình là Trâu Con.</h1><p id="heroText">Cùng mình đi dọc chữ S từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé!</p></div>
-      </section>
-      <!-- 30-11-2026 (CVCEC): Tổng quan, Mục tiêu, Hướng dẫn cho cha mẹ & thầy cô chuyển sang Sổ tay hướng dẫn của cổng -->
-      <p class="kp-so-tay"><a class="ttv-nut-phu ttv-nut-nho" href="https://vietclass.cvcec.org/guide-book/#goc-vietnam" data-ttv-so-tay="vietnam" data-en="Guide book">Sổ tay hướng dẫn</a></p>
+    <!-- Banner tranh vẽ 2D (CVCEC 04-12-2026): dải chữ S cách điệu, ruộng bậc thang, vịnh đá vôi; Trâu Con là ảnh chính thức của bộ mẫu (không vẽ lại) -->
+    <div class="hero-canh kp-banner">
+      <div class="kp-tranh" aria-hidden="true">
+        <svg class="kp-t-nen" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+          <defs><linearGradient id="kpTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ttv-troi)"/><stop offset="1" style="stop-color:var(--kp-troi-sang)"/></linearGradient></defs>
+          <rect width="1000" height="300" fill="url(#kpTroi)"/>
+          <path d="M0 214 Q180 168 380 200 T760 192 T1000 186 V300 H0Z" style="fill:var(--ttv-lua-sang)"/>
+          <path d="M0 252 Q260 222 520 246 T1000 238 V300 H0Z" style="fill:var(--ttv-lua)"/>
+          <path d="M0 282 Q300 266 600 280 T1000 276 V300 H0Z" style="fill:var(--ttv-lua-dam)"/>
+        </svg>
+        <svg class="kp-t-troi" viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="44" style="fill:var(--ttv-mat-troi)"/><circle cx="60" cy="60" r="56" style="fill:var(--ttv-mat-troi);opacity:.35"/></svg>
+        <svg class="kp-t-may m1" viewBox="0 0 160 60" focusable="false"><g style="fill:var(--ttv-may)"><rect x="10" y="26" width="140" height="30" rx="15"/><circle cx="58" cy="28" r="22"/><circle cx="96" cy="32" r="16"/></g></svg>
+        <svg class="kp-t-may m2" viewBox="0 0 160 60" focusable="false"><g style="fill:var(--ttv-may)"><rect x="20" y="30" width="110" height="24" rx="12"/><circle cx="62" cy="32" r="16"/></g></svg>
+        <!-- Ruộng bậc thang (trái) -->
+        <svg class="kp-t-ruong" viewBox="0 0 360 220" preserveAspectRatio="xMidYMax meet" focusable="false">
+          <defs><clipPath id="kpDoi"><path d="M0 220 C30 140 90 62 170 58 C250 56 316 132 360 220Z"/></clipPath></defs>
+          <path d="M0 220 C30 140 90 62 170 58 C250 56 316 132 360 220Z" style="fill:var(--ttv-lua-dam)"/>
+          <g clip-path="url(#kpDoi)">
+            <path d="M0 92 Q180 64 360 92 V104 Q180 76 0 104Z" style="fill:var(--ttv-lua-sang)"/>
+            <path d="M0 104 Q180 76 360 104 V114 Q180 86 0 114Z" style="fill:var(--ttv-lua)"/>
+            <path d="M0 128 Q180 100 360 128 V140 Q180 112 0 140Z" style="fill:var(--ttv-lua-sang)"/>
+            <path d="M0 140 Q180 112 360 140 V150 Q180 122 0 150Z" style="fill:var(--ttv-lua)"/>
+            <path d="M0 164 Q180 136 360 164 V176 Q180 148 0 176Z" style="fill:var(--ttv-lua-sang)"/>
+            <path d="M0 176 Q180 148 360 176 V186 Q180 158 0 186Z" style="fill:var(--ttv-lua)"/>
+            <path d="M0 200 Q180 172 360 200 V220 H0Z" style="fill:var(--ttv-lua-sang)"/>
+          </g>
+          <!-- nhà sàn nhỏ -->
+          <g transform="translate(140 14)">
+            <rect x="8" y="22" width="44" height="22" rx="3" style="fill:var(--ttv-kem-rom)"/>
+            <path d="M-2 24 L30 2 L62 24Z" style="fill:var(--kp-mai)"/>
+            <rect x="12" y="44" width="4" height="10" style="fill:var(--kp-mai)"/><rect x="44" y="44" width="4" height="10" style="fill:var(--kp-mai)"/>
+            <rect x="26" y="28" width="9" height="16" rx="2" style="fill:var(--kp-mai)"/>
+          </g>
+        </svg>
+        <!-- Vịnh đá vôi + bản đồ chữ S (phải) -->
+        <svg class="kp-t-vinh" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax meet" focusable="false">
+          <path d="M0 260 C24 216 80 196 150 190 Q270 178 420 176 V260Z" style="fill:var(--kp-bien)"/>
+          <path d="M90 226 q16-6 32 0 M200 214 q16-6 32 0 M320 232 q16-6 32 0" style="fill:none;stroke:var(--ttv-may);stroke-width:4;stroke-linecap:round"/>
+          <g style="fill:var(--kp-nui)">
+            <path d="M120 196 C112 150 124 116 146 112 C168 110 176 150 170 196Z"/>
+            <path d="M176 194 C172 168 180 150 194 150 C208 152 210 172 206 194Z"/>
+            <path d="M330 188 C322 132 338 96 362 94 C388 96 394 140 388 188Z"/>
+          </g>
+          <g style="fill:var(--kp-nui-dam)">
+            <path d="M146 112 C168 110 176 150 170 196 H156 C160 156 158 130 146 112Z"/>
+            <path d="M362 94 C388 96 394 140 388 188 H372 C376 140 374 112 362 94Z"/>
+          </g>
+          <!-- thuyền buồm -->
+          <g transform="translate(244 192)">
+            <path d="M0 18 H52 L44 30 H8Z" style="fill:var(--kp-mai)"/>
+            <path d="M24 16 V-22 L46 12Z" style="fill:var(--ttv-chinh)"/>
+            <path d="M22 16 V-14 L6 12Z" style="fill:var(--ttv-sao)"/>
+          </g>
+          <!-- thẻ bản đồ chữ S cách điệu -->
+          <g transform="translate(222 6)">
+            <rect width="132" height="164" rx="22" style="fill:var(--ttv-the)"/>
+            <rect x="8" y="8" width="116" height="148" rx="16" style="fill:var(--kp-bien)"/>
+            <path d="M44 30 C70 22 84 38 72 56 C62 70 62 84 74 102 C88 124 92 146 80 168" transform="translate(0 -14)" style="fill:none;stroke:var(--ttv-goc);stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/>
+            <ellipse cx="46" cy="22" rx="26" ry="13" style="fill:var(--ttv-goc)"/>
+            <ellipse cx="72" cy="148" rx="14" ry="10" style="fill:var(--ttv-goc)"/>
+            <g style="fill:var(--ttv-goc-dam)">
+              <circle cx="100" cy="74" r="3"/><circle cx="107" cy="80" r="2.5"/><circle cx="98" cy="84" r="2"/>
+              <circle cx="104" cy="122" r="2.5"/><circle cx="111" cy="130" r="2"/><circle cx="100" cy="134" r="2.5"/><circle cx="109" cy="140" r="2"/>
+            </g>
+            <path d="M48 12 l3.2 6.6 7.2 1 -5.2 5 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.2 -5 7.2 -1z" style="fill:var(--ttv-sao)"/>
+            <path d="M46 28 C40 60 66 70 62 100 C58 124 74 132 70 146" style="fill:none;stroke:var(--ttv-chinh);stroke-width:2.5;stroke-dasharray:4 5;stroke-linecap:round"/>
+          </g>
+        </svg>
+        <img class="kp-t-trau" src="https://mau.cvcec.org/assets/trau-hiking.png" alt="" width="292" height="353">
+      </div>
+      <div class="kp-noi-dung">
+        <h1 class="kp-ten" data-en="Explore Vietnam">Khám phá Việt Nam</h1>
+        <p class="kp-phu" data-en="Walk the S-shaped country with Trâu Con">Cùng Trâu Con đi dọc dải đất chữ S</p>
+        <section class="hero">
+          <div class="bubble"><p class="kp-chao" id="heroTitle">Chào các bạn! Mình là Trâu Con.</p><p id="heroText">Cùng mình đi dọc chữ S từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé!</p></div>
+        </section>
+        <!-- 30-11-2026 (CVCEC): Tổng quan, Mục tiêu, Hướng dẫn cho cha mẹ & thầy cô chuyển sang Sổ tay hướng dẫn của cổng -->
+        <p class="kp-so-tay"><a class="ttv-nut-phu ttv-nut-nho" href="https://vietclass.cvcec.org/guide-book/#goc-vietnam" data-ttv-so-tay="vietnam" data-en="Guide book">Sổ tay hướng dẫn</a></p>
+      </div>
       <div class="chang-row" id="changRow"></div>
     </div>
 
