@@ -1123,8 +1123,7 @@
       <h3 style="margin:16px 0 4px">${T('Dành cho bố mẹ / thầy cô', 'For parents / teachers')}</h3>
       <div class="row"><button class="btn ghost sm" id="unlockAll">${T('🔓 Mở khoá tất cả trạm', '🔓 Unlock all stops')}</button><button class="btn ghost sm" id="resetAll">${T('↺ Bắt đầu lại hành trình', '↺ Restart the journey')}</button></div>
       <p style="font-size:14px;color:var(--ink-2)">${T('Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút "Mở khoá" để bé học tiếp.', 'Progress and gold stars are saved in this device’s browser. On a new device, parents can use “Unlock” to continue.')}</p>
-      <p class="lk-cham"><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a> · <button type="button" class="linkbtn" id="termsBtn2" style="font-weight:700">Lưu ý về sử dụng tài liệu · Terms of use</button></p>`);
-    $('#termsBtn2', m).onclick = () => { m.close(); showTerms(); };
+      <p class="lk-cham"><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a></p>`);
     $('#setName', m).oninput = e => { state.name = e.target.value.trim(); save(); };
     $('#sndBtn', m).onclick = e => { state.sound = !state.sound; save(); if (!state.sound) Voice.stop(); e.target.textContent = amThanh(state.sound); e.target.classList.toggle('ghost', !state.sound); };
     $('#testVoice', m).onclick = () => {
