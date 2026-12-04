@@ -1,137 +1,18 @@
-Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-1.00  Quần đảo Hoàng Sa gồm hơn 30 đảo, đá, cồn và bãi. Ngày nay Hoàng Sa là một đặc khu của thành phố Đà Nẵng.  |  Quần đảo Hoàng Sa gồm hơn 30 đảo, đá, cồn và bãi. Ngày nay, Hoàng Sa là một đặc khu của thành phố Đà Nẵng.
-1.00  "Hoàng Sa" có nghĩa là gì?  |  Hoàng sa có nghĩa là gì?
-0.50  Cát vàng  |  Cát vang
-0.50  Núi đỏ  |  Núi Đò
-0.83  "Hoàng" là vàng, "Sa" là cát. Hoàng Sa nghĩa là cát vàng.  |  Hoàng là vàng, xa là cát Hoàng xa nghĩa là cát vàng
-1.00  Quần đảo Hoàng Sa thuộc thành phố nào?  |  quần đảo Hoàng Sa thuộc thành phố nào?
-1.00  Cần Thơ  |  Cần Thơ
-1.00  Quần đảo Hoàng Sa nằm ở đâu?  |  Quần đảo Hoàng Sa nằm ở đâu?
-1.00  Biển Đông  |  Biển Đông
-0.50  Hồ Gươm  |  Hồ gơm
-Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.50  Trên núi  |  Chén Núi
-0.83  Hoàng Sa nằm ở Biển Đông.  |  Hoàng xa nằm ở Biển Đông
-0.92  Trâu Con đố các bạn tìm trên bản đồ Việt Nam nhé!  |  Châu con đố các bạn tìm trên bản đồ Việt Nam nhé!
-1.00  Bạn đã tìm thấy quần đảo Hoàng Sa – Bãi Cát Vàng của Việt Nam!  |  Bạn đã tìm thấy quần đảo Hoàng Sa, bãi cát vàng của Việt Nam.
-1.00  Chạm vào thành phố Đà Nẵng  |  chạm vào thành phố Đà Nẵng.
-1.00  Chạm vào quần đảo Hoàng Sa  |  chạm vào quần đảo Hoàng Sa.
-1.00  Chạm vào Thủ đô Hà Nội  |  chạm vào thủ đô Hà Nội
-1.00  "Hoàng" nghĩa là gì?  |  Hoàng nghĩa là gì?
-1.00  Hoàng nghĩa là vàng.  |  Hoàng nghĩa là Vàng
-1.00  "Sa" nghĩa là gì?  |  Sa nghĩa là gì?
-0.75  Sa nghĩa là cát.  |  XA nghĩa là CÁT
-0.89  Hoàng Sa = Cát Vàng  |  Hoàng sa bằng cát vàng
 Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.94  Từ Hoàng Sa, Trâu Con quay thuyền về đất liền, cập bờ biển Phú Yên xưa.  |  Từ Hoàng Sa, châu con quay thuyền về đất liền, cập bờ biển phú yên xưa.
-0.94  Các bạn nhìn kìa, những cột đá xếp sát nhau như những chồng đĩa khổng lồ!  |  Các bạn nhìn kìa, những cột đá xếp sát nhau như những trồng đĩa khổng lồ.
-0.80  Đây là Ghềnh Đá Đĩa.  |  Đây là gình đá đĩa.
-0.90  Từ rất lâu rồi, dung nham núi lửa chảy ra biển, nguội đi và nứt thành những cột đá này.  |  từ rất lâu rồi, dùng nham núi lửa chảy ra biển, ngụi đi và nứt thành những cột đá này.
-0.90  Nhiều cột đá có sáu cạnh, giống như tổ ong.  |  nhiều cụt đá có 6 cạnh, giống như tổ ong.
-0.85  Ghềnh Đá Đĩa có những cột đá xếp sát nhau như chồng đĩa.  |  Gành đá đĩa có những cột đá xếp sát nhau như trồng đĩa.
-0.77  Các cột đá được tạo ra khi dung nham núi lửa nguội đi.  |  Các cột đá được tạo ra khi dùng nhàm núi lửa ngụi đi.
-0.89  Nhiều cột đá có sáu cạnh, giống tổ ong.  |  nhiều cụt đá có 6 cạnh, giống tổ ong
-0.79  Hôm nay, mình đưa các bạn đến Ghềnh Đá Đĩa ở tỉnh Đắk Lắk.  |  Hôm nay, mình đưa các bạn đến khảnh đá đĩa ở tỉnh Đắc Lắc.
-0.50  cột đá  |  Cụt đá
-1.00  cái đĩa  |  Cái đĩa
-0.00  tổ ong  |  Độ ông
-0.80  Cột đá đứng sát nhau.  |  Cột đã đứng sát nhau
-0.83  Mẹ xếp chồng đĩa lên bàn.  |  Mẹ xếp chổm đĩa lên bàn.
-0.83  Núi lửa phun ra dung nham.  |  Núi Lửa, Phun Gia Dung Nham
-0.86  Tổ ong có nhiều ô sáu cạnh.  |  Tổ ong có nhiều ô sấu cạnh
-1.00  Bánh canh hẹ  |  Bánh canh hẹ
-Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-1.00  Bánh canh hẹ là món ăn dân dã của Phú Yên xưa, sợi bánh mềm, ăn với lá hẹ xanh.  |  Bánh canh hẹ là món ăn dân dã của Phú Yên xưa. Sợi bánh mềm ăn với lá hẹ xanh.
-0.92  Ghềnh Đá Đĩa được tạo nên từ dung nham núi lửa. Trên thế giới chỉ có ít nơi có những cột đá đẹp như vậy.  |  Gành đá đĩa được tạo nên từ dung nham núi lửa, trên thế giới chỉ có ít nơi có những cụt đá đẹp như vậy.
-0.89  Cột đá ở Ghềnh Đá Đĩa giống cái gì?  |  Cột đá ở gầnh đá đĩa, giống cái gì?
-0.50  Cây kem  |  Cứi kem
-0.50  Chồng đĩa  |  Trồng đĩa
-0.50  Quả bóng  |  quả bỏng
-0.80  Các cột đá xếp sát nhau như những chồng đĩa.  |  Các cụt đá xếp sát nhau như những trồng đĩa.
-1.00  Các cột đá được tạo ra từ đâu?  |  Các cột đá được tạo ra từ đâu?
-0.50  Dung nham núi lửa  |  dung nham đối lừa
-1.00  Tuyết rơi  |  Tuyết rơi!
-0.73  Dung nham núi lửa nguội đi và nứt thành cột đá.  |  dùng nham núi lửa ngụi đi và nứt thành cụt đá.
-1.00  Nhiều cột đá ở đây có mấy cạnh?  |  Nhiều cột đá ở đây có mấy cạnh
-0.00  Hai cạnh  |  Hãy đăng ký kênh để ủng hộ kênh mình nhé.
-1.00  Không có cạnh  |  Không có cạnh
-0.00  Sáu cạnh  |  sẩu gây
-0.85  Nghe Trâu Con nhờ, rồi chạm vào đúng những hình cần tìm nhé!  |  Nghe châu con nhở, rồi chạm vào đúng những hình cần tìm nhé!
-0.86  Bạn nhận biết các hình rất giỏi!  |  Bạn nhận biết các hình rất xói
-0.86  Chạm vào tất cả hình sáu cạnh  |  chạm vào tất cả hình xấu cạnh.
-1.00  Chạm vào tất cả hình tròn  |  chạm vào tất cả hình tròn.
-0.50  Nhặt 4 vỏ ốc  |  Nhật bốn phò ốc
-Lô 16 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
-Lô 16 câu không cắt được, chia đôi để đọc lại
-Lô 8 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.93  Trâu Con đi tiếp về phía Nam tới Khánh Hoà, rồi đi bộ băng qua đồi cát và ghềnh đá để lên Mũi Đôi đón bình minh.  |  Châu con đi tiếp về phía nam, tới Khánh Hòa, rồi đi bộ băng qua đồi cát và gành đá để lên mũi đôi đón Bình Minh.
-1.00  Mình đang ở Mũi Đôi – điểm cực Đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất cả nước!  |  Mình đang ở Mũi Đôi, điểm cực đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất cả nước.
-0.84  Gần đây là Nha Trang với vịnh biển xanh và những rạn san hô đầy màu sắc dưới nước.  |  gần đây là Nha Trang với vịnh biển xanh và những dạn sàn hồ đầy màu sắc dưới nước.
-1.00  Mũi Đôi là điểm cực Đông trên đất liền của Việt Nam.  |  mũi đôi là điểm cực đông trên đất liền của Việt Nam.
-1.00  Ở Mũi Đôi, ta đón bình minh sớm nhất Việt Nam.  |  Ở mũi đôi, ta đón bình minh sớm nhất Việt Nam.
-1.00  Biển Nha Trang có nhiều san hô và cá đầy màu sắc.  |  Biển Nha Trang có nhiều san hô, và cá đầy màu sắc.
-1.00  Hôm nay, mình đưa các bạn đến Mũi Đôi ở tỉnh Khánh Hoà.  |  Hôm nay mình đưa các bạn đến mũi đôi ở tỉnh Khánh Hòa.
-1.00  bình minh  |  Bình minh
-1.00  mặt trời  |  Mặt trời!
-0.00  san hô  |  Chanh hồ
-0.50  cá biển  |  Cá biên
-1.00  Bình minh lên trên biển.  |  Bình minh lên trên biển
-0.75  Mặt trời đỏ rực.  |  Mặt trời đỏ giực
-0.67  San hô có nhiều màu.  |  Shanho có nhiều màu
-0.67  Cá biển bơi quanh san hô.  |  Cá biển bơi quanh shan hồ
-0.40  Bún chả cá Nha Trang  |  Bún Chà Cả Nhà Trang
-Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.65  Bún ăn với chả cá chiên vàng và nước dùng ngọt thanh – món ăn sáng nổi tiếng của Nha Trang.  |  Bún, ăn với chả cá chiên vàng và nước dùng ngọt thanh, món ăn sáng nổi tiếng của Nha Trang, khu bảo tồn biển Hòn Môn ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.
-0.95  Khu bảo tồn biển Hòn Mun ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.  |  Khu bảo tồn biển Hòn Môn ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.
-1.00  Mũi Đôi là điểm cực nào của Việt Nam (trên đất liền)?  |  mũi đôi là điểm cực nào của Việt Nam trên đất liền.
-0.50  Cực Bắc  |  cực mắc
-1.00  Ở Mũi Đôi, ta được đón gì sớm nhất Việt Nam?  |  Ở mũi đôi, ta được đón gì sớm nhất Việt Nam?
-1.00  Hoàng hôn  |  Hoàng hôn
-1.00  Mũi Đôi đón bình minh sớm nhất Việt Nam.  |  mũi đôi đón bình minh sớm nhất Việt Nam.
-1.00  Dưới biển Nha Trang có nhiều gì đẹp?  |  dưới biển Nha Trang có nhiều gì đẹp.
-0.50  Cây thông  |  Gây thông
-1.00  Chạm vào ông mặt trời để đón bình minh. Sau đó, đếm xem có bao nhiêu chú cá nhé!  |  chạm vào ông mặt trời để đón bình minh, sau đó đếm xem có bao nhiêu chú cá nhé.
-0.94  Trâu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.  |  Châu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.
-1.00  Mình đã tới quần đảo Trường Sa!  |  Mình đã tới quần đảo Trường Sa
-0.83  "Trường Sa" nghĩa là "cát dài".  |  trường xa, nghĩa là cát dài
-1.00  Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của Tổ quốc.  |  Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của tổ quốc.
-0.93  Trên đảo Trường Sa Lớn còn có trường học cho các bạn nhỏ nữa đấy.  |  Trên đảo trường xa lớn còn có trường học cho các bạn nhỏ nữa đấy.
-0.78  Cây bàng vuông là biểu tượng của Trường Sa.  |  cây bảng vuông là biểu tượng của trường xa.
-1.00  Quần đảo Trường Sa thuộc tỉnh Khánh Hoà.  |  quần đảo Trường Sa thuộc tỉnh Khánh Hòa.
-1.00  Hôm nay, mình đưa các bạn ra quần đảo Trường Sa, thuộc tỉnh Khánh Hoà.  |  Hôm nay, mình đưa các bạn ra quần đảo Trường Sa thuộc tỉnh Khánh Hòa.
-0.67  cây bàng vuông  |  cây bằng vuông.
-1.00  chú bộ đội  |  Chú Bộ đội
-1.00  con tàu  |  Con tàu
-0.50  lá thư  |  Lả thư
-0.86  Cây bàng vuông đứng vững trước gió.  |  cây bảng vuông đứng vững trước gió.
-1.00  Chú bộ đội canh giữ đảo.  |  Chú bộ đội canh giữ đảo
-1.00  Con tàu ra đảo xa.  |  Con tàu ra đảo xa
-1.00  Em viết lá thư gửi chú bộ đội.  |  Em viết lá thư, gửi chú bộ đội.
-1.00  Vườn rau giữa biển  |  Vườn rau giữa biển
-Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-1.00  Nước ngọt trên đảo rất quý. Các chú bộ đội chăm chút từng luống rau xanh để có bữa cơm ngon giữa biển khơi.  |  Nước ngọt trên đảo rất quý Các chú bộ đội chăm chút từng luống rau xanh để có bữa cơm ngon giữa biển khơi
-0.90  Cây bàng vuông là biểu tượng của Trường Sa – cây chịu được gió mạnh, nắng nóng và hơi muối của biển.  |  cây bảng vuông là biểu tượng của trường xa, cây chịu được gió mạnh, nắng nóng và hơi muối của biển.
-0.83  "Trường Sa" có nghĩa là gì?  |  Trường xa có nghĩa là gì?
-0.50  Cát dài  |  Cắt dài
-0.67  "Trường" là dài, "Sa" là cát. Trường Sa nghĩa là cát dài.  |  Chuồng là dài, sa là cắt, chuồng sa nghĩa là cắt dài
-1.00  Cây gì là biểu tượng của quần đảo Trường Sa?  |  Cây gì là biểu tượng của quần đảo Trường Sa?
-0.50  Cây táo  |  cây tảo
-0.86  Quần đảo Trường Sa thuộc tỉnh nào?  |  Quân đảo Trường Sa thuộc tỉnh nào.
-0.50  Khánh Hoà  |  Hình hòa
-1.00  Điện Biên  |  Điện biên
-Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-Lô 10 câu có đoạn cắt hỏng (chúc: đoạn quá ngắn) – chia đôi để đọc lại
-1.00  Cùng viết thư gửi các chú bộ đội nhé! Chạm vào các chữ theo đúng thứ tự để tạo thành câu.  |  Cùng viết thư gửi các chú bộ đội nhé. Chạm vào các chữ theo đúng thứ tự để tạo thành câu.
-1.00  Thư đã gửi tới các chú bộ đội, cây bàng vuông đã lớn!  |  Thư đã gửi tới các chú bộ đội, cây bàng vuông đã lớn.
-0.00  Cháu  |  Chào!
-1.00  chúc  |  Chúc!
-1.00  các chú  |  Các chú
-Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-1.00  luôn  |  Luôn
-0.50  mạnh khoẻ  |  Mạnh khóe!
-1.00  Cháu chúc các chú luôn mạnh khoẻ!  |  Cháu chúc các chú luôn mạnh khỏe!
-1.00  yêu  |  Yêu
-0.50  biển đảo  |  Biển đạo
-1.00  Việt Nam  |  Việt Nam
-1.00  Cháu yêu biển đảo Việt Nam!  |  Cháu yêu biển đảo Việt Nam
+0.86  Từ biển khơi trở về đất liền, Trâu Con đi xe khách lên cao nguyên đất đỏ bazan.  |  từ biển khơi trở về đất liền, châu con đi xe khách lên cao nguyên đất đỏ ba gian.
+1.00  Mình lên tới Tây Nguyên rồi!  |  Mình lên tới Tây Nguyên rồi!
+0.90  Buôn Ma Thuột được gọi là "thủ phủ cà phê".  |  Buôn ma thuật được gọi là Thủ phủ Cà phê.
+0.86  Người Ê Đê ở đây sống trong những ngôi nhà dài.  |  Người ED ở đây sống trong những ngôi nhà dài.
+0.91  Và nghe kìa – tiếng cồng chiêng vang vọng khắp núi rừng!  |  Và nghe kìa, tiếng cổng chiêng vang vọng khắp núi rừng.
+0.83  Cồng chiêng Tây Nguyên là di sản văn hoá của nhân loại.  |  Cộng Triêng Tây Nguyên là di sản văn hóa của nhân loại.
+0.82  Người Ê Đê sống trong những ngôi nhà dài.  |  Người ED sống trong những ngôi nhà dài.
+0.86  Hôm nay, mình đưa các bạn đến Buôn Ma Thuột ở tỉnh Đắk Lắk.  |  Hôm nay mình đưa các bạn đến Buôn Ma Thuột ở tỉnh Đắc Lắc.
+0.50  cồng chiêng  |  Cộng chiêng
+1.00  con voi  |  Con voi
+1.00  nhà dài  |  Nhà dài
+0.86  Tiếng cồng chiêng vang khắp núi rừng.  |  Tiếng cổng chiêng vang khắp núi rừng
+1.00  Ông thích uống cà phê.  |  Ông thích uống cà phê
+0.83  Con voi có cái vòi dài.  |  Con voi có cái voi dài
+0.77  Người Ê Đê sống trong nhà dài.  |  Người ED sống trong nhà dài
+0.00  Bơ Đắk Lắk  |  Bờ đắc lắc
+0.87  Quả bơ Đắk Lắk béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!  |  Quả bơ đắc lắc béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!
