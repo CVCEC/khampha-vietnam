@@ -10,11 +10,15 @@ Sau mỗi lô, nếu kho có tools/gan_giong.py thì chạy để trang biết c
 
 Cột "cach" (cách đọc):  (trống) câu thường · van = chữ cái, vần, đánh vần · truyen = kể chuyện
                         nhip = đồng dao, vè đọc theo nhịp · ca-bai = cả bài đồng dao (đọc riêng, một lô một bài)
+                        en = câu TIẾNG ANH (giải thích cho người nước ngoài): đọc tiếng Anh, giọng nữ (GIONG_EN),
+                             Whisper nghe lại bằng tiếng Anh. Tên riêng tiếng Việt trong câu vẫn đọc kiểu Việt.
 
 Biến môi trường (đặt trong giong-ai/chay.txt):
   GEMINI_API_KEY   khoá API (GitHub secret)
   GIONG            tên giọng (mặc định Kore)
   GIONG_VUNG       bac | nam (mặc định bac)
+  GIONG_EN         giọng cho câu tiếng Anh (cột cach = en); mặc định Kore (giọng nữ)
+  UU_TIEN          làm trước các câu có cách đọc này, ví dụ "en" (tuỳ chọn; mặc định giữ thứ tự can-doc.tsv)
   LO               số câu tối đa mỗi lượt gọi (mặc định 20)
   LO_CHU           số chữ cái tối đa mỗi lượt gọi (mặc định 700)
   TOI_DA_LUOT      số lượt gọi tối đa trong lần chạy này (mặc định 400)
@@ -40,6 +44,8 @@ MODELS = [m for m in [os.environ.get('MODEL', '').strip(),
 LO = int(os.environ.get('LO') or 20)
 LO_CHU = int(os.environ.get('LO_CHU') or 700)
 GIONG = (os.environ.get('GIONG') or 'Kore').strip()
+GIONG_EN = (os.environ.get('GIONG_EN') or 'Kore').strip()   # Kore là giọng nữ của Gemini
+UU_TIEN = [x.strip() for x in (os.environ.get('UU_TIEN') or '').split(',') if x.strip()]
 TEN = (os.environ.get('TEN_GOC') or 'góc học').strip()
 TOI_DA = int(os.environ.get('TOI_DA_LUOT') or 400)
 HAN = time.time() + 60 * int(os.environ.get('PHUT') or 300)
@@ -106,7 +112,22 @@ CACH = {
 }
 
 
+def ngon_ngu(cach):
+    """Mã ngôn ngữ cho Whisper theo cách đọc."""
+    return 'en' if cach == 'en' else 'vi'
+
+
 def loi_nhac(cau, cach=''):
+    if cach == 'en':
+        head = ("Read the following English lines aloud for children and adults who are learning Vietnamese. "
+                "Use a warm, friendly, natural female voice with clear standard North American English. "
+                "Speak at a calm, moderate pace, clearly and brightly, never whispering or mumbling. "
+                "Vietnamese names and words inside the lines (for example Lũng Cú, phở, Trâu Con) should be "
+                "pronounced the Vietnamese way. Read each line exactly as written, once, in order, without adding, "
+                "skipping or explaining anything.")
+        if len(cau) > 1:
+            head += " Pause between lines."
+        return head + "\n\n" + " [long pause] [long pause]\n".join(cau)
     head = ("Read the following Vietnamese lines aloud for young children who are learning Vietnamese. "
             f"Use {GIONG_VN.get(VUNG, GIONG_VN['bac'])} and a warm, friendly, natural voice. Speak slowly and very clearly, "
             "pronouncing every tone carefully. Read each line exactly as written, once, in order, without adding, "
@@ -221,18 +242,18 @@ def dong_hang(exp, rec):
     return vt
 
 
-def cat_theo_chu(wav, cau):
+def cat_theo_chu(wav, cau, nn='vi'):
     """Dùng mốc thời gian từng chữ của Whisper để tìm chỗ chuyển câu, rồi cắt ở khoảng lặng gần đó."""
     nap_whisper()
-    segs, _ = _whisper.transcribe(str(wav), language='vi', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+    segs, _ = _whisper.transcribe(str(wav), language=nn, beam_size=5, word_timestamps=True, condition_on_previous_text=False)
     rec = []  # (chữ, đầu, cuối)
     for sg in segs:
         for w in (sg.words or []):
-            for t in chuan(w.word):
+            for t in chuan(w.word, nn):
                 rec.append((t, w.start, w.end))
     exp, dong = [], []
     for i, c in enumerate(cau):
-        for t in chuan(c):
+        for t in chuan(c, nn):
             exp.append(t); dong.append(i)
     if not rec or not exp:
         return None
@@ -282,9 +303,9 @@ def nap_whisper():
         _whisper = WhisperModel('medium', device='cpu', compute_type='int8')
 
 
-def nghe(mp3):
+def nghe(mp3, nn='vi'):
     nap_whisper()
-    segs, _ = _whisper.transcribe(str(mp3), language='vi', beam_size=5, vad_filter=False, condition_on_previous_text=False)
+    segs, _ = _whisper.transcribe(str(mp3), language=nn, beam_size=5, vad_filter=False, condition_on_previous_text=False)
     return ' '.join(s.text.strip() for s in segs).strip()
 
 
@@ -307,7 +328,9 @@ def doc_so(n):
     return str(n)
 
 
-def chuan(t):
+def chuan(t, nn='vi'):
+    if nn != 'vi':   # tiếng Anh: không đổi số sang chữ Việt
+        return re.sub(r'[^\w\s]', ' ', nfc(t).lower()).split()
     t = re.sub(r'\d+', lambda m: ' ' + doc_so(int(m.group())) + ' ', nfc(t))
     for cu, moi in DAU_CU.items():   # khoẻ / khỏe, hoà / hòa… là cùng một chữ
         t = t.replace(cu, moi)
@@ -316,8 +339,8 @@ def chuan(t):
     return t.split()
 
 
-def giong_nhau(a, b):
-    return round(difflib.SequenceMatcher(None, chuan(a), chuan(b)).ratio(), 2)
+def giong_nhau(a, b, nn='vi'):
+    return round(difflib.SequenceMatcher(None, chuan(a, nn), chuan(b, nn)).ratio(), 2)
 
 
 # ---------- lưu lên GitHub ----------
@@ -347,7 +370,8 @@ def main():
     for l in TSV.read_text(encoding='utf-8').splitlines()[1:]:
         tep, chu, nhom, cach = (l.split('\t') + ['', '', '', ''])[:4]
         if tep and chu:
-            rows.append({'ma': tep, 'giong': GIONG, 'chu': chu.replace('\\n', '\n'), 'nhom': nhom, 'cach': cach.strip()})
+            cach = cach.strip()
+            rows.append({'ma': tep, 'giong': GIONG_EN if cach == 'en' else GIONG, 'chu': chu.replace('\\n', '\n'), 'nhom': nhom, 'cach': cach})
     bo = set((OUT / 'bo.txt').read_text(encoding='utf-8').split()) if (OUT / 'bo.txt').exists() else set()
     kt = doc_tsv(KT, 2)
     loi = doc_tsv(LOI, 2)
@@ -360,6 +384,8 @@ def main():
     viec = con_lai()
     if CHI:
         viec = [r for r in viec if r['nhom'] in CHI]
+    if UU_TIEN:   # làm trước các câu có cách đọc trong UU_TIEN (giữ thứ tự trong mỗi phần)
+        viec = [r for r in viec if r['cach'] in UU_TIEN] + [r for r in viec if r['cach'] not in UU_TIEN]
 
     luot, moi, ghi_chu = 0, 0, ''
     tmp = pathlib.Path(tempfile.mkdtemp())
@@ -369,7 +395,8 @@ def main():
         can = sum(1 for k, v in kt.items() if (ROOT / k).exists() and diem_cua(v) < 0.75)
         return (f"# Giọng đọc AI – trạng thái ({TEN})\n\n"
                 f"- Lần chạy gần nhất: {datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC\n"
-                f"- Mô hình: {model_dung or '(chưa gọi được)'} · giọng {GIONG} · {'miền Nam' if VUNG == 'nam' else 'miền Bắc'}\n"
+                f"- Mô hình: {model_dung or '(chưa gọi được)'} · giọng {GIONG} · {'miền Nam' if VUNG == 'nam' else 'miền Bắc'}"
+                + (f" · câu tiếng Anh: giọng nữ {GIONG_EN} ({sum(1 for r in rows if r['cach'] == 'en' and tep_cua(r).exists())}/{sum(1 for r in rows if r['cach'] == 'en')})" if any(r['cach'] == 'en' for r in rows) else '') + "\n"
                 f"- Đã có tiếng: **{xong} / {tong}** câu (lần này thêm {moi}, dùng {luot} lượt gọi)\n"
                 f"- Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): {can}\n"
                 f"- Câu bỏ qua theo yêu cầu (bo.txt): {len(bo)} · câu lỗi: {sum(1 for v in loi.values() if int(v[0] or 0) >= 2)}\n"
@@ -398,6 +425,7 @@ def main():
                 ghi_chu = 'Dừng vì đủ thời gian / số lượt của lần chạy này – lần sau làm tiếp.'; break
             nhom = hang.pop(0)
             cau = [doc_cho_may(r['chu']) for r in nhom]
+            nn = ngon_ngu(nhom[0]['cach'])
             pcm, loi_goi = None, None
             for thu in range(2):            # Gemini đôi khi không trả tiếng ("audio stream could not be completed"): gọi lại một lần
                 if luot >= TOI_DA: break
@@ -423,7 +451,7 @@ def main():
             ff('-f', 's16le', '-ar', str(rate), '-ac', '1', '-i', str(raw), str(wav))
             doan = cat_lo(wav, len(nhom))
             if doan is None and len(nhom) > 1:
-                doan = cat_theo_chu(wav, cau)
+                doan = cat_theo_chu(wav, cau, nn)
                 ghi(f'Lô {len(nhom)} câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper' + ('' if doan else ' – không được'))
             if doan is None:
                 ghi(f'Lô {len(nhom)} câu không cắt được, chia đôi để đọc lại')
@@ -436,18 +464,18 @@ def main():
                 try:
                     if b - a < 0.25: raise ValueError('đoạn quá ngắn')
                     xuat_mp3(wav, a, b, out)
-                    nghe_duoc = nghe(out)
+                    nghe_duoc = nghe(out, nn)
                 except Exception as e:   # đoạn cắt hỏng (rỗng, quá ngắn…)
                     hong = f'{r["chu"]}: {str(e)[:120]}'; break
-                kq.append((r, out, nghe_duoc, giong_nhau(doc_cho_may(r['chu']), nghe_duoc)))
+                kq.append((r, out, nghe_duoc, giong_nhau(doc_cho_may(r['chu']), nghe_duoc, nn)))
             if hong:
                 ghi(f'Lô {len(nhom)} câu có đoạn cắt hỏng ({hong})' + (' – chia đôi để đọc lại' if len(nhom) > 1 else ''))
                 if len(nhom) > 1:
                     h = len(nhom) // 2; hang[:0] = [nhom[:h], nhom[h:]]
                 continue
             # Cắt lệch: tiếng của một câu giống câu ngay bên cạnh hơn câu của chính nó → bỏ cả lô, chia đôi để đọc lại
-            lech = [r['chu'] for i, (r, _o, nd, d) in enumerate(kq) if d < 0.5 and len(chuan(r['chu'])) >= 3 and any(
-                giong_nhau(doc_cho_may(kq[j][0]['chu']), nd) >= max(0.6, d + 0.25) for j in (i - 1, i + 1) if 0 <= j < len(kq))]
+            lech = [r['chu'] for i, (r, _o, nd, d) in enumerate(kq) if d < 0.5 and len(chuan(r['chu'], nn)) >= 3 and any(
+                giong_nhau(doc_cho_may(kq[j][0]['chu']), nd, nn) >= max(0.6, d + 0.25) for j in (i - 1, i + 1) if 0 <= j < len(kq))]
             if lech and len(nhom) > 1:
                 ghi(f'Lô {len(nhom)} câu bị cắt lệch (ví dụ: {lech[0][:40]}) – chia đôi để đọc lại')
                 h = len(nhom) // 2; hang[:0] = [nhom[:h], nhom[h:]]

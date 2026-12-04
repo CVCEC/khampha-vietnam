@@ -31,6 +31,8 @@
   };
 
   const SVGI = Object.assign({}, window.KP_SVGI || {}, {
+    /* sao biển (trò Tìm quanh đảo – Phú Quốc), thay ⭐ là ngôi sao trên trời (04-12-2026) */
+    starfish: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="32.0,7.0 38.5,25.1 57.7,25.7 42.5,37.4 47.9,55.8 32.0,45.0 16.1,55.8 21.5,37.4 6.3,25.7 25.5,25.1" fill="#F08A3C" stroke="#C25E1E" stroke-width="5" stroke-linejoin="round"/><polygon points="32.0,7.0 38.5,25.1 57.7,25.7 42.5,37.4 47.9,55.8 32.0,45.0 16.1,55.8 21.5,37.4 6.3,25.7 25.5,25.1" fill="#F59A4A"/><circle cx="32" cy="34" r="3" fill="#FFE2B8"/><circle cx="32.0" cy="25.0" r="1.8" fill="#FFE2B8"/><circle cx="32.0" cy="18.0" r="1.8" fill="#FFE2B8"/><circle cx="40.6" cy="31.2" r="1.8" fill="#FFE2B8"/><circle cx="47.2" cy="29.1" r="1.8" fill="#FFE2B8"/><circle cx="37.3" cy="41.3" r="1.8" fill="#FFE2B8"/><circle cx="41.4" cy="46.9" r="1.8" fill="#FFE2B8"/><circle cx="26.7" cy="41.3" r="1.8" fill="#FFE2B8"/><circle cx="22.6" cy="46.9" r="1.8" fill="#FFE2B8"/><circle cx="23.4" cy="31.2" r="1.8" fill="#FFE2B8"/><circle cx="16.8" cy="29.1" r="1.8" fill="#FFE2B8"/></svg>',
     gong: '<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="26" fill="#D9A43A" stroke="#8A5A10" stroke-width="3"/><circle cx="32" cy="34" r="17" fill="#E9BE5C" stroke="#B07A1E" stroke-width="2"/><circle cx="32" cy="34" r="8" fill="#C98E25" stroke="#8A5A10" stroke-width="2"/><path d="M14 10 Q32 2 50 10" fill="none" stroke="#6B4A2A" stroke-width="3"/></svg>'
   });
   KP.isSvgIcon = i => !!(i && i.indexOf('svg:') === 0 && SVGI[i.slice(4)]);

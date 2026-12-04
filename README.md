@@ -36,7 +36,7 @@ Sau khi tên miền chạy (từ 15 phút đến vài giờ), vào **Settings �
 
 ## 3. Giọng Trâu Con (giọng AI Kore) – robot `giong-ai/`
 
-Từ 25-11-2026 mọi góc học dùng chung một giọng Trâu Con: **giọng AI Kore** (Google Gemini, miền Bắc). Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) đọc các câu trong `giong-ai/can-doc.tsv` mỗi ngày, lưu tệp vào `audio/kore/` và ghi `js/audio-manifest.js` (`tools/gan_giong.py`). Xem tiến độ ở `giong-ai/trang-thai.md`, cách dùng ở `giong-ai/README.md`.
+Từ 25-11-2026 mọi góc học dùng chung một giọng Trâu Con: **giọng AI Kore** (Google Gemini, miền Bắc). Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) đọc các câu trong `giong-ai/can-doc.tsv` mỗi ngày, lưu tệp vào `audio/kore/` và ghi `js/audio-manifest.js` (`tools/gan_giong.py`). Xem tiến độ ở `giong-ai/trang-thai.md`, cách dùng ở `giong-ai/README.md`. Từ 04-12-2026 robot đọc cả câu tiếng Anh (cột `cach` = `en`, giọng nữ Kore, tệp `audio/kore/e<mã>.mp3`); thêm câu tiếng Anh mới bằng `node tools/tao_can_doc_en.js`.
 
 - Mã API dùng chung khoảng 100 lượt/ngày cho mọi góc, nên mỗi góc có trần lượt gọi trong `giong-ai/chay.txt` (`TOI_DA_LUOT`, kho này 30).
 - `studio.html` (tạo giọng "Elio" bằng tay) đã ngừng dùng: tải gói của nó sẽ thay `js/audio-manifest.js` và xoá mất các câu robot đã làm.

@@ -113,6 +113,8 @@
     };
     const PH = KP.PH;
     Object.keys(PH).forEach(k => { const v = PH[k]; add(typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v, 'vi', 'chung'); });
+    /* Hai dòng hướng dẫn có nút loa đọc tiếng Anh ở chế độ English (hintLine trong app.js) */
+    if (opts.english !== false && KP.PE) add([KP.PE.keysHint, KP.PE.cardsHint], 'en', 'chung');
     (window.STOPS || []).forEach(s => {
       const w = s.name; group = s.id;
       add(s.travel.text, 'vi', w); add(KP.splitSentences(s.story), 'vi', w);
