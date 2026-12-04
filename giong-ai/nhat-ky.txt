@@ -47,3 +47,29 @@ Lô 18 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.67  Bánh tráng nướng  |  Bánh tráng lướng
 1.00  Bánh tráng nướng giòn với trứng và hành, được gọi vui là "pizza Việt Nam".  |  Bánh tráng nướng giòn với trứng và hành được gọi vui là Pizza Việt Nam
 1.00  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.  |  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.
+Lô 18 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 18 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 9 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 9 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+1.00  Đà Lạt được gọi là thành phố gì?  |  Đà Lạt được gọi là thành phố gì?
+1.00  Thành phố biển  |  Thành Phố Biển
