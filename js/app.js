@@ -42,13 +42,18 @@
   /* ---------------- Lưu tiến trình (trên máy này) ---------------- */
   const KEY = 'kpvn-tien-trinh-v1';
   let memState = null;
-  function fresh() { return { v: 1, stars: {}, manual: 0, name: '', sound: true, seen: false }; }
+  function fresh() { return { v: 1, stars: {}, manual: 0, sound: true, seen: false }; }
   function load() {
     try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.v === 1 && v.stars) return Object.assign(fresh(), v); } catch (e) { }
     return memState || fresh();
   }
   const state = KP.state = load();
   function save() { memState = state; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+  /* Quy tắc 9 (CVCEC 04-12-2026): không hỏi, không lưu tên trẻ. Bản cũ có thể đã lưu trường "name"
+     trong khoá kpvn-tien-trinh-v1: chỉ xoá riêng trường này, giữ nguyên khoá, sao và tiến trình. */
+  if (Object.prototype.hasOwnProperty.call(state, 'name')) { delete state.name; try { if (localStorage.getItem(KEY)) save(); } catch (e) { } }
+  /* Tên gõ ở bằng khen / bưu thiếp chỉ dùng lúc in, không lưu vào máy. */
+  let tenIn = '';
   KP.save = save;
   const starCount = () => STOPS.filter(s => state.stars[s.id]).length;
   function unlockedIdx() { let i = 0; while (i < N_STOPS - 1 && state.stars[STOPS[i].id]) i++; return Math.max(i, state.manual || 0); }
@@ -456,7 +461,7 @@
     const h = $('#heroTitle'), p = $('#heroText');
     if (n === 0) { h.textContent = T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.'); p.textContent = T(`Cùng mình đi dọc chữ S qua ${N_STOPS} trạm, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé! Mỗi trạm khám phá xong, các bạn nhận được một ngôi sao vàng.`, `Let’s travel along the S-shaped country through ${N_STOPS} stops, from Lũng Cú Flag Tower to Cà Mau Cape! Each stop you explore earns you a gold star.`); }
     else if (n < N_STOPS) { h.textContent = T(`Bạn đã có ${n} ngôi sao vàng!`, `You have ${n} gold star${n === 1 ? '' : 's'}!`); p.textContent = T(`Trạm tiếp theo: ${cs.name} (${cs.place}). Chạm vào trạm có Trâu Con đứng để đi tiếp nhé.`, `Next stop: ${cs.name} (${cs.place}). Tap the stop where Trâu Con is standing to continue.`); }
-    else { h.textContent = T(`Hoan hô${state.name ? ' ' + state.name : ''}! Bạn đã đi trọn hành trình chữ S!`, `Hooray${state.name ? ' ' + state.name : ''}! You finished the whole S-shaped journey!`); p.textContent = T('Bạn đã trở thành Nhà thám hiểm nhí Việt Nam. In bằng khen thôi!', 'You are now a Young Explorer of Vietnam. Time to print your certificate!'); }
+    else { h.textContent = T('Hoan hô các bạn! Các bạn đã đi trọn hành trình chữ S!', 'Hooray! You finished the whole S-shaped journey!'); p.textContent = T('Bạn đã trở thành Nhà thám hiểm nhí Việt Nam. In bằng khen thôi!', 'You are now a Young Explorer of Vietnam. Time to print your certificate!'); }
     $('#changRow').innerHTML = CHANG.map(c => {
       const list = STOPS.filter(s => s.chang === c.id), got = list.filter(s => state.stars[s.id]).length;
       return `<span class="chip ${got === list.length ? 'done' : ''}"><i style="background:${c.color}"></i>${esc(tenChang(c))} · ${got}/${list.length} ⭐</span>`;
@@ -991,14 +996,14 @@
         <div style="max-width:320px;margin:0 auto">${miniMapStars()}</div></div>`);
       return;
     }
-    const m = modal(`<h2>${T('🏅 Bằng khen của bạn', '🏅 Your certificate')}</h2><div class="field"><label for="certName">${T('Tên ghi trên bằng khen', 'Name on the certificate')}</label><input id="certName" value="${esc(state.name)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
-      <div id="certPrev">${certHTML(state.name)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="printBtn">${T('🖨️ In / Lưu PDF', '🖨️ Print / Save PDF')}</button></div>`, { wide: true, focus: false });
-    $('#certName', m).oninput = e => { state.name = e.target.value.trim(); save(); $('#certPrev', m).innerHTML = certHTML(state.name); };
-    $('#printBtn', m).onclick = () => { $('#printArea').innerHTML = certHTML(state.name); document.body.classList.add('cert-print'); window.print(); setTimeout(() => document.body.classList.remove('cert-print'), 1500); };
+    const m = modal(`<h2>${T('🏅 Bằng khen của bạn', '🏅 Your certificate')}</h2><div class="field"><label for="certName">${T('Tên ghi trên bằng khen', 'Name on the certificate')}</label><input id="certName" value="${esc(tenIn)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
+      <div id="certPrev">${certHTML(tenIn)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="printBtn">${T('🖨️ In / Lưu PDF', '🖨️ Print / Save PDF')}</button></div>`, { wide: true, focus: false });
+    $('#certName', m).oninput = e => { tenIn = e.target.value.trim(); $('#certPrev', m).innerHTML = certHTML(tenIn); };
+    $('#printBtn', m).onclick = () => { $('#printArea').innerHTML = certHTML(tenIn); document.body.classList.add('cert-print'); window.print(); setTimeout(() => document.body.classList.remove('cert-print'), 1500); };
   }
   function showFinale() {
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con">` : ''}<div class="emo" style="font-size:44px">🎉⭐🎉</div>
-      <h2 style="margin:6px 0">${T('Hoan hô', 'Hooray')}${state.name ? ' ' + esc(state.name) : ''}!</h2><p>${T(`Bạn đã đi trọn hành trình từ Lũng Cú tới Cà Mau và thu thập đủ ${N_STOPS} ngôi sao vàng. Cả dải đất chữ S và hai quần đảo Hoàng Sa, Trường Sa đều đã sáng rực!`, `You travelled all the way from Lũng Cú to Cà Mau and collected all ${N_STOPS} gold stars. The whole S-shaped country and the Hoàng Sa and Trường Sa archipelagos are shining bright!`)}</p>
+      <h2 style="margin:6px 0">${T('Hoan hô các bạn', 'Hooray')}!</h2><p>${T(`Các bạn đã đi trọn hành trình từ Lũng Cú tới Cà Mau và thu thập đủ ${N_STOPS} ngôi sao vàng. Cả dải đất chữ S và hai quần đảo Hoàng Sa, Trường Sa đều đã sáng rực!`, `You travelled all the way from Lũng Cú to Cà Mau and collected all ${N_STOPS} gold stars. The whole S-shaped country and the Hoàng Sa and Trường Sa archipelagos are shining bright!`)}</p>
       <button class="btn gold" id="finCert">${T('🏅 Nhận bằng khen', '🏅 Get your certificate')}</button></div>`);
     Snd.star(); Voice.say(PH.finale);
     $('#finCert', m).onclick = () => { m.close(); showCertificate(); };
@@ -1049,7 +1054,7 @@
     let y = wrapText(x, `Hôm nay con cùng Trâu Con đến ${s.name} (${s.place}).`, 480, 320, 640, 46);
     y = wrapText(x, `Con đã học được: ${s.words.map(w => w.w).join(', ')}.`, 480, y + 10, 640, 46);
     x.font = `800 34px ${F}`; x.fillStyle = CHANG_CHU[ch.color] || '#003060';
-    x.fillText(`Con nhớ ông bà nhiều!${state.name ? ' – ' + state.name : ''}`, 480, y + 30);
+    x.fillText(`Con nhớ ông bà nhiều!${tenIn ? ' – ' + tenIn : ''}`, 480, y + 30);
     if (KP.img.mascotLocal && KP._mascotImg) { try { x.drawImage(KP._mascotImg, 1000, 560, 168, 194); } catch (e) { } }
     x.fillStyle = '#5F6670'; x.font = `700 22px ${F}`; x.fillText('Trường Tiếng Việt Của Em · Khám phá Việt Nam · vietnam.cvcec.org', 40, 770);
     if (usedImg) { try { x.getImageData(0, 0, 1, 1); } catch (e) { return drawPostcard(s, true); } }
@@ -1058,7 +1063,7 @@
   function showPostcard(s) {
     const m = modal(`<h2>${T('📮 Gửi bưu thiếp cho ông bà', '📮 Send a postcard to your grandparents')}</h2>
       <p>${T(`Đây là bưu thiếp từ <b>${esc(s.name)}</b>. Bạn có thể ghi âm một lời chào bằng tiếng Việt, rồi nhờ bố mẹ gửi cho ông bà qua Zalo, Messenger…`, `This is a postcard from <b lang="vi">${esc(s.name)}</b>, written in Vietnamese. You can record a greeting in Vietnamese, then ask a parent to send it to your grandparents by Zalo, Messenger…`)}</p>
-      <div class="field"><label for="pcName">${T('Tên của bạn', 'Your name')}</label><input id="pcName" value="${esc(state.name)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
+      <div class="field"><label for="pcName">${T('Tên của bạn', 'Your name')}</label><input id="pcName" value="${esc(tenIn)}" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}"></div>
       <div id="pcWrap" lang="vi"></div>
       <div class="card" style="margin-top:12px"><b>${T('🎙️ Ghi âm lời chào', '🎙️ Record a greeting')}</b><p style="margin:4px 0 10px;font-size:15px">${T('Gợi ý', 'Idea')}: <span lang="vi">"Con chào ông bà! Hôm nay con đến ${esc(s.name)}."</span></p>
       <div class="row" style="margin:0;align-items:center"><button class="btn peach sm" id="recBtn">${T('⏺ Bắt đầu ghi âm', '⏺ Start recording')}</button><audio id="recAudio" controls class="hidden"></audio></div>
@@ -1067,7 +1072,7 @@
     let canvas, audioBlob = null, rec = null;
     const redraw = () => { canvas = drawPostcard(s); canvas.className = 'pc-canvas'; const w = $('#pcWrap', m); w.innerHTML = ''; w.appendChild(canvas); };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(redraw);
-    $('#pcName', m).oninput = e => { state.name = e.target.value.trim(); save(); redraw(); };
+    $('#pcName', m).oninput = e => { tenIn = e.target.value.trim(); redraw(); };
     const recBtn = $('#recBtn', m);
     const recFail = msg => { $('#recNote', m).innerHTML = '⚠️ ' + esc(msg); toast(msg, 4000); };
     recBtn.onclick = async () => {
@@ -1116,15 +1121,10 @@
   function showSettings() {
     const amThanh = on => on ? T('🔊 Âm thanh: Bật', '🔊 Sound: On') : T('🔇 Âm thanh: Tắt', '🔇 Sound: Off');
     const m = modal(`<h2>${T('⚙️ Cài đặt', '⚙️ Settings')}</h2>
-      <div class="field"><label for="setName">${T('Tên của bé (ghi trên bưu thiếp và bằng khen)', 'Learner’s name (shown on the postcard and certificate)')}</label><input id="setName" value="${esc(state.name)}" maxlength="40"></div>
       <div class="row"><button class="btn ${state.sound ? '' : 'ghost'} sm" id="sndBtn">${amThanh(state.sound)}</button><button class="btn ghost sm" id="testVoice">${T('▶ Nghe thử giọng', '▶ Test the voice')}</button></div>
       <p style="font-size:15px;color:var(--ink-2)">${voiceStatus()}</p>
       <p id="voiceCheck" style="font-size:14px;color:var(--ink-2);margin-top:-4px">${Voice.log.length ? T('Lần đọc gần đây: ', 'Recent readings: ') + Voice.log.slice(-5).map(x => T(`${x.n} ký tự ${(x.ms / 1000).toFixed(1)} giây (${x.by})`, `${x.n} characters ${(x.ms / 1000).toFixed(1)} s (${x.by})`)).join(' · ') : ''}</p>
-      <h3 style="margin:16px 0 4px">${T('Dành cho bố mẹ / thầy cô', 'For parents / teachers')}</h3>
-      <div class="row"><button class="btn ghost sm" id="unlockAll">${T('🔓 Mở khoá tất cả trạm', '🔓 Unlock all stops')}</button><button class="btn ghost sm" id="resetAll">${T('↺ Bắt đầu lại hành trình', '↺ Restart the journey')}</button></div>
-      <p style="font-size:14px;color:var(--ink-2)">${T('Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút "Mở khoá" để bé học tiếp.', 'Progress and gold stars are saved in this device’s browser. On a new device, parents can use “Unlock” to continue.')}</p>
       <p class="lk-cham"><a href="https://vietclass.cvcec.org" target="_top" style="font-weight:800;color:var(--green-d)">${T('← Về Trường Tiếng Việt Của Em', '← Back to Trường Tiếng Việt Của Em')}</a></p>`);
-    $('#setName', m).oninput = e => { state.name = e.target.value.trim(); save(); };
     $('#sndBtn', m).onclick = e => { state.sound = !state.sound; save(); if (!state.sound) Voice.stop(); e.target.textContent = amThanh(state.sound); e.target.classList.toggle('ghost', !state.sound); };
     $('#testVoice', m).onclick = () => {
       const out = $('#voiceCheck', m), v = Voice.vi;
@@ -1140,18 +1140,15 @@
         if (lg) out.textContent += ' [' + lg + ']';
       } });
     };
-    $('#unlockAll', m).onclick = () => { m.close(); parentGate(T(`Mở khoá tất cả ${N_STOPS} trạm? (Sao vàng vẫn phải tự học để nhận.)`, `Unlock all ${N_STOPS} stops? (Gold stars still have to be earned by learning.)`), () => { state.manual = N_STOPS - 1; save(); renderMap(); toast(T('Đã mở khoá tất cả trạm', 'All stops unlocked')); }); };
-    $('#resetAll', m).onclick = () => { m.close(); parentGate(T('Xoá toàn bộ sao vàng và bắt đầu lại từ Cột cờ Lũng Cú?', 'Delete all gold stars and start again from Lũng Cú Flag Tower?'), () => { const nm = state.name; Object.assign(state, fresh(), { name: nm, seen: true }); save(); renderMap(); KP.centerOnCurrent(true); toast(T('Đã bắt đầu lại hành trình', 'The journey has restarted')); }); };
   }
 
   function showWelcome() {
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con vẫy tay chào">` : ''}
       <h2 style="margin:6px 0">${T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.')}</h2>
       <p>${T(`Cùng mình đi dọc dải đất hình chữ S qua ${N_STOPS} trạm – từ Cột cờ Lũng Cú ở địa đầu Tổ quốc tới Đất Mũi Cà Mau, ghé thăm cả quần đảo Hoàng Sa và Trường Sa. Mỗi trạm khám phá xong, các bạn nhận được một <b>ngôi sao vàng</b>!`, `Travel with me along the S-shaped country through ${N_STOPS} stops – from Lũng Cú Flag Tower at the northern tip to Cà Mau Cape, visiting the Hoàng Sa and Trường Sa archipelagos too. Each stop you explore earns you a <b>gold star</b>!`)}</p>
-      <div class="field" style="text-align:left"><label for="wName">${T('Tên của bạn là gì? (không bắt buộc)', 'What is your name? (optional)')}</label><input id="wName" maxlength="40" placeholder="${T('Ví dụ: Bảo An', 'For example: Bảo An')}" value="${esc(state.name)}"></div>
       <button class="btn gold" id="wGo">${T('▶ Bắt đầu hành trình', '▶ Start the journey')}</button></div>`, { noX: true });
     $('#wGo', m).onclick = () => {
-      state.name = $('#wName', m).value.trim(); state.seen = true; save(); m.close(); Snd.get();
+      state.seen = true; save(); m.close(); Snd.get();
       Voice.say(PH.welcome);
       KP.centerOnCurrent(true);
     };
