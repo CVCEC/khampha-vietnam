@@ -16,3 +16,15 @@ Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.77  Người Ê Đê sống trong nhà dài.  |  Người ED sống trong nhà dài
 0.00  Bơ Đắk Lắk  |  Bờ đắc lắc
 0.87  Quả bơ Đắk Lắk béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!  |  Quả bơ đắc lắc béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!
+0.95  Không gian văn hoá Cồng chiêng Tây Nguyên đã được UNESCO ghi danh là di sản văn hoá của nhân loại.  |  Không gian văn hóa Cồng Triêng Tây Nguyên đã được UNESCO ghi danh là di sản văn hóa của nhân loại.
+0.75  Buôn Ma Thuột nổi tiếng trồng cây gì?  |  Buôn ma thuật nổi tiếng trong cây gì?
+0.50  Lúa mì  |  Lỡ MÌ
+0.00  Nho  |  Nhá!
+0.90  Buôn Ma Thuột được gọi là thủ phủ cà phê.  |  Buôn ma thuật được gọi là thủ phủ cà phê.
+1.00  Nhạc cụ nào là di sản của Tây Nguyên?  |  Nhạc cụ nào là di sản của Tây Nguyên?
+0.00  Kèn saxophone  |  Cảm ơn các bạn đã xem video hấp dẫn.
+0.67  Người Ê Đê sống trong ngôi nhà gì?  |  Người ED sống trong ngôi nhà dí.
+1.00  Nhà tuyết  |  Nhà tuyết
+0.33  Nhà chọc trời  |  Nhà chóc trôi
+0.87  Nghe và nhìn Trâu Con gõ cồng chiêng, rồi gõ lại đúng như vậy nhé!  |  Nghe và nhìn châu con gõ cổng chiêng, rồi gõ lại đúng như vậy nhé.
+0.89  Tiếng cồng chiêng vang khắp núi rừng Tây Nguyên!  |  Tiếng cổng chiêng vang khắp núi rừng Tây Nguyên
