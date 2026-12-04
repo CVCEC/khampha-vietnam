@@ -28,3 +28,13 @@ Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
 0.33  Nhà chọc trời  |  Nhà chóc trôi
 0.87  Nghe và nhìn Trâu Con gõ cồng chiêng, rồi gõ lại đúng như vậy nhé!  |  Nghe và nhìn châu con gõ cổng chiêng, rồi gõ lại đúng như vậy nhé.
 0.89  Tiếng cồng chiêng vang khắp núi rừng Tây Nguyên!  |  Tiếng cổng chiêng vang khắp núi rừng Tây Nguyên
+Lô 18 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.94  Trâu Con đi xe khách lên cao nguyên Lâm Viên, hai bên đường là rừng thông xanh mát.  |  Châu con đi xe khách lên cao nguyên lâm viên, hai bên đường là rừng thông xanh mát.
+0.80  Brrr, Đà Lạt mát quá!  |  Bư, Đà Lạt mát quá!
+0.90  Đây là "thành phố ngàn hoa", quanh năm se lạnh.  |  Đây là thành phố Ngàn Hoa, quanh năm xe lạnh.
+1.00  Ở giữa thành phố có hồ Xuân Hương, xung quanh là rừng thông, vườn hoa và những vườn dâu tây đỏ mọng.  |  Ở giữa thành phố có hồ Xuân Hương, xung quanh là rừng thông, vườn hoa và những vườn dâu tây đỏ mọng.
+1.00  Đà Lạt được gọi là "thành phố ngàn hoa".  |  Đà Lạt được gọi là thành phố ngàn hoa.
+1.00  Đà Lạt mát mẻ quanh năm.  |  Đà Lạt mát mẻ quanh năm
+1.00  Đà Lạt trồng nhiều dâu tây.  |  Đà Lạt trồng nhiều dâu tây.
+1.00  Hôm nay, mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.  |  Hôm nay mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.
+1.00  bông hoa  |  Bông hoa
