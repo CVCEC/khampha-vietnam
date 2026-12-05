@@ -1,65 +1,16 @@
-Lô 17 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.86  Từ biển khơi trở về đất liền, Trâu Con đi xe khách lên cao nguyên đất đỏ bazan.  |  từ biển khơi trở về đất liền, châu con đi xe khách lên cao nguyên đất đỏ ba gian.
-1.00  Mình lên tới Tây Nguyên rồi!  |  Mình lên tới Tây Nguyên rồi!
-0.90  Buôn Ma Thuột được gọi là "thủ phủ cà phê".  |  Buôn ma thuật được gọi là Thủ phủ Cà phê.
-0.86  Người Ê Đê ở đây sống trong những ngôi nhà dài.  |  Người ED ở đây sống trong những ngôi nhà dài.
-0.91  Và nghe kìa – tiếng cồng chiêng vang vọng khắp núi rừng!  |  Và nghe kìa, tiếng cổng chiêng vang vọng khắp núi rừng.
-0.83  Cồng chiêng Tây Nguyên là di sản văn hoá của nhân loại.  |  Cộng Triêng Tây Nguyên là di sản văn hóa của nhân loại.
-0.82  Người Ê Đê sống trong những ngôi nhà dài.  |  Người ED sống trong những ngôi nhà dài.
-0.86  Hôm nay, mình đưa các bạn đến Buôn Ma Thuột ở tỉnh Đắk Lắk.  |  Hôm nay mình đưa các bạn đến Buôn Ma Thuột ở tỉnh Đắc Lắc.
-0.50  cồng chiêng  |  Cộng chiêng
-1.00  con voi  |  Con voi
-1.00  nhà dài  |  Nhà dài
-0.86  Tiếng cồng chiêng vang khắp núi rừng.  |  Tiếng cổng chiêng vang khắp núi rừng
-1.00  Ông thích uống cà phê.  |  Ông thích uống cà phê
-0.83  Con voi có cái vòi dài.  |  Con voi có cái voi dài
-0.77  Người Ê Đê sống trong nhà dài.  |  Người ED sống trong nhà dài
-0.00  Bơ Đắk Lắk  |  Bờ đắc lắc
-0.87  Quả bơ Đắk Lắk béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!  |  Quả bơ đắc lắc béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!
-0.95  Không gian văn hoá Cồng chiêng Tây Nguyên đã được UNESCO ghi danh là di sản văn hoá của nhân loại.  |  Không gian văn hóa Cồng Triêng Tây Nguyên đã được UNESCO ghi danh là di sản văn hóa của nhân loại.
-0.75  Buôn Ma Thuột nổi tiếng trồng cây gì?  |  Buôn ma thuật nổi tiếng trong cây gì?
-0.50  Lúa mì  |  Lỡ MÌ
-0.00  Nho  |  Nhá!
-0.90  Buôn Ma Thuột được gọi là thủ phủ cà phê.  |  Buôn ma thuật được gọi là thủ phủ cà phê.
-1.00  Nhạc cụ nào là di sản của Tây Nguyên?  |  Nhạc cụ nào là di sản của Tây Nguyên?
-0.00  Kèn saxophone  |  Cảm ơn các bạn đã xem video hấp dẫn.
-0.67  Người Ê Đê sống trong ngôi nhà gì?  |  Người ED sống trong ngôi nhà dí.
-1.00  Nhà tuyết  |  Nhà tuyết
-0.33  Nhà chọc trời  |  Nhà chóc trôi
-0.87  Nghe và nhìn Trâu Con gõ cồng chiêng, rồi gõ lại đúng như vậy nhé!  |  Nghe và nhìn châu con gõ cổng chiêng, rồi gõ lại đúng như vậy nhé.
-0.89  Tiếng cồng chiêng vang khắp núi rừng Tây Nguyên!  |  Tiếng cổng chiêng vang khắp núi rừng Tây Nguyên
-Lô 18 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.94  Trâu Con đi xe khách lên cao nguyên Lâm Viên, hai bên đường là rừng thông xanh mát.  |  Châu con đi xe khách lên cao nguyên lâm viên, hai bên đường là rừng thông xanh mát.
-0.80  Brrr, Đà Lạt mát quá!  |  Bư, Đà Lạt mát quá!
-0.90  Đây là "thành phố ngàn hoa", quanh năm se lạnh.  |  Đây là thành phố Ngàn Hoa, quanh năm xe lạnh.
-1.00  Ở giữa thành phố có hồ Xuân Hương, xung quanh là rừng thông, vườn hoa và những vườn dâu tây đỏ mọng.  |  Ở giữa thành phố có hồ Xuân Hương, xung quanh là rừng thông, vườn hoa và những vườn dâu tây đỏ mọng.
-1.00  Đà Lạt được gọi là "thành phố ngàn hoa".  |  Đà Lạt được gọi là thành phố ngàn hoa.
-1.00  Đà Lạt mát mẻ quanh năm.  |  Đà Lạt mát mẻ quanh năm
-1.00  Đà Lạt trồng nhiều dâu tây.  |  Đà Lạt trồng nhiều dâu tây.
-1.00  Hôm nay, mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.  |  Hôm nay mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.
-1.00  bông hoa  |  Bông hoa
-0.67  quả dâu tây  |  quà dâu Tây
-0.50  khăn quàng  |  khăn quang
-1.00  Bông hoa nở thật đẹp.  |  Bông hoa nở thật đẹp!
-0.80  Quả dâu tây đỏ mọng.  |  quả dấu tây đỏ mọng
-1.00  Cây thông xanh quanh năm.  |  cây thông xanh quanh năm
-1.00  Trời lạnh, em quàng khăn.  |  Trời lạnh, em quàng khăn
-0.67  Bánh tráng nướng  |  Bánh tráng lướng
-1.00  Bánh tráng nướng giòn với trứng và hành, được gọi vui là "pizza Việt Nam".  |  Bánh tráng nướng giòn với trứng và hành được gọi vui là Pizza Việt Nam
-1.00  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.  |  Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.
-Lô 18 câu – Gemini không trả tiếng: 402: {
+Lô 16 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 18 câu – Gemini không trả tiếng: 402: {
+Lô 16 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 9 câu – Gemini không trả tiếng: 402: {
+Lô 8 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 9 câu – Gemini không trả tiếng: 402: {
+Lô 8 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
@@ -71,8 +22,6 @@ Lô 4 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-1.00  Đà Lạt được gọi là thành phố gì?  |  Đà Lạt được gọi là thành phố gì?
-1.00  Thành phố biển  |  Thành Phố Biển
 Lô 2 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
@@ -97,11 +46,35 @@ Lô 1 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 5 câu – Gemini không trả tiếng: 402: {
+Lô 2 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 5 câu – Gemini không trả tiếng: 402: {
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 4 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
@@ -129,11 +102,11 @@ Lô 1 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
+Lô 2 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
+Lô 2 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
