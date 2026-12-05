@@ -646,7 +646,7 @@ html:not([data-kp-nn="en"]) .kp-en { display: none !important; }
 
 
 /* ---------- Banner tranh vẽ 2D (CVCEC 04-12-2026) ----------
-   Trời, đồi, ruộng bậc thang, vịnh đá vôi và thẻ bản đồ chữ S vẽ bằng SVG phẳng;
+   Trời, đồi, ruộng bậc thang, vịnh đá vôi vẽ bằng SVG phẳng (bỏ thẻ bản đồ chữ S từ 05-12-2026);
    Trâu Con đeo ba lô là ảnh chính thức trau-hiking.png của bộ mẫu. */
 .kp-banner { position: relative; overflow: hidden; isolation: isolate; padding: 0; background: var(--ttv-troi); }
 .kp-tranh { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
