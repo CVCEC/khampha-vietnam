@@ -1,6 +1,6 @@
 # Khám phá Việt Nam – Trường Tiếng Việt Của Em
 
-Đây là trang học tương tác cho các bạn nhỏ. Các bạn cùng Trâu Con đi **31 trạm** dọc dải đất chữ S, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau, có ghé quần đảo Hoàng Sa và quần đảo Trường Sa. Học xong mỗi trạm, bé nhận được một ngôi sao vàng.
+Đây là trang học tương tác cho các bạn nhỏ. Các bạn cùng Trâu Con đi **31 trạm** dọc dải đất chữ S, từ Lũng Cú tới Đất Mũi Cà Mau, có ghé quần đảo Hoàng Sa và quần đảo Trường Sa. Học xong mỗi trạm, bé nhận được một ngôi sao vàng.
 
 Tên miền: **vietnam.cvcec.org** (đã ghi sẵn trong file `CNAME`).
 
@@ -64,7 +64,7 @@ Cả **31 trạm** đã có video Trâu Con 3D trong thư mục `video/` (mỗi 
 ### Kết quả từng câu (26-11-2026)
 Cùng lần gọi `TTV.ghiKetQua`, trang gửi thêm `cau: [{ ma, tu, dung, mang, loi }]` (tối đa 40 câu; bộ mẫu cũ bỏ qua). `tu` luôn là chữ **đích** trong dữ liệu trạm (≤30 ký tự), không bao giờ là chữ người học chọn; `dung` = đúng ngay lần thử đầu (js/app.js `boCau()` chỉ giữ lần đầu của mỗi câu). Không thêm khoá localStorage, không đổi điểm/sao.
 - Đố vui (`do-vui`): mỗi câu hỏi → `doc-hieu` (đọc thẻ Ghi nhớ rồi chọn), `tu` = đáp án đúng, sai → `TTV.loaiLoi` hoặc `nghia`.
-- Trò chơi (`tro-choi`, js/games.js hàm `C(...)`): kéo cờ/đèn lồng/chọn đường/tìm vật/ghe bẹo/đếm/âm Hán Việt → `tu-vung`; xếp thứ tự (truyện, trồng lúa, bánh chưng…), ghép phố, la bàn, bản đồ → `van-hoa`; xếp câu, câu ca dao nón bài thơ → `ngu-phap` (lỗi `trat-tu`); nhặt đồ, trả tiền chợ Bến Thành → `nghe-hieu`. Loại lỗi: `trat-tu` (xếp thứ tự), `dau-thanh`/`dau-chu` khi `TTV.loaiLoi` nhận ra, còn lại `nghia` hoặc `khac`.
+- Trò chơi (`tro-choi`, js/games.js hàm `C(...)`): leo núi/đèn lồng/chọn đường/tìm vật/ghe bẹo/đếm/âm Hán Việt → `tu-vung`; xếp thứ tự (truyện, trồng lúa, bánh chưng…), ghép phố, la bàn, bản đồ → `van-hoa`; xếp câu, câu ca dao nón bài thơ → `ngu-phap` (lỗi `trat-tu`); nhặt đồ, trả tiền chợ Bến Thành → `nghe-hieu`. Loại lỗi: `trat-tu` (xếp thứ tự), `dau-thanh`/`dau-chu` khi `TTV.loaiLoi` nhận ra, còn lại `nghia` hoặc `khac`.
 - Thả thuyền/rùa, gõ chiêng, trồng đước không có câu hỏi nên không gửi `cau`.
 
 ## 6. Sửa hoặc thêm nội dung

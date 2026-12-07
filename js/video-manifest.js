@@ -4,32 +4,11 @@
    ra: t = giây bắt đầu, d = độ dài, sub = phụ đề, say = câu đọc (nếu khác phụ
    đề, ví dụ "a, bờ, cờ"). Các câu này cũng có trong giong-ai/can-doc.tsv để robot tạo giọng.
    Trạm nào không có trong danh sách thì trang tự chiếu phim hoạt hình.
+   07-12-2026 (CVCEC): bỏ phim lung-cu, truong-sa, dat-mui vì có hình lá cờ; ba trạm này
+   chiếu phim hoạt hình cho tới khi dựng lại phim không có cờ.
    File này được tạo bằng scripts/make_manifest.py trong bộ công cụ video.
    ========================================================= */
 window.VIDEO_FILES = {
-  'lung-cu': {
-    src: 'video/lung-cu.mp4',
-    poster: 'video/lung-cu.jpg',
-    cues: [
-      {"t": 4.7, "d": 3, "sub": "Xin chào các bạn! Mình là Trâu Con."},
-      {"t": 8.1, "d": 5.32, "sub": "Hôm nay, mình đưa các bạn đến Cột cờ Lũng Cú ở tỉnh Tuyên Quang."},
-      {"t": 14.07, "d": 1.5, "sub": "Chào các bạn!"},
-      {"t": 15.97, "d": 7.34, "sub": "Mình đang đứng ở Cột cờ Lũng Cú – nơi địa đầu Tổ quốc, rất gần điểm cực Bắc của Việt Nam."},
-      {"t": 23.71, "d": 2.7, "sub": "Cột cờ nằm trên đỉnh núi Rồng."},
-      {"t": 26.81, "d": 4.2, "sub": "Lá cờ đỏ sao vàng ở đây tung bay giữa trời mây."},
-      {"t": 31.66, "d": 2.62, "sub": "Các bạn đọc theo mình nhé:"},
-      {"t": 34.68, "d": 1.4, "sub": "cột cờ"},
-      {"t": 37.68, "d": 1.4, "sub": "ngôi sao"},
-      {"t": 40.68, "d": 1.4, "sub": "màu đỏ"},
-      {"t": 43.68, "d": 1.4, "sub": "ngọn núi"},
-      {"t": 46.93, "d": 2.32, "sub": "Các bạn hãy nhớ nhé:"},
-      {"t": 49.65, "d": 5.02, "sub": "Cột cờ Lũng Cú ở miền Bắc, gần điểm cực Bắc của Việt Nam."},
-      {"t": 55.07, "d": 4.42, "sub": "Lá cờ Việt Nam nền đỏ, có ngôi sao vàng năm cánh."},
-      {"t": 59.89, "d": 3.6, "sub": "Việt Nam có 54 dân tộc anh em."},
-      {"t": 64.14, "d": 4.72, "sub": "Bây giờ, các bạn cùng học thẻ từ và chơi trò chơi nhé!"},
-      {"t": 69.26, "d": 2.1, "sub": "Hẹn gặp lại các bạn!"},
-    ]
-  },
   'ban-gioc': {
     src: 'video/ban-gioc.mp4',
     poster: 'video/ban-gioc.jpg',
@@ -486,29 +465,6 @@ window.VIDEO_FILES = {
       {"t": 65.24, "d": 2.1, "sub": "Hẹn gặp lại các bạn!"},
     ]
   },
-  'truong-sa': {
-    src: 'video/truong-sa.mp4',
-    poster: 'video/truong-sa.jpg',
-    cues: [
-      {"t": 4.7, "d": 3, "sub": "Xin chào các bạn! Mình là Trâu Con."},
-      {"t": 8.1, "d": 5.54, "sub": "Hôm nay, mình đưa các bạn ra quần đảo Trường Sa, thuộc tỉnh Khánh Hoà."},
-      {"t": 14.29, "d": 2.7, "sub": "Mình đã tới quần đảo Trường Sa!"},
-      {"t": 17.39, "d": 2.4, "sub": "\"Trường Sa\" nghĩa là \"cát dài\"."},
-      {"t": 20.19, "d": 5.92, "sub": "Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của Tổ quốc."},
-      {"t": 26.51, "d": 5.1, "sub": "Trên đảo Trường Sa Lớn còn có trường học cho các bạn nhỏ nữa đấy."},
-      {"t": 32.26, "d": 2.62, "sub": "Các bạn đọc theo mình nhé:"},
-      {"t": 35.28, "d": 1.5, "sub": "cây bàng vuông"},
-      {"t": 38.38, "d": 1.5, "sub": "chú bộ đội"},
-      {"t": 41.48, "d": 1.4, "sub": "con tàu"},
-      {"t": 44.48, "d": 1.4, "sub": "lá thư"},
-      {"t": 47.73, "d": 2.32, "sub": "Các bạn hãy nhớ nhé:"},
-      {"t": 50.45, "d": 2.4, "sub": "\"Trường Sa\" nghĩa là \"cát dài\"."},
-      {"t": 53.25, "d": 3.3, "sub": "Cây bàng vuông là biểu tượng của Trường Sa."},
-      {"t": 56.95, "d": 3, "sub": "Quần đảo Trường Sa thuộc tỉnh Khánh Hoà."},
-      {"t": 60.6, "d": 4.72, "sub": "Bây giờ, các bạn cùng học thẻ từ và chơi trò chơi nhé!"},
-      {"t": 65.72, "d": 2.1, "sub": "Hẹn gặp lại các bạn!"},
-    ]
-  },
   'buon-ma-thuot': {
     src: 'video/buon-ma-thuot.mp4',
     poster: 'video/buon-ma-thuot.jpg',
@@ -692,28 +648,5 @@ window.VIDEO_FILES = {
       {"t": 65.4, "d": 4.72, "sub": "Bây giờ, các bạn cùng học thẻ từ và chơi trò chơi nhé!"},
       {"t": 70.52, "d": 2.1, "sub": "Hẹn gặp lại các bạn!"},
     ]
-  },
-  'dat-mui': {
-    src: 'video/dat-mui.mp4',
-    poster: 'video/dat-mui.jpg',
-    cues: [
-      {"t": 4.7, "d": 3, "sub": "Xin chào các bạn! Mình là Trâu Con."},
-      {"t": 8.1, "d": 4.72, "sub": "Hôm nay, mình đưa các bạn đến Đất Mũi ở tỉnh Cà Mau."},
-      {"t": 13.47, "d": 5.02, "sub": "Chúng mình đã tới Đất Mũi Cà Mau – điểm cực Nam của Tổ quốc!"},
-      {"t": 18.89, "d": 5.7, "sub": "Ở đây có biểu tượng con tàu hướng ra biển và cột mốc toạ độ quốc gia."},
-      {"t": 24.99, "d": 5.32, "sub": "Nhờ rừng đước giữ phù sa, mũi đất mỗi năm lại lấn thêm ra biển."},
-      {"t": 30.71, "d": 5.1, "sub": "Hành trình từ Lũng Cú tới Cà Mau của chúng mình sắp hoàn thành rồi!"},
-      {"t": 36.46, "d": 2.62, "sub": "Các bạn đọc theo mình nhé:"},
-      {"t": 39.48, "d": 1.4, "sub": "rừng đước"},
-      {"t": 42.48, "d": 1.4, "sub": "cột mốc"},
-      {"t": 45.48, "d": 1.4, "sub": "con tàu"},
-      {"t": 48.48, "d": 1.4, "sub": "con cua"},
-      {"t": 51.73, "d": 2.32, "sub": "Các bạn hãy nhớ nhé:"},
-      {"t": 54.45, "d": 3.9, "sub": "Đất Mũi Cà Mau là điểm cực Nam của Việt Nam."},
-      {"t": 58.75, "d": 4.12, "sub": "Rừng đước giữ phù sa, giúp mũi đất lấn ra biển."},
-      {"t": 63.27, "d": 3.3, "sub": "Cua Cà Mau là món đặc sản nổi tiếng."},
-      {"t": 67.22, "d": 4.72, "sub": "Bây giờ, các bạn cùng học thẻ từ và chơi trò chơi nhé!"},
-      {"t": 72.34, "d": 2.1, "sub": "Hẹn gặp lại các bạn!"},
-    ]
-  },
+  }
 };

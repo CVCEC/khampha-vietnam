@@ -17,11 +17,17 @@
   }
   KP.starPts = starPts;
 
-  /* Quốc kỳ Việt Nam đúng tỉ lệ 2:3, sao vàng năm cánh ở giữa */
-  KP.flagSVG = function (x, y, w, extra) {
-    const h = w * 2 / 3;
-    return `<g transform="translate(${x},${y})"><g ${extra || ''}><rect width="${w}" height="${h}" fill="#DA251D"/>` +
-      `<polygon points="${starPts(w / 2, h / 2, w / 5)}" fill="#FFDD00"/></g></g>`;
+  /* Không vẽ lá cờ (CVCEC 07-12-2026). Ngọn hải đăng nhỏ (Trường Sa) và cột mốc (Đất Mũi) */
+  KP.lighthouseSVG = function (x, y, h) {
+    const w = h * 0.34;
+    return `<g transform="translate(${x},${y})"><path d="M${w * 0.2} ${h} L${w * 0.35} ${h * 0.22} H${w * 0.65} L${w * 0.8} ${h}Z" fill="#F4F1EA" stroke="#A9A294"/>` +
+      `<path d="M${w * 0.27} ${h * 0.62} H${w * 0.73} L${w * 0.75} ${h * 0.74} H${w * 0.25}Z M${w * 0.31} ${h * 0.36} H${w * 0.69} L${w * 0.7} ${h * 0.46} H${w * 0.3}Z" fill="#C8673C"/>` +
+      `<rect x="${w * 0.3}" y="${h * 0.08}" width="${w * 0.4}" height="${h * 0.14}" fill="#FFE27A" stroke="#6B5B4A"/><path d="M${w * 0.24} ${h * 0.08} L${w * 0.5} ${-h * 0.04} L${w * 0.76} ${h * 0.08}Z" fill="#3A3B3C"/></g>`;
+  };
+  KP.markerSVG = function (x, y, h) {
+    const w = h * 0.5;
+    return `<g transform="translate(${x},${y})"><path d="M0 ${h} V${h * 0.25} Q0 0 ${w / 2} 0 Q${w} 0 ${w} ${h * 0.25} V${h}Z" fill="#ECE7DD" stroke="#A9A294" stroke-width="1.5"/>` +
+      `<circle cx="${w / 2}" cy="${h * 0.28}" r="${w * 0.18}" fill="none" stroke="#A9A294" stroke-width="1.5"/><path d="M${w / 2} ${h * 0.18} l${w * 0.06} ${h * 0.1} l-${w * 0.06} ${h * 0.1} l-${w * 0.06} -${h * 0.1}Z" fill="#8A7A5E"/></g>`;
   };
 
   KP.goldStarSVG = function (size, extra) {
@@ -184,11 +190,11 @@
   function special(type, W, H) {
     const g = H * 0.62;
     switch (type) {
-      case 'flagpole':
-        return `<path d="M150 ${g + 8} L200 ${g - 40} L250 ${g + 8}Z" fill="#7A8F7A"/>` +
-          `<rect x="186" y="${g - 46}" width="28" height="18" fill="#C9B79A" stroke="#8A7A5E"/>` +
-          `<rect x="198" y="40" width="4" height="${g - 84}" fill="#7B6A55"/><circle cx="200" cy="38" r="4" fill="#F7C531"/>` +
-          KP.flagSVG(202, 44, 66, 'class="wave-flag"');
+      case 'dragonpeak':   /* núi Rồng giữa cao nguyên đá (Lũng Cú), không vẽ cột cờ */
+        return `<path d="M120 ${g + 8} L200 ${g - 70} L280 ${g + 8}Z" fill="#7A8F7A"/>` +
+          `<path d="M200 ${g - 70} L222 ${g - 40} L208 ${g - 44} L196 ${g - 30} L188 ${g - 50}Z" fill="#9AAE98"/>` +
+          `<path d="M60 ${g + 8} L100 ${g - 30} L140 ${g + 8}Z M250 ${g + 8} L300 ${g - 36} L350 ${g + 8}Z" fill="#8E9C8A"/>` +
+          `<path d="M150 ${g - 10} q50 -18 100 0" stroke="#fff" stroke-width="5" opacity=".75" fill="none" stroke-linecap="round"/>`;
       case 'terraces':
         return `<path d="M40 ${g + 30} q40 -8 80 0" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/>`;
       case 'thehuc': {
@@ -218,9 +224,8 @@
       case 'sun':
         return `<circle cx="300" cy="${g - 4}" r="44" fill="#FFB347"/><circle cx="300" cy="${g - 4}" r="30" fill="#FFD36E"/>` +
           `<path d="M120 ${g + 2} q40 -6 80 0" stroke="#FFE3A3" stroke-width="4" fill="none"/>`;
-      case 'islandflag':
-        return `<ellipse cx="300" cy="${g + 18}" rx="80" ry="16" fill="#F1DFB5"/>` +
-          `<rect x="318" y="${g - 70}" width="3" height="86" fill="#7B6A55"/>` + KP.flagSVG(321, g - 70, 42);
+      case 'lighthouse':   /* đảo cát có ngọn hải đăng (Trường Sa) */
+        return `<ellipse cx="300" cy="${g + 18}" rx="80" ry="16" fill="#F1DFB5"/>` + KP.lighthouseSVG(310, g - 66, 84);
       case 'longhouse':
         return `<g transform="translate(150 ${g - 60})"><rect x="0" y="30" width="170" height="34" fill="#B98A5A"/><path d="M-10 32 L20 0 H150 L180 32Z" fill="#C9A65E"/>` +
           [10, 50, 90, 130, 160].map(x => `<rect x="${x}" y="64" width="6" height="22" fill="#7A5A3A"/>`).join('') + `</g>`;
@@ -281,7 +286,7 @@
         return c;
       }
       case 'mangrove':
-        return `<g transform="translate(330 ${H * 0.62 - 70})"><rect x="-2" y="0" width="3" height="70" fill="#7B6A55"/>${KP.flagSVG(1, 0, 36)}</g>`;
+        return KP.markerSVG(322, H * 0.62 - 44, 44);
       default: return '';
     }
   }

@@ -1,6 +1,6 @@
 /* =========================================================
    KHÁM PHÁ VIỆT NAM – Dữ liệu 31 trạm
-   Thứ tự đi: từ Bắc (Cột cờ Lũng Cú) tới Nam (Đất Mũi Cà Mau).
+   Thứ tự đi: từ Bắc (Lũng Cú) tới Nam (Đất Mũi Cà Mau).
    Tỉnh/thành ghi theo địa giới mới (34 tỉnh thành, từ 1/7/2025).
 
    Mỗi trạm có:
@@ -35,45 +35,45 @@ window.SPECIAL_BADGES = [
 window.STOPS = [
   /* ================= CHẶNG 1: NÚI RỪNG PHÍA BẮC ================= */
   {
-    id: 'lung-cu', chang: 1, icon: 'svg:vnflag', name: 'Cột cờ Lũng Cú', place: 'Tuyên Quang', placeNote: 'trước đây thuộc Hà Giang',
+    id: 'lung-cu', chang: 1, icon: '⛰️', name: 'Lũng Cú – Điểm cực Bắc', place: 'Tuyên Quang', placeNote: 'trước đây thuộc Hà Giang',
     pos: [105.316, 23.364], off: [0, 0], lab: 'l', leg: 'air', cuc: 'Bắc',
-    scene: { sky: 'day', far: 'mountains', ground: 'rock', props: [['🌽', 14, 82, 9], ['☁️', 76, 18, 9]], special: 'flagpole' },
+    scene: { sky: 'day', far: 'mountains', ground: 'rock', props: [['🌽', 14, 82, 9], ['☁️', 76, 18, 9]], special: 'dragonpeak' },
     travel: { icon: '✈️', text: 'Trâu Con bay từ Canada về Việt Nam, rồi đi xe máy qua những con đèo uốn lượn của cao nguyên đá Đồng Văn để lên Lũng Cú.' },
-    story: 'Chào các bạn! Mình đang đứng ở Cột cờ Lũng Cú – nơi địa đầu Tổ quốc, rất gần điểm cực Bắc của Việt Nam. Cột cờ nằm trên đỉnh núi Rồng. Lá cờ đỏ sao vàng ở đây tung bay giữa trời mây.',
+    story: 'Chào các bạn! Mình đang đứng ở Lũng Cú – nơi địa đầu Tổ quốc, rất gần điểm cực Bắc của Việt Nam. Lũng Cú nằm trên núi Rồng, giữa cao nguyên đá Đồng Văn. Mây trắng bay ngang qua những ngọn núi đá.',
     keys: [
-      { i: '🧭', vi: 'Cột cờ Lũng Cú ở miền Bắc, gần điểm cực Bắc của Việt Nam.', en: 'Lung Cu Flag Tower is in the North, near the northernmost point of Vietnam.' },
-      { i: 'svg:vnflag', vi: 'Lá cờ Việt Nam nền đỏ, có ngôi sao vàng năm cánh.', en: "Vietnam's flag is red with a yellow five-pointed star." },
+      { i: '🧭', vi: 'Lũng Cú ở miền Bắc, gần điểm cực Bắc của Việt Nam.', en: 'Lũng Cú is in the North, near the northernmost point of Vietnam.' },
+      { i: '⛰️', vi: 'Lũng Cú nằm trên núi Rồng, giữa cao nguyên đá Đồng Văn.', en: 'Lũng Cú sits on Dragon Mountain, in the middle of the Đồng Văn rocky plateau.' },
       { i: '🤝', vi: 'Việt Nam có 54 dân tộc anh em.', en: 'Vietnam has 54 ethnic groups.' }
     ],
     words: [
-      { w: 'cột cờ', i: 'svg:vnflag', ex: 'Cột cờ Lũng Cú rất cao.', en: 'flagpole' },
-      { w: 'ngôi sao', i: '⭐', ex: 'Lá cờ có ngôi sao vàng.', en: 'star' },
-      { w: 'màu đỏ', i: '🟥', ex: 'Lá cờ có nền màu đỏ.', en: 'red' },
-      { w: 'ngọn núi', i: '⛰️', ex: 'Cột cờ ở trên ngọn núi.', en: 'mountain' }
+      { w: 'cực Bắc', i: '🧭', ex: 'Lũng Cú ở gần điểm cực Bắc.', en: 'the northernmost point' },
+      { w: 'ngọn núi', i: '⛰️', ex: 'Lũng Cú ở trên ngọn núi Rồng.', en: 'mountain' },
+      { w: 'đám mây', i: '☁️', ex: 'Đám mây trắng bay qua đỉnh núi.', en: 'cloud' },
+      { w: 'cây ngô', i: '🌽', ex: 'Người H\'Mông trồng ngô trên núi đá.', en: 'corn plant' }
     ],
     food: { i: '🌽', title: 'Mèn mén', text: 'Mèn mén là món ăn làm từ bột ngô hấp chín của người H\'Mông ở vùng núi đá.' },
-    fact: 'Lá cờ trên Cột cờ Lũng Cú rộng 54 mét vuông, tượng trưng cho 54 dân tộc anh em Việt Nam.',
+    fact: 'Quanh Lũng Cú có nhiều dân tộc cùng sinh sống, như người H\'Mông và người Lô Lô.',
     game: {
-      type: 'raise', visual: 'flag', title: 'Kéo cờ lên đỉnh cột',
-      intro: 'Mỗi lần các bạn chọn đúng chữ, lá cờ sẽ được kéo lên cao hơn. Cùng kéo cờ lên tới đỉnh nhé!',
-      doneMsg: 'Lá cờ đã tung bay trên đỉnh cột!',
+      type: 'raise', visual: 'climb', title: 'Leo lên đỉnh núi Rồng',
+      intro: 'Mỗi lần các bạn chọn đúng chữ, Trâu Con sẽ leo lên cao hơn. Cùng leo lên tới đỉnh núi nhé!',
+      doneMsg: 'Trâu Con đã lên tới đỉnh núi Rồng!',
       rounds: [
-        { pic: '🚩', say: 'cờ', options: ['cờ', 'cỏ', 'cô'] },
+        { pic: '☁️', say: 'mây', options: ['mây', 'mấy', 'máy'] },
         { pic: '⭐', say: 'sao', options: ['sáo', 'sao', 'sào'] },
-        { pic: '🟥', say: 'đỏ', options: ['đó', 'đò', 'đỏ'] },
-        { pic: '🟨', say: 'vàng', options: ['vàng', 'vang', 'váng'] }
+        { pic: '🪨', say: 'đá', options: ['đà', 'đã', 'đá'] },
+        { pic: '🌽', say: 'ngô', options: ['ngô', 'ngố', 'ngõ'] }
       ]
     },
     quiz: [
-      { q: 'Cột cờ Lũng Cú ở miền nào của Việt Nam?', o: ['Miền Bắc', 'Miền Trung', 'Miền Nam'], a: 0, k: 0, why: 'Cột cờ Lũng Cú ở miền Bắc, nơi địa đầu Tổ quốc.', en: 'Which region of Vietnam is Lung Cu Flag Tower in?' },
-      { q: 'Lá cờ Việt Nam có màu gì?', o: ['Nền xanh, sao trắng', 'Nền đỏ, sao vàng', 'Nền vàng, sao đỏ'], a: 1, k: 1, why: 'Lá cờ Việt Nam nền đỏ, có ngôi sao vàng năm cánh.', en: "What colours is Vietnam's flag?" },
-      { q: 'Việt Nam có bao nhiêu dân tộc anh em?', o: ['45', '64', '54'], a: 2, k: 2, why: 'Việt Nam có 54 dân tộc anh em. Lá cờ ở Lũng Cú rộng 54 mét vuông.', en: 'How many ethnic groups does Vietnam have?' }
+      { q: 'Lũng Cú ở miền nào của Việt Nam?', o: ['Miền Bắc', 'Miền Trung', 'Miền Nam'], a: 0, k: 0, why: 'Lũng Cú ở miền Bắc, nơi địa đầu Tổ quốc.', en: 'Which region of Vietnam is Lũng Cú in?' },
+      { q: 'Lũng Cú nằm trên ngọn núi nào?', o: ['Núi Bà Đen', 'Núi Rồng', 'Núi Ngự Bình'], a: 1, k: 1, why: 'Lũng Cú nằm trên núi Rồng, giữa cao nguyên đá Đồng Văn.', en: 'Which mountain is Lũng Cú on?' },
+      { q: 'Việt Nam có bao nhiêu dân tộc anh em?', o: ['45', '64', '54'], a: 2, k: 2, why: 'Việt Nam có 54 dân tộc anh em.', en: 'How many ethnic groups does Vietnam have?' }
     ],
     en: {
-      story: 'Hello! I am at Lung Cu Flag Tower, at the very top of Vietnam, close to its northernmost point. The tower stands on Dragon Mountain, and the red flag with a yellow star flies high in the sky.',
+      story: 'Hello! I am at Lũng Cú, at the very top of Vietnam, close to its northernmost point. Lũng Cú sits on Dragon Mountain, in the Đồng Văn rocky plateau. White clouds drift past the stone mountains.',
       food: "Mèn mén is steamed cornmeal, a traditional food of the H'Mông people in the rocky mountains.",
-      fact: "The flag at Lung Cu is 54 square metres, one for each of Vietnam's 54 ethnic groups.",
-      game: 'Choose the word that matches the picture. Listen carefully to the tone marks! Each right answer raises the flag higher.'
+      fact: "Many ethnic groups live around Lũng Cú, such as the H'Mông and the Lô Lô people.",
+      game: 'Choose the word that matches the picture. Listen carefully to the tone marks! Each right answer helps Trâu Con climb higher.'
     }
   },
   {
@@ -381,7 +381,7 @@ window.STOPS = [
       sentences: [['Tiên học', 'lễ,', 'hậu học', 'văn'], ['Chữ Hán,', 'rồi chữ Nôm,', 'nay là', 'chữ Quốc ngữ']]
     },
     quiz: [
-      { q: 'Trường đại học đầu tiên của Việt Nam là gì?', o: ['Quốc Tử Giám', 'Chợ Bến Thành', 'Cột cờ Lũng Cú'], a: 0, k: 0, why: 'Quốc Tử Giám là trường đại học đầu tiên của Việt Nam, có từ năm 1076.', en: 'What was the first university of Vietnam?' },
+      { q: 'Trường đại học đầu tiên của Việt Nam là gì?', o: ['Quốc Tử Giám', 'Chợ Bến Thành', 'Núi Rồng Lũng Cú'], a: 0, k: 0, why: 'Quốc Tử Giám là trường đại học đầu tiên của Việt Nam, có từ năm 1076.', en: 'What was the first university of Vietnam?' },
       { q: '"Tiên học lễ, hậu học văn" nghĩa là gì?', o: ['Chỉ cần học chữ', 'Trước học lễ phép, sau học chữ', 'Học chơi trước, học bài sau'], a: 1, k: 1, why: 'Ông cha dạy: phải học lễ phép trước, rồi mới học chữ.', en: 'What does "Tiên học lễ, hậu học văn" mean?' },
       { q: 'Chữ viết chúng ta dùng ngày nay là chữ gì?', o: ['Chữ Hán', 'Chữ Nôm', 'Chữ Quốc ngữ'], a: 2, k: 2, why: 'Ngày nay chúng ta dùng chữ Quốc ngữ, viết bằng chữ cái a, b, c.', en: 'Which writing system do we use today?' }
     ],
@@ -874,7 +874,7 @@ window.STOPS = [
   {
     id: 'truong-sa', chang: 4, icon: '⚓', name: 'Quần đảo Trường Sa', place: 'Đặc khu Trường Sa, tỉnh Khánh Hoà',
     pos: [111.92, 8.645], off: [0, 0], lab: 'b', leg: 'sea', sea: true,
-    scene: { sky: 'day', far: 'none', water: 'sea', ground: 'sand', props: [['🌳', 30, 50, 15], ['🚢', 12, 72, 12]], special: 'islandflag' },
+    scene: { sky: 'day', far: 'none', water: 'sea', ground: 'sand', props: [['🌳', 30, 50, 15], ['🚢', 12, 72, 12]], special: 'lighthouse' },
     travel: { icon: '🚢', text: 'Trâu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.' },
     story: 'Mình đã tới quần đảo Trường Sa! "Trường Sa" nghĩa là "cát dài". Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của Tổ quốc. Trên đảo Trường Sa Lớn còn có trường học cho các bạn nhỏ nữa đấy.',
     keys: [
@@ -1240,8 +1240,8 @@ window.STOPS = [
     food: { i: '🦀', title: 'Cua Cà Mau', text: 'Cua Cà Mau to, chắc thịt, nổi tiếng khắp cả nước.' },
     fact: 'Mũi Cà Mau có ba mặt giáp biển: Biển Đông và vịnh Thái Lan. Vườn quốc gia Mũi Cà Mau là khu dự trữ sinh quyển thế giới.',
     game: {
-      type: 'plant', title: 'Trồng rừng đước, cắm cờ Đất Mũi',
-      intro: 'Chạm vào bãi bùn để trồng cây đước giữ đất. Trồng đủ rồi thì cắm cờ ở mũi đất nhé!',
+      type: 'plant', title: 'Trồng rừng đước, đặt cột mốc Đất Mũi',
+      intro: 'Chạm vào bãi bùn để trồng cây đước giữ đất. Trồng đủ rồi thì đặt cột mốc ở mũi đất nhé!',
       doneMsg: 'Hành trình từ Lũng Cú tới Cà Mau đã tới đích!',
       count: 6
     },
@@ -1254,7 +1254,7 @@ window.STOPS = [
       story: "We've reached Ca Mau Cape, the southernmost point of our homeland! There is a ship-shaped monument facing the sea and the national coordinate marker. Because the mangroves hold the silt, the cape grows further into the sea every year. Our journey from Lung Cu to Ca Mau is almost complete!",
       food: 'Ca Mau crabs are big and meaty, famous all over Vietnam.',
       fact: 'Ca Mau Cape has sea on three sides: the East Sea and the Gulf of Thailand. Mui Ca Mau National Park is a World Biosphere Reserve.',
-      game: 'Tap the mudflat to plant mangroves. When you are done, plant the flag at the tip of the cape!'
+      game: 'Tap the mudflat to plant mangroves. When you are done, place the marker at the tip of the cape!'
     }
   }
 ];

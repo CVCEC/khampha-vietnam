@@ -76,8 +76,6 @@
   .spot svg{width:150%;height:auto;position:absolute;left:-25%;bottom:30%;transform-origin:bottom center;animation:grow .7s cubic-bezier(.3,1.5,.5,1) both}
   @keyframes grow{from{transform:scale(.1)}to{transform:scale(1)}}
   @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(247,197,49,.9)}50%{box-shadow:0 0 0 14px rgba(247,197,49,0)}}
-  .wave-flag{animation:flagwave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-  @keyframes flagwave{0%,100%{transform:skewY(0)}50%{transform:skewY(-5deg) scaleX(.96)}}
   .meaning{display:grid;gap:12px}
   .bigeq{text-align:center;font:900 clamp(26px,6vw,38px) Nunito,sans-serif;color:#936519;padding:16px;background:#FFF6D8;border:3px solid #F7C531;border-radius:20px;animation:popin .6s both}
   .stepcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px;padding:16px;background:linear-gradient(#FFFBEF,#F7EDD8);text-align:center}
@@ -148,16 +146,16 @@
     const H = mkHead(root, api);
     const row = el('div', 'g-row'); root.appendChild(row);
     const vis = el('div', 'g-stage'); row.appendChild(vis);
-    const right = el('div', 'g-ask'); row.appendChild(right);   /* hình câu hỏi + đáp án đứng NGAY dưới câu hỏi, trước khung kéo cờ / xếp đá / rồng (04-12-2026) */
+    const right = el('div', 'g-ask'); row.appendChild(right);   /* hình câu hỏi + đáp án đứng NGAY dưới câu hỏi, trước khung leo núi / xếp đá / rồng (04-12-2026) */
     const N = cfg.rounds.length;
-    if (cfg.visual === 'flag') {
+    if (cfg.visual === 'climb') {   /* Trâu Con leo núi Rồng (Lũng Cú) – không vẽ lá cờ (CVCEC 07-12-2026) */
       vis.innerHTML = `<svg viewBox="0 0 220 260" style="display:block;width:100%;max-height:340px;background:linear-gradient(#9ED8F0,#E6F6FB)">
-        <text x="40" y="40" font-size="26" class="emo">☁️</text>
-        <path d="M0 250 L50 200 L90 225 L130 185 L170 215 L220 190 L220 260 L0 260Z" fill="#6E9E6B"/>
-        <rect x="80" y="214" width="40" height="22" fill="#C9B79A" stroke="#8A7A5E"/>
-        <rect x="98" y="36" width="5" height="180" fill="#7B6A55"/><circle cx="100.5" cy="34" r="5" fill="#F7C531"/>
-        <g id="flagG" style="transform:translateY(150px);transition:transform .9s cubic-bezier(.3,1.3,.5,1)">${KP.flagSVG(103, 40, 66, 'class="wave-flag"')}</g>
-        <text id="raiseCheer" x="160" y="40" font-size="28" class="emo" opacity="0">🎉</text></svg>`;
+        <text x="20" y="40" font-size="26" class="emo">☁️</text>
+        <path d="M0 260 L110 46 L220 260Z" fill="#7A8F7A"/><path d="M110 46 L134 92 L118 86 L104 104 L94 80Z" fill="#9AAE98"/>
+        <path d="M0 260 L30 230 L60 245 L0 260Z M160 245 L190 222 L220 240 L220 260Z" fill="#6E9E6B"/>
+        <path d="M40 236 Q90 210 70 180 Q60 150 100 130 Q130 112 108 84 L110 60" stroke="#E9DCC0" stroke-width="5" fill="none" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <g id="climbG" style="transform:translate(40px,236px);transition:transform .9s cubic-bezier(.3,1.3,.5,1)"><image href="https://mau.cvcec.org/assets/trau-hiking.png" x="-17" y="-40" width="34" height="41" preserveAspectRatio="xMidYMax meet"><title>Trâu Con</title></image></g>
+        <text id="raiseCheer" x="150" y="44" font-size="28" class="emo" opacity="0">🎉</text></svg>`;
     } else if (cfg.visual === 'stones') {
       vis.innerHTML = stonesSVG(0, N);
     } else {
@@ -174,7 +172,7 @@
         <text id="dWater" x="270" y="70" font-size="26" class="emo" opacity="0" style="transition:opacity .4s">💦</text></svg>`;
     }
     const setProg = p => {
-      if (cfg.visual === 'flag') vis.querySelector('#flagG').style.transform = `translateY(${150 - 150 * p / N}px)`;
+      if (cfg.visual === 'climb') { const pts = [[40, 236], [70, 182], [100, 130], [108, 86], [110, 60]], q = pts[Math.round(p / N * (pts.length - 1))]; vis.querySelector('#climbG').style.transform = `translate(${q[0]}px,${q[1]}px)`; }
       else if (cfg.visual === 'stones') vis.innerHTML = stonesSVG(p, N);
       else vis.querySelectorAll('.dseg').forEach(s => { if (+s.dataset.i < p) s.setAttribute('stroke', '#F2C230'); });
     };
@@ -192,7 +190,7 @@
           k++; setProg(k);
           if (k < N) wait(api, 1500, round);
           else wait(api, 1000, () => {
-            if (cfg.visual === 'flag') vis.querySelector('#raiseCheer').setAttribute('opacity', '1');
+            if (cfg.visual === 'climb') vis.querySelector('#raiseCheer').setAttribute('opacity', '1');
             else if (cfg.visual === 'dragon') { vis.querySelector('#dHead').setAttribute('fill', '#F2C230'); vis.querySelector('#dFire').setAttribute('opacity', '1'); vis.querySelector('#dWater').setAttribute('opacity', '1'); }
             api.done();
           });
@@ -695,7 +693,7 @@
       <ellipse cx="150" cy="150" rx="110" ry="20" fill="#F1DFB5"/>
       <g style="transform:translate(150px,148px) scale(${sc});transition:transform 1s cubic-bezier(.3,1.4,.5,1)"><rect x="-6" y="-60" width="12" height="60" fill="#7A5A3A"/>
         <ellipse cx="0" cy="-74" rx="58" ry="26" fill="#2F7A35"/><ellipse cx="-24" cy="-90" rx="34" ry="20" fill="#3E8A3E"/><ellipse cx="24" cy="-92" rx="34" ry="20" fill="#3E8A3E"/><ellipse cx="0" cy="-106" rx="30" ry="16" fill="#4E9A4A"/></g>
-      <rect x="236" y="70" width="3" height="80" fill="#7B6A55"/>${KP.flagSVG(239, 70, 36)}
+      ${KP.lighthouseSVG(232, 76, 74)}
       <text x="30" y="40" font-size="22" class="emo">🐦</text></svg>`;
   }
   function vanmieuVis(stage) {
@@ -900,7 +898,7 @@
   };
 
   /* =====================================================
-     TRỒNG ĐƯỚC, CẮM CỜ – Đất Mũi Cà Mau
+     TRỒNG ĐƯỚC, ĐẶT CỘT MỐC – Đất Mũi Cà Mau (không cắm cờ, CVCEC 07-12-2026)
      ===================================================== */
   const DUOC = '<svg viewBox="0 0 80 90"><path d="M40 60 v-30" stroke="#6B4A2A" stroke-width="5"/><path d="M40 62 q-14 4 -22 22 M40 62 q-4 10 -8 24 M40 62 q4 10 8 24 M40 62 q14 4 22 22" stroke="#6B4A2A" stroke-width="3" fill="none"/><ellipse cx="40" cy="26" rx="30" ry="18" fill="#2F7A35"/><ellipse cx="28" cy="18" rx="16" ry="10" fill="#3E8A3E"/><ellipse cx="52" cy="18" rx="16" ry="10" fill="#4E9A4A"/></svg>';
   G.plant = function (root, cfg, api) {
@@ -919,18 +917,18 @@
         if (s.classList.contains('planted')) return;
         s.classList.add('planted'); s.innerHTML = DUOC; planted++; api.sfx.pop();
         M.set(EN() ? `${planted} mangrove tree${planted === 1 ? '' : 's'}!` : `${cap(NUM[planted])} ${PH.plantOne}`, true); api.say([NUM[planted], PH.plantOne]);
-        if (planted === n) wait(api, 1300, flagStep);
+        if (planted === n) wait(api, 1300, mocStep);
       };
       box.appendChild(s);
     }
-    const flagStep = () => {
-      H.set(PH.plantFlag);
+    const mocStep = () => {
+      H.set(PH.plantMoc);
       const f = el('button', 'spot'); f.type = 'button'; f.style.left = '88%'; f.style.top = '62%'; f.style.borderColor = '#F7C531'; f.style.animation = 'pulse2 1s infinite';
-      f.setAttribute('aria-label', T('Cắm cờ ở mũi đất', 'Plant the flag at the tip of the land'));
+      f.setAttribute('aria-label', T('Đặt cột mốc ở mũi đất', 'Place the marker at the tip of the land'));
       f.innerHTML = '<span class="emo" style="font-size:26px">📍</span>';
       f.onclick = () => {
         f.onclick = null; f.classList.add('planted'); f.style.animation = 'none';
-        f.innerHTML = `<svg viewBox="0 0 60 90" style="width:140%;left:-10%;bottom:20%"><rect x="8" y="10" width="3" height="80" fill="#7B6A55"/>${KP.flagSVG(11, 10, 42, 'class="wave-flag"')}</svg>`;
+        f.innerHTML = `<svg viewBox="0 0 60 90" style="width:140%;left:-10%;bottom:20%">${KP.markerSVG(15, 22, 62)}</svg>`;
         api.sfx.star(); M.set(PH.plantDone, true);
         let fin = false; const go = () => { if (fin) return; fin = true; api.done(); };
         api.say(PH.plantDone, { onend: () => wait(api, 400, go) });
