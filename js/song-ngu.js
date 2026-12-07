@@ -16,7 +16,7 @@
 
   /* Câu cố định của Trâu Con (KP.PH) – bản tiếng Anh để HIỆN chữ; giọng đọc vẫn là tiếng Việt */
   KP.PE = {
-    welcome: 'Hello! I am Trâu Con. Let’s travel from Lũng Cú Flag Tower to Cà Mau Cape together!',
+    welcome: 'Hello! I am Trâu Con. Let’s travel from Lũng Cú to Cà Mau Cape together!',
     praise: ['Correct!'],
     tryAgain: 'Try again!',
     videoHint: 'Watch the film with Trâu Con!',
@@ -65,13 +65,13 @@
     bheoAsk: 'Which boat sells',
     bheoThis: 'This boat sells',
     plantStart: 'Tap the mud to plant mangrove trees!',
-    plantFlag: 'The mangrove forest is green! Tap the tip of the land to plant the flag!',
-    plantDone: 'We planted the flag at Cà Mau Cape, the southernmost point of our country!'
+    plantMoc: 'The mangrove forest is green! Tap the tip of the land to place the marker!',
+    plantDone: 'We placed the marker at Cà Mau Cape, the southernmost point of our country!'
   };
 
   /* Tên gọi giao diện của trò chơi theo trạm (tên trò, câu mở đầu thứ tự, lời chúc xong) */
   KP.GAME_EN = {
-    'lung-cu': ['Raise the flag to the top', 'The flag is flying at the top of the pole!'],
+    'lung-cu': ['Climb to the top of Dragon Mountain', 'Trâu Con has reached the top of Dragon Mountain!'],
     'ban-gioc': ['Counting at Bản Giốc Waterfall', 'You count really well!'],
     'ba-be': ['Retell the legend of Ba Bể Lake', 'You retold the story beautifully!', 'How does the story begin?'],
     'sa-pa': ['Grow rice on the terraced fields', 'The terraced fields are golden with ripe rice!', 'How does rice grow? Choose the first step!'],
@@ -101,7 +101,7 @@
     'ben-tre': ['Make coconut candy', 'A batch of sweet coconut candy is ready!', 'Making coconut candy: what is the first step?'],
     'cai-rang': ['Read the “cây bẹo” pole, guess what the boat sells', 'You can read a “cây bẹo” like people in the Mekong Delta!'],
     'phu-quoc': ['Find the pearls', 'You found the pearls and your sea friends!'],
-    'dat-mui': ['Plant mangroves, raise the flag at Cà Mau Cape', 'The journey from Lũng Cú to Cà Mau has reached the finish!']
+    'dat-mui': ['Plant mangroves, place the marker at Cà Mau Cape', 'The journey from Lũng Cú to Cà Mau has reached the finish!']
   };
   KP.CHANG_EN = { 1: 'Northern mountains', 2: 'Red River Delta', 3: 'North Central Coast', 4: 'Central coast & islands', 5: 'Central Highlands & South Central Coast', 6: 'Southern region & Cà Mau Cape' };
   KP.BADGE_EN = {

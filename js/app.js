@@ -459,7 +459,7 @@
     $('#starCount').textContent = `${n}/${N_STOPS}`;
     const cur = currentIdx(), cs = STOPS[cur];
     const h = $('#heroTitle'), p = $('#heroText');
-    if (n === 0) { h.textContent = T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.'); p.textContent = T(`Cùng mình đi dọc chữ S qua ${N_STOPS} trạm, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé! Mỗi trạm khám phá xong, các bạn nhận được một ngôi sao vàng.`, `Let’s travel along the S-shaped country through ${N_STOPS} stops, from Lũng Cú Flag Tower to Cà Mau Cape! Each stop you explore earns you a gold star.`); }
+    if (n === 0) { h.textContent = T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.'); p.textContent = T(`Cùng mình đi dọc chữ S qua ${N_STOPS} trạm, từ Lũng Cú tới Đất Mũi Cà Mau nhé! Mỗi trạm khám phá xong, các bạn nhận được một ngôi sao vàng.`, `Let’s travel along the S-shaped country through ${N_STOPS} stops, from Lũng Cú to Cà Mau Cape! Each stop you explore earns you a gold star.`); }
     else if (n < N_STOPS) { h.textContent = T(`Bạn đã có ${n} ngôi sao vàng!`, `You have ${n} gold star${n === 1 ? '' : 's'}!`); p.textContent = T(`Trạm tiếp theo: ${cs.name} (${cs.place}). Chạm vào trạm có Trâu Con đứng để đi tiếp nhé.`, `Next stop: ${cs.name} (${cs.place}). Tap the stop where Trâu Con is standing to continue.`); }
     else { h.textContent = T('Hoan hô các bạn! Các bạn đã đi trọn hành trình chữ S!', 'Hooray! You finished the whole S-shaped journey!'); p.textContent = T('Bạn đã trở thành Nhà thám hiểm nhí Việt Nam. In bằng khen thôi!', 'You are now a Young Explorer of Vietnam. Time to print your certificate!'); }
     $('#changRow').innerHTML = CHANG.map(c => {
@@ -481,7 +481,7 @@
     const s = STOPS[i];
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="" style="width:84px">` : ''}
       <h2 style="margin:6px 0">${T(`${esc(s.name)} đang chờ các bạn!`, `${viS(esc(s.name))} is waiting for you!`)}</h2>
-      <p>${T('Trạm 1 Cột cờ Lũng Cú mở cho các bạn học thử. Muốn đi tiếp, các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ mở 30 trạm còn lại và cất sao cho các bạn.', 'Stop 1, Lũng Cú Flag Tower, is open as a free trial. To continue, please sign in (ask a parent if you need help) and I will open the other 30 stops and keep your stars.')}</p>
+      <p>${T('Trạm 1 Lũng Cú mở cho các bạn học thử. Muốn đi tiếp, các bạn nhờ bố mẹ đăng nhập giúp nhé, mình sẽ mở 30 trạm còn lại và cất sao cho các bạn.', 'Stop 1, Lũng Cú, is open as a free trial. To continue, please sign in (ask a parent if you need help) and I will open the other 30 stops and keep your stars.')}</p>
       <div class="row" style="justify-content:center"><a class="btn" href="${esc(duongDangNhap(false))}" target="_top">${T('Đăng nhập để đi tiếp', 'Sign in to continue')}</a><a class="btn ghost sm" href="${esc(duongDangNhap(true))}" target="_top">${T('Tạo tài khoản', 'Create an account')}</a></div>
       <p style="margin-top:10px"><button type="button" class="btn ghost sm" data-close>${T('Ở lại xem bản đồ', 'Stay on the map')}</button></p></div>`);
     return m;
@@ -983,7 +983,7 @@
       <p>${T('Trao tặng bạn', 'Awarded to')}</p><div class="nm">${esc(name || '……………………')}</div>
       <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap">
       <div class="mini">${miniMapStars()}</div>
-      <div style="max-width:420px;text-align:left"><p>${T(`Đã cùng Trâu Con đi trọn hành trình <b>${N_STOPS} trạm</b> dọc dải đất chữ S, từ <b>Cột cờ Lũng Cú</b> tới <b>Đất Mũi Cà Mau</b>, ghé thăm <b>quần đảo Hoàng Sa</b> và <b>quần đảo Trường Sa</b>, thu thập đủ <b>${N_STOPS} ngôi sao vàng</b>.`, `for travelling with Trâu Con through all <b>${N_STOPS} stops</b> of the S-shaped country, from <b>Lũng Cú Flag Tower</b> to <b>Cà Mau Cape</b>, visiting the <b>Hoàng Sa</b> and <b>Trường Sa</b> archipelagos and collecting all <b>${N_STOPS} gold stars</b>.`)}</p>
+      <div style="max-width:420px;text-align:left"><p>${T(`Đã cùng Trâu Con đi trọn hành trình <b>${N_STOPS} trạm</b> dọc dải đất chữ S, từ <b>Lũng Cú</b> tới <b>Đất Mũi Cà Mau</b>, ghé thăm <b>quần đảo Hoàng Sa</b> và <b>quần đảo Trường Sa</b>, thu thập đủ <b>${N_STOPS} ngôi sao vàng</b>.`, `for travelling with Trâu Con through all <b>${N_STOPS} stops</b> of the S-shaped country, from <b>Lũng Cú</b> to <b>Cà Mau Cape</b>, visiting the <b>Hoàng Sa</b> and <b>Trường Sa</b> archipelagos and collecting all <b>${N_STOPS} gold stars</b>.`)}</p>
       <p style="font-size:15px;color:var(--ink-2)">${T('Ngày', 'Date:')} ${today}</p></div></div>
       <div class="sig"><span>Trường Tiếng Việt Của Em · CVCEC</span>${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con">` : ''}</div>
       <div class="copyline">Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026</div></div>`;
@@ -1145,7 +1145,7 @@
   function showWelcome() {
     const m = modal(`<div class="welcome">${KP.img.mascot ? `<img src="${KP.img.mascot}" alt="Trâu Con vẫy tay chào">` : ''}
       <h2 style="margin:6px 0">${T('Chào các bạn! Mình là Trâu Con.', 'Hello! I am Trâu Con.')}</h2>
-      <p>${T(`Cùng mình đi dọc dải đất hình chữ S qua ${N_STOPS} trạm – từ Cột cờ Lũng Cú ở địa đầu Tổ quốc tới Đất Mũi Cà Mau, ghé thăm cả quần đảo Hoàng Sa và Trường Sa. Mỗi trạm khám phá xong, các bạn nhận được một <b>ngôi sao vàng</b>!`, `Travel with me along the S-shaped country through ${N_STOPS} stops – from Lũng Cú Flag Tower at the northern tip to Cà Mau Cape, visiting the Hoàng Sa and Trường Sa archipelagos too. Each stop you explore earns you a <b>gold star</b>!`)}</p>
+      <p>${T(`Cùng mình đi dọc dải đất hình chữ S qua ${N_STOPS} trạm – từ Lũng Cú ở địa đầu Tổ quốc tới Đất Mũi Cà Mau, ghé thăm cả quần đảo Hoàng Sa và Trường Sa. Mỗi trạm khám phá xong, các bạn nhận được một <b>ngôi sao vàng</b>!`, `Travel with me along the S-shaped country through ${N_STOPS} stops – from Lũng Cú at the northern tip to Cà Mau Cape, visiting the Hoàng Sa and Trường Sa archipelagos too. Each stop you explore earns you a <b>gold star</b>!`)}</p>
       <button class="btn gold" id="wGo">${T('▶ Bắt đầu hành trình', '▶ Start the journey')}</button></div>`, { noX: true });
     $('#wGo', m).onclick = () => {
       state.seen = true; save(); m.close(); Snd.get();

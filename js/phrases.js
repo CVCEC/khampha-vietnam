@@ -8,7 +8,7 @@
   const KP = window.KP = window.KP || {};
 
   KP.PH = {
-    welcome: 'Chào các bạn! Mình là Trâu Con. Cùng mình đi từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau nhé!',
+    welcome: 'Chào các bạn! Mình là Trâu Con. Cùng mình đi từ Lũng Cú tới Đất Mũi Cà Mau nhé!',
     /* Phản hồi thống nhất (29-11-2026): nhãn chính "Đúng rồi!" / "Thử lại nhé!"; câu gợi ý (nếu có) đặt sau nhãn chính */
     praise: ['Đúng rồi!'],
     tryAgain: 'Thử lại nhé!',
@@ -70,8 +70,8 @@
     bheoThis: 'Ghe này bán',
     plantStart: 'Chạm vào bãi bùn để trồng cây đước!',
     plantOne: 'cây đước!',
-    plantFlag: 'Rừng đước đã xanh! Chạm vào mũi đất để cắm cờ nhé!',
-    plantDone: 'Chúng mình đã cắm cờ ở Đất Mũi Cà Mau, điểm cực Nam của Tổ quốc!'
+    plantMoc: 'Rừng đước đã xanh! Chạm vào mũi đất để đặt cột mốc nhé!',
+    plantDone: 'Chúng mình đã đặt cột mốc ở Đất Mũi Cà Mau, điểm cực Nam của Tổ quốc!'
   };
 
   /* Tách đoạn văn thành từng câu (để đọc từng câu và hiện phụ đề) */
