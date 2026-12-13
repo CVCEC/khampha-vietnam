@@ -1,8 +1,8 @@
-# Giọng đọc AI – trạng thái (Khám phá Việt Nam)
+# Giọng đọc – trạng thái (Khám phá Việt Nam)
 
-- Lần chạy gần nhất: 2026-12-13 08:50 UTC
-- Mô hình: (chưa gọi được) · giọng Kore · miền Bắc · câu tiếng Anh: giọng nữ Kore (0/428)
-- Đã có tiếng: **972 / 1687** câu (lần này thêm 0, dùng 30 lượt gọi)
-- Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): 244
-- Câu bỏ qua theo yêu cầu (bo.txt): 0 · câu lỗi: 33
-- Ghi chú: Dừng vì đủ thời gian / số lượt của lần chạy này – lần sau làm tiếp.
+- Giọng: VieNeu-TTS v3 Turbo (gói vieneu 3.8.7, CPU/ONNX) · CVCEC duyệt 13-12-2026 · Hải Đăng cho lời Trâu Con, Ngọc Huyền cho bài; tạm dùng tới khi có giọng người thu
+- Lần chạy gần nhất: 2026-12-13 15:11 UTC
+- Đã có tiếng VieNeu: **541 / 1687** câu (Hải Đăng 154, Ngọc Huyền 387); lần này thêm/thay 541
+- Câu không đọc bằng VieNeu: bo.txt 0, cách đọc en 428
+- Tệp có sẵn chưa ghi sổ (giữ nguyên, không ghi đè): 0
+- Tệp cần nghe kỹ (vieneu-kiem-tra.tsv): 0
