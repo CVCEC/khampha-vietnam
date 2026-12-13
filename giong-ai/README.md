@@ -1,15 +1,14 @@
-# Giọng đọc AI – Khám phá Việt Nam
+# Giọng đọc VieNeu – Khám phá Việt Nam
 
-Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) tạo giọng Trâu Con (Google Gemini, giọng **Kore**, miền Bắc) cho 1256 câu trong `can-doc.tsv`, lưu thẳng vào đúng thư mục âm thanh của kho. Cách làm giống kho vuihoctiengviet và venhaem.
+Từ 13-12-2026 (CVCEC duyệt), câu tiếng Việt trong `can-doc.tsv` (tệp `audio/kore/v<mã>.mp3`, mã = `KP.speechKey` của câu; thư mục giữ tên cũ) đọc bằng **VieNeu-TTS v3 Turbo** (gói `vieneu` 3.8.7, Apache-2.0), thay giọng AI Kore (Google Gemini) cũ. Giọng tạm, dùng tới khi có giọng người thu.
 
-- **Chạy khi nào:** mỗi ngày lúc 08:47 UTC, khi sửa `chay.txt`, hoặc bấm tay ở Actions → "Giọng đọc AI" → Run workflow.
-- **Cần:** secret `GEMINI_API_KEY` (của tổ chức CVCEC hoặc của kho này).
-- **Xem tiến độ:** `trang-thai.md`. Nhật ký lần chạy: `nhat-ky.txt`.
-- **Nghe lại:** `kiem-tra.tsv` ghi điểm giống (0–1) giữa câu cần đọc và điều Whisper nghe được. Câu dưới 0,75 nên nghe kỹ. Với chữ cái, vần và đánh vần, Whisper hay nghe sai nên các câu này luôn cần người nghe.
-- **Đọc lại một câu:** xoá tệp mp3 của câu đó; lần chạy sau robot tạo lại.
-- **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp (cột `tep`) vào `bo.txt`, mỗi dòng một tệp.
-- **Tệp đã có không bị ghi đè**, kể cả bản thu giọng người thật đặt vào sau.
-- Cột `cach` trong `can-doc.tsv`: trống = câu thường · `van` = chữ cái, vần, đánh vần (đọc theo âm) · `truyen` = kể chuyện · `nhip` / `ca-bai` = đồng dao, vè đọc theo nhịp.
-- `en` = câu **tiếng Anh** (thêm 04-12-2026, CVCEC báo giọng máy đọc tiếng Anh bị bóp nghẹt): phần giải thích EN của mỗi trạm, thẻ Ghi nhớ, nghĩa thẻ từ, câu đố và hai dòng hướng dẫn có loa. Robot đọc bằng **giọng nữ Kore** (đổi bằng `GIONG_EN=` trong `chay.txt`), lời nhắc tiếng Anh, Whisper nghe lại bằng tiếng Anh; tệp là `audio/kore/e<mã>.mp3`, trang tự phát tệp này thay giọng máy.
-- **Thêm câu tiếng Anh sau khi sửa `js/stops.js`:** chạy `node tools/tao_can_doc_en.js` (chỉ thêm câu còn thiếu, không đổi dòng tiếng Việt).
-- **Làm câu tiếng Anh trước:** thêm dòng `UU_TIEN=en` vào `chay.txt` (lưu tệp là robot chạy ngay một lần); bỏ dòng đó để về thứ tự cũ.
+- **Phân giọng:** `node tools/phan-giong.js` (workflow tự chạy) đi lại các câu như `KP.allSpeech` và ghi `giong.tsv`:
+  - giọng nam **Hải Đăng** – lời Trâu Con: câu cố định `KP.PH` (chào, hướng dẫn, khen, động viên, lời nhắc), lời kể của trạm (`story`), lời trong phim (`VIDEO_FILES` cues), lời trò chơi (`intro`, `prompt`, `doneMsg`, lời nhắc `rounds.say`), câu hỏi “… nghĩa là gì?”;
+  - giọng nữ **Ngọc Huyền** – bài: đường đi, Ghi nhớ, thẻ từ, câu ví dụ, món ăn, Bạn có biết, câu đố và đáp án, lựa chọn, đồ vật, màu, câu xếp chữ, ca dao, “X nghĩa là Y.”, số đếm, hướng, giá tiền;
+  - câu dùng ở cả hai vai → Ngọc Huyền, cột `ly_do` ghi `nghi-ngo` (7 câu, đa số câu trong lời kể trùng thẻ Ghi nhớ).
+- **Câu tiếng Anh** (cột `cach` = `en`, thêm bằng `node tools/tao_can_doc_en.js`): robot không đọc (`BO_CACH=en` trong `chay.txt`); trang đọc bằng giọng máy qua bộ mẫu.
+- **Robot:** `.github/workflows/giong-ai.yml` → `tools/giong_vieneu.py`, chạy trên GitHub Actions (CPU, không cần khoá API). Chạy khi sửa `chay.txt`, `can-doc.tsv`, `giong.tsv` hoặc `bo.txt`, hoặc bấm tay ở Actions → "Giọng đọc VieNeu" → Run workflow. Sau mỗi lần lưu, `tools/gan_giong.py` ghi `js/audio-manifest.js`.
+- **Phim của trạm:** phát giọng theo phụ đề bằng các tệp này, nên đổi tệp là đổi giọng trong phim, không cần dựng lại video.
+- **Sổ tệp đã tạo:** `vieneu.tsv` (giọng, mã chữ, độ dài, độ to). Câu sửa chữ hoặc đổi giọng thì robot tạo lại. Tệp có sẵn mà sổ chưa ghi (bản thu người thật đặt vào sau) thì giữ nguyên.
+- **Nghe kỹ:** `vieneu-kiem-tra.tsv`. **Đọc lại một câu:** xoá dòng của tệp đó trong `vieneu.tsv` (hoặc xoá tệp). **Không tạo một câu:** ghi đường dẫn tệp vào `bo.txt`.
+- **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.

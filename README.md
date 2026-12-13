@@ -34,11 +34,10 @@ Repo nằm trong tổ chức (Organization) **CVCEC** trên GitHub; tài khoản
 
 Sau khi tên miền chạy (từ 15 phút đến vài giờ), vào **Settings → Pages** và tích **Enforce HTTPS**. Phần **ghi âm bưu thiếp** cần https mới chạy được.
 
-## 3. Giọng Trâu Con (giọng AI Kore) – robot `giong-ai/`
+## 3. Giọng đọc (giọng tạm VieNeu-TTS) – robot `giong-ai/`
 
-Từ 25-11-2026 mọi góc học dùng chung một giọng Trâu Con: **giọng AI Kore** (Google Gemini, miền Bắc). Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) đọc các câu trong `giong-ai/can-doc.tsv` mỗi ngày, lưu tệp vào `audio/kore/` và ghi `js/audio-manifest.js` (`tools/gan_giong.py`). Xem tiến độ ở `giong-ai/trang-thai.md`, cách dùng ở `giong-ai/README.md`. Từ 04-12-2026 robot đọc cả câu tiếng Anh (cột `cach` = `en`, giọng nữ Kore, tệp `audio/kore/e<mã>.mp3`); thêm câu tiếng Anh mới bằng `node tools/tao_can_doc_en.js`.
+Từ 13-12-2026 (CVCEC duyệt) tệp giọng là giọng tạm **VieNeu-TTS v3 Turbo** (gói `vieneu` 3.8.7, Apache-2.0), thay giọng AI Kore (Google Gemini) cũ; tạm dùng tới khi có giọng người thu. Lời Trâu Con (câu cố định, lời kể của trạm, lời trong phim, lời trò chơi) đọc bằng giọng nam **Hải Đăng**; bài (đường đi, Ghi nhớ, thẻ từ, câu ví dụ, món ăn, Bạn có biết, câu đố, ca dao…) đọc bằng giọng nữ **Ngọc Huyền** (`tools/phan-giong.js` → `giong-ai/giong.tsv`). Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_vieneu.py`, không cần khoá API) đọc các câu trong `giong-ai/can-doc.tsv`, lưu tệp vào `audio/kore/` (thư mục giữ tên cũ để không đổi đường dẫn) và ghi `js/audio-manifest.js` (`tools/gan_giong.py`). Xem tiến độ ở `giong-ai/trang-thai.md`, cách dùng ở `giong-ai/README.md`. Câu tiếng Anh (cột `cach` = `en`) không đọc bằng VieNeu: trang đọc bằng giọng máy qua bộ mẫu.
 
-- Mã API dùng chung khoảng 100 lượt/ngày cho mọi góc, nên mỗi góc có trần lượt gọi trong `giong-ai/chay.txt` (`TOI_DA_LUOT`, kho này 30).
 - `studio.html` (tạo giọng "Elio" bằng tay) đã ngừng dùng: tải gói của nó sẽ thay `js/audio-manifest.js` và xoá mất các câu robot đã làm.
 
 Câu nào chưa có tệp giọng, trang vẫn tạm đọc bằng giọng máy của thiết bị (qua bộ mẫu).
@@ -47,8 +46,8 @@ Câu nào chưa có tệp giọng, trang vẫn tạm đọc bằng giọng máy 
 
 Cả **31 trạm** đã có video Trâu Con 3D trong thư mục `video/` (mỗi file khoảng 3,5 MB, 720p, dài khoảng 1 phút 15 giây; Văn Miếu dài 2 phút). Mỗi phim gồm: tên trạm → câu chuyện kèm tranh minh hoạ → Từ mới (bé đọc theo) → Các bạn hãy nhớ nhé → lời chào.
 
-- Video chỉ có hình và phụ đề. Khi bé xem trên trang, Trâu Con đọc từng câu đúng lúc phụ đề hiện ra. Câu đã có tệp giọng thì Trâu Con đọc bằng giọng AI Kore, chưa có thì đọc bằng giọng máy. Nếu Trâu Con đọc chậm hơn phim, phim tự chờ đọc xong câu rồi mới chạy tiếp.
-- Danh sách câu của từng video nằm trong `js/video-manifest.js` (mục `cues`). Các câu này cũng có trong danh sách của robot giọng đọc AI (`giong-ai/can-doc.tsv`).
+- Video chỉ có hình và phụ đề. Khi bé xem trên trang, Trâu Con đọc từng câu đúng lúc phụ đề hiện ra. Câu đã có tệp giọng thì phát tệp giọng VieNeu (lời Trâu Con giọng Hải Đăng, từ mới và Ghi nhớ giọng Ngọc Huyền), chưa có thì đọc bằng giọng máy. Nếu Trâu Con đọc chậm hơn phim, phim tự chờ đọc xong câu rồi mới chạy tiếp.
+- Danh sách câu của từng video nằm trong `js/video-manifest.js` (mục `cues`). Các câu này cũng có trong danh sách của robot giọng đọc VieNeu (`giong-ai/can-doc.tsv`). Đổi tệp giọng là đổi giọng trong phim, không cần dựng lại video.
 - Thêm video cho trạm khác: chép file vào thư mục `video/`, rồi thêm một khối mới vào `js/video-manifest.js` theo mẫu của Văn Miếu. Mã trạm xem trong `js/stops.js` (dòng `id:`).
 
 ## 5. Bộ mẫu chung "Làng Trâu Con", ảnh Trâu Con và logo
