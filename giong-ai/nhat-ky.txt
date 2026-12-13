@@ -1,259 +1,3 @@
-Khám phá Việt Nam: 1687 câu · cần tạo 1259 · bỏ qua (bo.txt) 0 · bỏ cách đọc ['en'] 428 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Nạp VieNeu 3.8.7: 9.6 giây; backend=onnx
-  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
-1/1259 Hải Đăng 0.71s -20dB | Đúng rồi!
-2/1259 Hải Đăng 0.85s -19dB | Giỏi quá!
-3/1259 Hải Đăng 0.58s -19dB | Tuyệt vời!
-4/1259 Hải Đăng 0.71s -21dB | Chính xác!
-5/1259 Hải Đăng 0.51s -20dB | Hay lắm!
-6/1259 Hải Đăng 0.83s -19dB | Thử lại nhé!
-7/1259 Hải Đăng 0.61s -19dB | Đây là
-8/1259 Ngọc Huyền 0.44s -18dB | không
-9/1259 Ngọc Huyền 0.38s -12dB | một
-10/1259 Ngọc Huyền 0.47s -19dB | hai
-11/1259 Ngọc Huyền 0.47s -19dB | ba
-12/1259 Ngọc Huyền 0.44s -18dB | bốn
-13/1259 Ngọc Huyền 0.46s -19dB | năm
-14/1259 Ngọc Huyền 0.44s -19dB | sáu
-15/1259 Ngọc Huyền 0.41s -18dB | bảy
-16/1259 Ngọc Huyền 0.45s -19dB | tám
-17/1259 Ngọc Huyền 0.45s -18dB | chín
-18/1259 Ngọc Huyền 0.43s -18dB | mười
-19/1259 Hải Đăng 1.71s -19dB | Các bạn xem phim cùng Trâu Con nhé!
-20/1259 Hải Đăng 1.11s -19dB | Các bạn hãy nhớ nhé:
-21/1259 Hải Đăng 2.93s -21dB | Đây là những điều cần ghi nhớ. Chạm vào từng thẻ để nghe nhé!
-22/1259 Hải Đăng 2.96s -20dB | Chạm vào từng thẻ để nghe, rồi đọc to theo Trâu Con nhé!
-23/1259 Hải Đăng 2.29s -22dB | Chạm vào thẻ Bạn có biết để mở bí mật nhé!
-24/1259 Hải Đăng 1.01s -19dB | Đáp án đúng là:
-25/1259 Hải Đăng 0.62s -19dB | Gợi ý:
-26/1259 Hải Đăng 2.16s -19dB | Tuyệt vời! Ngôi sao vàng đang chờ bạn đó.
-27/1259 Hải Đăng 3.09s -18dB | Gần được rồi! Mình xem lại phần Ghi nhớ rồi chơi lại nhé!
-28/1259 Hải Đăng 2.13s -19dB | Hoan hô! Bạn nhận được một ngôi sao vàng!
-29/1259 Hải Đăng 1.84s -19dB | Bạn đã có ngôi sao vàng ở trạm này rồi!
-30/1259 Hải Đăng 1.38s -18dB | Bạn còn nhận được huy hiệu mới!
-31/1259 Hải Đăng 4.93s -19dB | Hoan hô! Bạn đã đi trọn hành trình từ Lũng Cú tới Cà Mau và trở thành Nhà thám hiểm nhí Vi
-32/1259 Hải Đăng 1.04s -19dB | Hình này là chữ nào?
-33/1259 Ngọc Huyền 1.10s -17dB | Hướng Bắc
-34/1259 Ngọc Huyền 0.62s -19dB | Hướng Đông
-35/1259 Ngọc Huyền 0.59s -19dB | Hướng Nam
-36/1259 Ngọc Huyền 1.36s -18dB | Hướng Tây
-37/1259 Hải Đăng 1.33s -19dB | Bước tiếp theo là gì nhỉ?
-38/1259 Hải Đăng 2.51s -19dB | Chạm vào tên phố, rồi chạm vào món hàng của phố đó!
-39/1259 Ngọc Huyền 0.46s -18dB | Phố
-40/1259 Ngọc Huyền 0.48s -19dB | bán
-41/1259 Hải Đăng 0.78s -19dB | Tìm giúp mình:
-42/1259 Hải Đăng 0.88s -19dB | Tìm thấy rồi!
-43/1259 Hải Đăng 1.10s -19dB | Đi vào hang có chữ:
-44/1259 Hải Đăng 1.25s -19dB | Trượt xuống đồi có chữ:
-45/1259 Hải Đăng 2.14s -19dB | Không phải chỗ này rồi. Đây là chữ:
-46/1259 Hải Đăng 0.86s -19dB | Soi đèn tìm:
-47/1259 Hải Đăng 2.03s -19dB | Chạm vào ông mặt trời để soi nón lên nắng!
-48/1259 Hải Đăng 3.09s -18dB | Woa! Trong nón có hình tháp chùa Thiên Mụ và câu ca dao:
-49/1259 Hải Đăng 2.45s -18dB | Chạm vào các chữ theo đúng thứ tự câu ca dao nhé!
-50/1259 Hải Đăng 0.93s -19dB | Thắp đèn lồng
-51/1259 Hải Đăng 0.95s -19dB | Đây là đèn lồng
-52/1259 Hải Đăng 1.33s -18dB | Thả thuyền trong lễ Khao lề!
-53/1259 Hải Đăng 1.38s -19dB | Giúp rùa con về biển nào!
-54/1259 Hải Đăng 1.15s -19dB | chú rùa đã về biển!
-55/1259 Hải Đăng 2.17s -19dB | Gợi ý: chạm vào vòng tròn màu vàng nhé!
-56/1259 Hải Đăng 0.77s -20dB | nghĩa là gì?
-57/1259 Hải Đăng 0.58s -20dB | nghĩa là
-58/1259 Hải Đăng 1.84s -18dB | Chạm vào ông mặt trời để đón bình minh!
-59/1259 Hải Đăng 3.03s -18dB | Bình minh lên rồi! Mũi Đôi đón mặt trời sớm nhất Việt Nam.
-60/1259 Hải Đăng 2.32s -21dB | Có bao nhiêu? Chạm vào từng con để đếm nhé!
-61/1259 Hải Đăng 0.76s -20dB | Có tất cả
-62/1259 Hải Đăng 2.56s -21dB | Chạm vào các chữ theo đúng thứ tự để viết câu nhé!
-63/1259 Hải Đăng 1.16s -19dB | Nghe Trâu Con gõ nhé!
-64/1259 Hải Đăng 2.12s -19dB | Đến lượt bạn! Gõ lại đúng như vậy nhé.
-65/1259 Hải Đăng 1.12s -19dB | Không phải cái này rồi!
-66/1259 Ngọc Huyền 0.44s -20dB | giá
-67/1259 Hải Đăng 0.93s -20dB | Bạn trả tiền nhé!
-68/1259 Hải Đăng 1.82s -20dB | Bạn trả đúng rồi. Cảm ơn bạn!
-69/1259 Hải Đăng 1.66s -18dB | Nhiều quá rồi! Bớt lại nhé.
-70/1259 Hải Đăng 0.96s -19dB | Chưa đủ tiền rồi.
-71/1259 Hải Đăng 0.77s -20dB | Ghe nào bán
-72/1259 Hải Đăng 0.81s -19dB | Ghe này bán
-73/1259 Hải Đăng 1.60s -18dB | Chạm vào bãi bùn để trồng cây đước!
-74/1259 Hải Đăng 0.56s -19dB | cây đước!
-75/1259 Ngọc Huyền 6.25s -18dB | Trâu Con bay từ Canada về Việt Nam, rồi đi xe máy qua những con đèo uốn lượn của cao nguyê
-76/1259 Hải Đăng 0.61s -19dB | Chào các bạn!
-77/1259 Ngọc Huyền 2.04s -18dB | Việt Nam có 54 dân tộc anh em.
-78/1259 Hải Đăng 2.16s -19dB | Xin chào các bạn! Mình là Trâu Con.
-79/1259 Hải Đăng 1.28s -19dB | Các bạn đọc theo mình nhé:
-80/1259 Ngọc Huyền 0.65s -19dB | ngôi sao
-81/1259 Ngọc Huyền 0.62s -19dB | màu đỏ
-82/1259 Ngọc Huyền 0.65s -19dB | ngọn núi
-83/1259 Hải Đăng 2.61s -18dB | Bây giờ, các bạn cùng học thẻ từ và chơi trò chơi nhé!
-84/1259 Hải Đăng 1.02s -19dB | Hẹn gặp lại các bạn!
-85/1259 Ngọc Huyền 0.64s -19dB | Mèn mén
-86/1259 Ngọc Huyền 3.95s -18dB | Mèn mén là món ăn làm từ bột ngô hấp chín của người H'Mông ở vùng núi đá.
-87/1259 Ngọc Huyền 0.49s -19dB | Miền Bắc
-88/1259 Ngọc Huyền 0.61s -18dB | Miền Trung
-89/1259 Ngọc Huyền 0.63s -19dB | Miền Nam
-90/1259 Ngọc Huyền 1.58s -18dB | Nền xanh, sao trắng
-91/1259 Ngọc Huyền 1.13s -18dB | Nền vàng, sao đỏ
-92/1259 Ngọc Huyền 1.79s -18dB | Việt Nam có bao nhiêu dân tộc anh em?
-93/1259 Ngọc Huyền 0.71s -19dB | 45
-94/1259 Ngọc Huyền 0.78s -19dB | 64
-95/1259 Ngọc Huyền 0.77s -19dB | 54
-96/1259 Ngọc Huyền 0.39s -20dB | cỏ
-97/1259 Ngọc Huyền 0.38s -16dB | cô
-98/1259 Ngọc Huyền 0.48s -19dB | sao
-99/1259 Ngọc Huyền 0.53s -20dB | sáo
-100/1259 Ngọc Huyền 0.48s -19dB | sào
-101/1259 Ngọc Huyền 0.45s -19dB | đỏ
-102/1259 Ngọc Huyền 0.45s -19dB | đó
-103/1259 Ngọc Huyền 0.44s -19dB | đò
-104/1259 Ngọc Huyền 0.47s -20dB | vàng
-105/1259 Ngọc Huyền 0.44s -18dB | vang
-106/1259 Ngọc Huyền 0.48s -19dB | váng
-107/1259 Ngọc Huyền 4.35s -18dB | Từ Lũng Cú, Trâu Con đi xe khách sang phía Đông, tới Cao Bằng có núi non hùng vĩ.
-108/1259 Hải Đăng 1.97s -18dB | Các bạn có nghe thấy tiếng nước reo không?
-109/1259 Hải Đăng 3.85s -18dB | Đây là thác Bản Giốc ở Cao Bằng, một trong những thác nước đẹp nhất Việt Nam.
-110/1259 Ngọc Huyền 1.84s -18dB | Nước đổ trắng xoá qua nhiều tầng đá.
-111/1259 Hải Đăng 4.01s -19dB | Ở đây có người Tày, người Nùng sinh sống, họ hát Then và chơi đàn tính rất hay.
-112/1259 Ngọc Huyền 2.67s -18dB | Thác Bản Giốc ở tỉnh Cao Bằng, miền Bắc Việt Nam.
-113/1259 Ngọc Huyền 2.11s -18dB | Nước ở thác Bản Giốc đổ qua nhiều tầng đá.
-114/1259 Ngọc Huyền 2.34s -18dB | Người Tày, người Nùng hát Then và chơi đàn tính.
-115/1259 Hải Đăng 3.05s -18dB | Hôm nay, mình đưa các bạn đến thác Bản Giốc ở tỉnh Cao Bằng.
-116/1259 Ngọc Huyền 0.54s -19dB | thác nước
-117/1259 Ngọc Huyền 0.70s -19dB | dòng sông
-118/1259 Ngọc Huyền 0.67s -19dB | hạt dẻ
-119/1259 Ngọc Huyền 0.59s -20dB | cây đàn
-120/1259 Ngọc Huyền 1.19s -18dB | Thác nước chảy ầm ầm.
-121/1259 Ngọc Huyền 1.28s -18dB | Dòng sông chảy qua thác.
-122/1259 Ngọc Huyền 1.17s -18dB | Hạt dẻ nướng thơm bùi.
-123/1259 Ngọc Huyền 1.24s -18dB | Bà chơi cây đàn tính.
-124/1259 Ngọc Huyền 1.08s -19dB | Hạt dẻ Trùng Khánh
-125/1259 Ngọc Huyền 3.90s -18dB | Hạt dẻ Trùng Khánh ở Cao Bằng to, bùi và thơm, nướng lên ăn rất ngon.
-126/1259 Ngọc Huyền 5.49s -18dB | Hát Then của người Tày, Nùng, Thái đã được UNESCO ghi danh là di sản văn hoá phi vật thể c
-127/1259 Ngọc Huyền 1.32s -18dB | Thác Bản Giốc ở tỉnh nào?
-128/1259 Ngọc Huyền 0.56s -19dB | Cao Bằng
-129/1259 Ngọc Huyền 0.60s -20dB | Cà Mau
-130/1259 Ngọc Huyền 0.62s -19dB | Lâm Đồng
-131/1259 Ngọc Huyền 1.95s -18dB | Nước ở thác Bản Giốc chảy như thế nào?
-132/1259 Ngọc Huyền 0.79s -19dB | Chảy trên cát
-133/1259 Ngọc Huyền 1.22s -18dB | Đổ qua nhiều tầng đá
-134/1259 Ngọc Huyền 0.62s -19dB | Không chảy
-135/1259 Ngọc Huyền 2.29s -18dB | Khi hát Then, người Tày, Nùng chơi đàn gì?
-136/1259 Ngọc Huyền 0.92s -19dB | Đàn piano
-137/1259 Ngọc Huyền 0.90s -18dB | Đàn ghi-ta điện
-138/1259 Ngọc Huyền 0.69s -19dB | Đàn tính
-139/1259 Hải Đăng 2.20s -18dB | Chạm vào từng thứ để đếm, rồi chọn số đúng nhé!
-140/1259 Hải Đăng 1.09s -21dB | Bạn đếm giỏi lắm!
-141/1259 Ngọc Huyền 3.42s -18dB | Trâu Con đi xe khách qua những cánh rừng xanh để tới hồ Ba Bể.
-142/1259 Hải Đăng 4.00s -19dB | Mình đang ngồi thuyền độc mộc trên hồ Ba Bể – hồ nước ngọt tự nhiên lớn nhất Việt Nam!
-143/1259 Hải Đăng 2.52s -18dB | Hồ có ba nhánh nối với nhau, nên gọi là Ba Bể.
-144/1259 Hải Đăng 2.54s -19dB | Ở đây có truyện cổ tích "Sự tích hồ Ba Bể".
-145/1259 Hải Đăng 3.27s -18dB | Truyện kể về hai mẹ con bà goá tốt bụng đã giúp một bà cụ ăn xin.
-146/1259 Ngọc Huyền 2.53s -18dB | Hồ Ba Bể là hồ nước ngọt tự nhiên lớn nhất Việt Nam.
-147/1259 Ngọc Huyền 2.53s -18dB | Người Tày đi thuyền độc mộc, làm từ một thân cây.
-148/1259 Ngọc Huyền 3.24s -18dB | Truyện Sự tích hồ Ba Bể dạy chúng ta biết giúp đỡ người khó khăn.
-149/1259 Hải Đăng 2.85s -19dB | Hôm nay, mình đưa các bạn đến hồ Ba Bể ở tỉnh Thái Nguyên.
-150/1259 Ngọc Huyền 0.47s -18dB | hồ nước
-151/1259 Ngọc Huyền 0.69s -19dB | thuyền độc mộc
-152/1259 Ngọc Huyền 0.62s -19dB | bà cụ
-153/1259 Ngọc Huyền 0.58s -19dB | hòn đảo
-154/1259 Ngọc Huyền 1.08s -18dB | Hồ Ba Bể rất rộng.
-155/1259 Ngọc Huyền 1.70s -18dB | Thuyền độc mộc làm từ một thân cây.
-156/1259 Ngọc Huyền 1.34s -18dB | Bà cụ chống gậy đi chậm.
-157/1259 Ngọc Huyền 1.31s -18dB | Giữa hồ có hòn đảo nhỏ.
-158/1259 Ngọc Huyền 1.14s -18dB | Cá nướng hồ Ba Bể
-159/1259 Ngọc Huyền 2.51s -18dB | Cá bắt ở hồ được nướng trên than hồng, thơm lừng.
-160/1259 Ngọc Huyền 7.21s -18dB | Truyện kể rằng nhờ tốt bụng giúp bà cụ ăn xin, hai mẹ con bà goá được cứu khi nước dâng th
-161/1259 Ngọc Huyền 1.19s -18dB | Hồ Ba Bể là hồ gì?
-162/1259 Ngọc Huyền 1.85s -18dB | Hồ nước ngọt tự nhiên lớn nhất Việt Nam
-163/1259 Ngọc Huyền 0.72s -18dB | Hồ nước mặn
-164/1259 Ngọc Huyền 0.60s -19dB | Hồ bơi
-165/1259 Ngọc Huyền 1.35s -18dB | Thuyền độc mộc làm từ gì?
-166/1259 Ngọc Huyền 0.41s -18dB | Nhựa
-167/1259 Ngọc Huyền 0.84s -18dB | Một thân cây
-168/1259 Ngọc Huyền 0.41s -19dB | Sắt
-169/1259 Ngọc Huyền 2.06s -18dB | Thuyền độc mộc được khoét từ một thân cây to.
-170/1259 Ngọc Huyền 2.25s -18dB | Truyện Sự tích hồ Ba Bể dạy chúng ta điều gì?
-171/1259 Ngọc Huyền 1.44s -18dB | Biết giúp đỡ người khó khăn
-172/1259 Ngọc Huyền 0.80s -18dB | Ăn thật nhiều
-173/1259 Ngọc Huyền 0.81s -18dB | Ngủ thật muộn
-174/1259 Ngọc Huyền 2.93s -18dB | Hai mẹ con bà goá tốt bụng giúp người nghèo nên được cứu.
-175/1259 Hải Đăng 2.32s -19dB | Chạm vào các tranh theo đúng thứ tự câu chuyện nhé!
-176/1259 Hải Đăng 1.48s -19dB | Câu chuyện bắt đầu thế nào nhỉ?
-177/1259 Hải Đăng 1.69s -22dB | Bạn đã kể lại câu chuyện thật hay!
-178/1259 Ngọc Huyền 1.51s -18dB | Bà cụ ăn xin đến lễ hội
-179/1259 Ngọc Huyền 1.63s -18dB | Mẹ con bà goá cho bà cụ ăn
-180/1259 Ngọc Huyền 1.43s -18dB | Đêm đó nước dâng thành hồ
-181/1259 Ngọc Huyền 1.81s -18dB | Hai mẹ con chèo thuyền cứu mọi người
-182/1259 Ngọc Huyền 4.02s -18dB | Từ hồ Ba Bể, Trâu Con đi xe khách sang Lào Cai, rồi lên Sa Pa mờ sương.
-183/1259 Hải Đăng 0.93s -19dB | Sa Pa đây rồi!
-184/1259 Hải Đăng 4.29s -19dB | Ở đây có đỉnh Fansipan cao hơn 3.100 mét, được gọi là "nóc nhà Đông Dương".
-185/1259 Hải Đăng 1.79s -19dB | Các bạn nhìn những thửa ruộng bậc thang kìa.
-186/1259 Hải Đăng 2.69s -18dB | Chúng giống như những bậc cầu thang khổng lồ trên sườn núi!
-187/1259 Ngọc Huyền 3.09s -18dB | Đỉnh Fansipan ở Sa Pa được gọi là "nóc nhà Đông Dương".
-188/1259 Ngọc Huyền 1.63s -18dB | Ruộng bậc thang dùng để trồng lúa.
-189/1259 Ngọc Huyền 1.49s -19dB | Sa Pa thuộc tỉnh Lào Cai.
-190/1259 Hải Đăng 3.33s -18dB | Hôm nay, mình đưa các bạn đến Sa Pa và đỉnh Fansipan ở tỉnh Lào Cai.
-191/1259 Ngọc Huyền 0.86s -19dB | ruộng bậc thang
-192/1259 Ngọc Huyền 0.61s -19dB | đám mây
-193/1259 Ngọc Huyền 0.58s -19dB | cây lúa
-194/1259 Ngọc Huyền 0.58s -19dB | thổ cẩm
-195/1259 Ngọc Huyền 1.74s -18dB | Ruộng bậc thang như cầu thang khổng lồ.
-196/1259 Ngọc Huyền 1.40s -18dB | Đám mây trắng bay trên núi.
-197/1259 Ngọc Huyền 1.26s -18dB | Cây lúa cho ta hạt gạo.
-198/1259 Ngọc Huyền 1.58s -18dB | Cô dệt vải thổ cẩm nhiều màu.
-199/1259 Ngọc Huyền 0.90s -19dB | Cá hồi Sa Pa
-200/1259 Ngọc Huyền 3.04s -18dB | Cá hồi được nuôi trong dòng suối nước lạnh trên núi cao Sa Pa.
-201/1259 Ngọc Huyền 4.28s -18dB | Người H'Mông và người Dao đỏ ở Sa Pa dệt vải thổ cẩm với hoa văn nhiều màu rất đẹp.
-202/1259 Ngọc Huyền 1.78s -18dB | Đỉnh Fansipan được gọi là gì?
-203/1259 Ngọc Huyền 1.02s -18dB | Nóc nhà Đông Dương
-204/1259 Ngọc Huyền 1.04s -18dB | Nóc nhà thế giới
-205/1259 Ngọc Huyền 0.81s -18dB | Đỉnh mây trắng
-206/1259 Ngọc Huyền 2.59s -18dB | Fansipan rất cao nên được gọi là nóc nhà Đông Dương.
-207/1259 Ngọc Huyền 1.59s -18dB | Ruộng bậc thang dùng để trồng gì?
-208/1259 Ngọc Huyền 0.63s -19dB | Cà phê
-209/1259 Ngọc Huyền 0.46s -18dB | Lúa
-210/1259 Ngọc Huyền 0.49s -19dB | Dừa
-211/1259 Ngọc Huyền 1.76s -18dB | Người dân trồng lúa trên ruộng bậc thang.
-212/1259 Ngọc Huyền 1.24s -19dB | Sa Pa thuộc tỉnh nào?
-213/1259 Ngọc Huyền 0.62s -19dB | Lào Cai
-214/1259 Hải Đăng 3.23s -18dB | Cây lúa lớn lên như thế nào? Chạm vào các bước theo đúng thứ tự nhé!
-215/1259 Hải Đăng 2.29s -18dB | Cây lúa lớn lên thế nào? Chọn bước đầu tiên!
-216/1259 Hải Đăng 1.81s -19dB | Ruộng bậc thang đã vàng óng lúa chín!
-217/1259 Ngọc Huyền 0.60s -20dB | Gieo mạ
-218/1259 Ngọc Huyền 0.55s -19dB | Cấy lúa
-219/1259 Ngọc Huyền 0.89s -18dB | Lúa chín vàng
-220/1259 Ngọc Huyền 0.69s -19dB | Gặt lúa
-221/1259 Ngọc Huyền 8.12s -18dB | Trâu Con đi xe khách qua đèo Ô Quy Hồ – một trong những con đèo dài và đẹp nhất miền Bắc –
-222/1259 Hải Đăng 1.45s -19dB | Mình tới A Pa Chải rồi!
-223/1259 Hải Đăng 5.50s -18dB | Đây là điểm cực Tây của Việt Nam, nơi có cột mốc số 0 – ngã ba biên giới của Việt Nam, Lào
-224/1259 Hải Đăng 2.88s -18dB | Người ta nói: ở đây, một tiếng gà gáy, ba nước cùng nghe!
-225/1259 Ngọc Huyền 2.03s -18dB | A Pa Chải là điểm cực Tây của Việt Nam.
-226/1259 Ngọc Huyền 2.71s -18dB | Ở A Pa Chải, một tiếng gà gáy, ba nước cùng nghe.
-227/1259 Ngọc Huyền 1.99s -18dB | Cơm lam là gạo nếp nấu trong ống tre.
-228/1259 Hải Đăng 2.56s -19dB | Hôm nay, mình đưa các bạn đến A Pa Chải ở tỉnh Điện Biên.
-229/1259 Ngọc Huyền 0.59s -19dB | phía Tây
-230/1259 Ngọc Huyền 0.52s -19dB | cột mốc
-231/1259 Ngọc Huyền 0.57s -19dB | con gà
-232/1259 Ngọc Huyền 0.78s -19dB | mặt trời lặn
-233/1259 Ngọc Huyền 1.41s -18dB | Mặt trời lặn ở phía Tây.
-234/1259 Ngọc Huyền 1.72s -18dB | Cột mốc số 0 ở A Pa Chải.
-235/1259 Ngọc Huyền 1.28s -18dB | Con gà gáy ò ó o.
-236/1259 Ngọc Huyền 1.41s -18dB | Buổi chiều, mặt trời lặn.
-237/1259 Ngọc Huyền 0.58s -19dB | Cơm lam
-238/1259 Ngọc Huyền 4.64s -18dB | Gạo nếp cho vào ống tre non, nướng trên lửa. Bóc lớp tre ra là có cơm lam thơm dẻo.
-239/1259 Ngọc Huyền 4.68s -18dB | Bản A Pa Chải là nơi sinh sống của người Hà Nhì, nổi tiếng với những ngôi nhà có tường đất
-240/1259 Ngọc Huyền 2.05s -18dB | A Pa Chải là điểm cực nào của Việt Nam?
-241/1259 Ngọc Huyền 0.59s -19dB | Cực Đông
-242/1259 Ngọc Huyền 0.60s -19dB | Cực Tây
-243/1259 Ngọc Huyền 0.59s -20dB | Cực Nam
-244/1259 Ngọc Huyền 3.19s -18dB | A Pa Chải ở xa nhất về phía Tây, nên là điểm cực Tây.
-245/1259 Ngọc Huyền 3.22s -18dB | Ở A Pa Chải, một tiếng gà gáy có thể nghe thấy ở mấy nước?
-246/1259 Ngọc Huyền 0.58s -19dB | 3 nước
-247/1259 Ngọc Huyền 0.58s -19dB | 2 nước
-248/1259 Ngọc Huyền 0.57s -19dB | 5 nước
-249/1259 Ngọc Huyền 2.82s -18dB | Đây là ngã ba biên giới của Việt Nam, Lào và Trung Quốc.
-250/1259 Ngọc Huyền 1.35s -18dB | Cơm lam được nấu trong gì?
-251/1259 Ngọc Huyền 0.53s -19dB | Nồi đất
 252/1259 Ngọc Huyền 0.69s -19dB | Lá chuối
 253/1259 Ngọc Huyền 0.61s -18dB | Ống tre
 254/1259 Ngọc Huyền 1.72s -18dB | Cơm lam được nấu trong ống tre non.
@@ -544,3 +288,513 @@ Nạp VieNeu 3.8.7: 9.6 giây; backend=onnx
 539/1259 Ngọc Huyền 2.32s -18dB | Thành nhà Hồ được xây bằng những phiến đá rất lớn.
 540/1259 Ngọc Huyền 1.89s -18dB | Thành nhà Hồ được xây trong khoảng bao lâu?
 541/1259 Ngọc Huyền 0.82s -19dB | Ba trăm năm
+542/1259 Ngọc Huyền 0.67s -20dB | Ba tháng
+543/1259 Ngọc Huyền 0.63s -18dB | Một ngày
+544/1259 Ngọc Huyền 1.23s -18dB | Thành nhà Hồ ở tỉnh nào?
+545/1259 Ngọc Huyền 0.60s -19dB | Thanh Hoá
+546/1259 Ngọc Huyền 1.45s -18dB | Thành nhà Hồ ở tỉnh Thanh Hoá.
+547/1259 Hải Đăng 3.94s -18dB | Mỗi lần chọn đúng chữ, một hàng đá được xếp lên. Cùng xây bức tường thành nhé!
+548/1259 Hải Đăng 1.62s -19dB | Bức tường thành đá đã xây xong!
+549/1259 Ngọc Huyền 0.46s -19dB | đá
+550/1259 Ngọc Huyền 0.47s -19dB | đà
+551/1259 Ngọc Huyền 0.44s -19dB | đã
+552/1259 Ngọc Huyền 0.96s -19dB | cổng
+553/1259 Ngọc Huyền 1.04s -18dB | công
+554/1259 Ngọc Huyền 0.40s -18dB | cộng
+555/1259 Ngọc Huyền 0.45s -18dB | vua
+556/1259 Ngọc Huyền 0.46s -18dB | vừa
+557/1259 Ngọc Huyền 0.44s -18dB | vữa
+558/1259 Ngọc Huyền 0.39s -14dB | tường
+559/1259 Ngọc Huyền 0.42s -18dB | tưởng
+560/1259 Ngọc Huyền 0.34s -17dB | tượng
+561/1259 Ngọc Huyền 4.60s -18dB | Trâu Con đi tàu hoả Thống Nhất vào miền Trung, rồi ngồi thuyền trên sông Son để vào động P
+562/1259 Hải Đăng 2.40s -19dB | Các bạn ơi, mình đang ở trong hang động Phong Nha!
+563/1259 Hải Đăng 2.35s -20dB | Trong hang có những nhũ đá lấp lánh đủ hình thù.
+564/1259 Hải Đăng 3.86s -18dB | Gần đây còn có hang Sơn Đoòng – được xem là hang động tự nhiên lớn nhất thế giới đấy!
+565/1259 Ngọc Huyền 3.81s -18dB | Phong Nha – Kẻ Bàng có nhiều hang động đẹp, là di sản thiên nhiên thế giới.
+566/1259 Ngọc Huyền 2.83s -18dB | Hang Sơn Đoòng được xem là hang động tự nhiên lớn nhất thế giới.
+567/1259 Ngọc Huyền 2.57s -18dB | Muốn vào động Phong Nha, ta đi thuyền trên sông Son.
+568/1259 Ngọc Huyền 1.99s -18dB | Trong hang có dơi, chúng ngủ treo ngược.
+569/1259 Hải Đăng 2.99s -18dB | Hôm nay, mình đưa các bạn đến Phong Nha – Kẻ Bàng ở tỉnh Quảng Trị.
+570/1259 Ngọc Huyền 0.56s -19dB | nhũ đá
+571/1259 Ngọc Huyền 0.63s -19dB | con dơi
+572/1259 Ngọc Huyền 0.88s -19dB | đèn pin
+573/1259 Ngọc Huyền 1.51s -18dB | Hang động rất rộng và tối.
+574/1259 Ngọc Huyền 1.45s -18dB | Nhũ đá lấp lánh trong hang.
+575/1259 Ngọc Huyền 1.11s -18dB | Con dơi ngủ treo ngược.
+576/1259 Ngọc Huyền 1.60s -18dB | Em bật đèn pin để soi đường.
+577/1259 Ngọc Huyền 0.65s -19dB | Cháo canh
+578/1259 Ngọc Huyền 4.70s -18dB | Cháo canh là món ăn sáng quen thuộc của vùng đất Quảng Bình xưa, sợi bánh dai, nước dùng n
+579/1259 Ngọc Huyền 4.46s -18dB | Vườn quốc gia Phong Nha – Kẻ Bàng được UNESCO công nhận là di sản thiên nhiên thế giới.
+580/1259 Ngọc Huyền 1.79s -18dB | Hang Sơn Đoòng nổi tiếng vì điều gì?
+581/1259 Ngọc Huyền 0.79s -19dB | Có nhiều tuyết
+582/1259 Ngọc Huyền 2.53s -18dB | Rất lớn, một trong những hang lớn nhất thế giới
+583/1259 Ngọc Huyền 0.79s -19dB | Có tháp cao
+584/1259 Ngọc Huyền 2.17s -18dB | Muốn vào động Phong Nha, ta đi bằng gì?
+585/1259 Ngọc Huyền 0.53s -19dB | Xe đạp
+586/1259 Ngọc Huyền 0.63s -19dB | Cáp treo
+587/1259 Ngọc Huyền 2.52s -18dB | Ta ngồi thuyền trên sông Son để vào động Phong Nha.
+588/1259 Ngọc Huyền 1.94s -18dB | Con vật nào hay ngủ treo ngược trong hang?
+589/1259 Ngọc Huyền 0.59s -19dB | Con mèo
+590/1259 Ngọc Huyền 1.90s -18dB | Con dơi sống trong hang và ngủ treo ngược.
+591/1259 Hải Đăng 4.04s -19dB | Trong hang tối lắm! Kéo đèn pin để soi, rồi chạm vào đồ vật Trâu Con nhờ tìm nhé.
+592/1259 Hải Đăng 1.48s -21dB | Bạn đã soi sáng cả hang động!
+593/1259 Ngọc Huyền 0.63s -19dB | giọt nước
+594/1259 Ngọc Huyền 3.20s -18dB | Trâu Con tiếp tục đi tàu hoả Thống Nhất dọc miền Trung để tới Huế.
+595/1259 Hải Đăng 1.00s -19dB | Mình tới Huế rồi!
+596/1259 Ngọc Huyền 1.71s -18dB | Huế từng là kinh đô của triều Nguyễn.
+597/1259 Hải Đăng 4.45s -19dB | Dòng sông Hương hiền hoà chảy qua thành phố, bên bờ có chùa Thiên Mụ với ngọn tháp bảy tần
+598/1259 Hải Đăng 3.43s -18dB | Các cô gái Huế đội nón bài thơ – nón lá có giấu thơ bên trong đấy!
+599/1259 Ngọc Huyền 1.71s -18dB | Sông Hương chảy qua thành phố Huế.
+600/1259 Ngọc Huyền 2.20s -18dB | Người Huế nói "mô" là "đâu", "răng" là "sao".
+601/1259 Ngọc Huyền 2.54s -18dB | Nón bài thơ có hình và chữ giấu giữa các lớp lá.
+602/1259 Hải Đăng 2.13s -20dB | Hôm nay, mình đưa các bạn đến Cố đô Huế.
+603/1259 Ngọc Huyền 0.86s -18dB | nón bài thơ
+604/1259 Ngọc Huyền 0.63s -18dB | ngọn tháp
+605/1259 Ngọc Huyền 0.59s -19dB | cơn mưa
+606/1259 Ngọc Huyền 1.35s -18dB | Cô gái đội nón bài thơ.
+607/1259 Ngọc Huyền 1.23s -18dB | Dòng sông Hương hiền hoà.
+608/1259 Ngọc Huyền 1.27s -18dB | Ngọn tháp có bảy tầng.
+609/1259 Ngọc Huyền 1.14s -18dB | Huế có nhiều cơn mưa.
+610/1259 Ngọc Huyền 0.79s -19dB | Bún bò Huế
+611/1259 Ngọc Huyền 5.02s -18dB | Bún bò Huế có sợi bún to, nước dùng thơm mùi sả, hơi cay – món ăn nổi tiếng khắp nơi.
+612/1259 Ngọc Huyền 6.23s -18dB | Người Huế nói "mô" là "đâu", "tê" là "kia", "răng" là "sao", "rứa" là "thế". Ví dụ: "Đi mô
+613/1259 Ngọc Huyền 1.50s -18dB | Người Huế nói "mô" nghĩa là gì?
+614/1259 Ngọc Huyền 0.45s -18dB | gì
+615/1259 Ngọc Huyền 0.45s -18dB | đâu
+616/1259 Ngọc Huyền 0.48s -20dB | ai
+617/1259 Ngọc Huyền 1.49s -18dB | Người Huế nói "mô" nghĩa là "đâu".
+618/1259 Ngọc Huyền 1.80s -18dB | Huế từng là kinh đô của triều đại nào?
+619/1259 Ngọc Huyền 0.66s -19dB | Triều Nguyễn
+620/1259 Ngọc Huyền 0.61s -19dB | Triều Lý
+621/1259 Ngọc Huyền 0.62s -19dB | Triều Trần
+622/1259 Ngọc Huyền 2.12s -18dB | Con sông thơ mộng chảy qua Huế tên là gì?
+623/1259 Ngọc Huyền 0.60s -19dB | Sông Hồng
+624/1259 Ngọc Huyền 0.86s -19dB | Sông Cửu Long
+625/1259 Ngọc Huyền 0.66s -19dB | Sông Hương
+626/1259 Hải Đăng 4.78s -18dB | Nón bài thơ có hình và chữ giấu giữa các lớp lá. Chạm vào ông mặt trời để soi nón lên nắng
+627/1259 Hải Đăng 1.96s -20dB | Bạn đã tìm ra bí mật của nón bài thơ!
+628/1259 Ngọc Huyền 0.46s -18dB | Đường
+629/1259 Ngọc Huyền 0.43s -18dB | vô
+630/1259 Ngọc Huyền 0.47s -18dB | xứ
+631/1259 Ngọc Huyền 0.43s -18dB | quanh
+632/1259 Ngọc Huyền 1.43s -18dB | Đường vô xứ Huế quanh quanh
+633/1259 Ngọc Huyền 1.78s -18dB | Non xanh nước biếc như tranh hoạ đồ
+634/1259 Ngọc Huyền 4.58s -18dB | Trâu Con đi tàu hoả qua đèo Hải Vân – con đèo uốn lượn giữa núi và biển – để tới Đà Nẵng.
+635/1259 Hải Đăng 0.94s -18dB | Đà Nẵng đây rồi!
+636/1259 Hải Đăng 3.09s -19dB | Các bạn thấy cây cầu hình con rồng vàng bắc qua sông Hàn không?
+637/1259 Hải Đăng 1.02s -19dB | Đó là Cầu Rồng.
+638/1259 Hải Đăng 3.26s -18dB | Vào tối thứ Bảy và Chủ nhật, rồng phun lửa và phun nước rất đẹp.
+639/1259 Hải Đăng 3.49s -19dB | Trên núi Bà Nà còn có Cầu Vàng với đôi bàn tay khổng lồ nâng đỡ nữa!
+640/1259 Ngọc Huyền 2.80s -18dB | Cầu Rồng bắc qua sông Hàn, biết phun lửa và phun nước.
+641/1259 Ngọc Huyền 2.62s -18dB | Trên núi Bà Nà có Cầu Vàng với đôi bàn tay khổng lồ.
+642/1259 Ngọc Huyền 2.51s -18dB | Mì Quảng là đặc sản của Đà Nẵng và Quảng Nam xưa.
+643/1259 Hải Đăng 3.11s -18dB | Hôm nay, mình đưa các bạn đến thành phố Đà Nẵng, xem Cầu Rồng.
+644/1259 Ngọc Huyền 0.63s -19dB | ngọn lửa
+645/1259 Ngọc Huyền 0.64s -19dB | bãi biển
+646/1259 Ngọc Huyền 1.25s -18dB | Cây cầu bắc qua sông.
+647/1259 Ngọc Huyền 1.15s -18dB | Con rồng vàng rất đẹp.
+648/1259 Ngọc Huyền 0.96s -19dB | Ngọn lửa đỏ rực.
+649/1259 Ngọc Huyền 1.47s -18dB | Bãi biển Mỹ Khê cát trắng.
+650/1259 Ngọc Huyền 0.62s -19dB | Mì Quảng
+651/1259 Ngọc Huyền 9.44s -18dB | Sợi mì vàng, ít nước dùng, ăn với bánh tráng nướng giòn. Từ năm 2025, Quảng Nam và Đà Nẵng
+652/1259 Ngọc Huyền 4.56s -18dB | Biển Mỹ Khê ở Đà Nẵng có bãi cát trắng dài, là một trong những bãi biển đẹp nhất Việt Nam.
+653/1259 Ngọc Huyền 2.02s -18dB | Cầu Rồng ở Đà Nẵng có thể phun ra gì?
+654/1259 Ngọc Huyền 0.39s -18dB | Kẹo
+655/1259 Ngọc Huyền 0.77s -18dB | Lửa và nước
+656/1259 Ngọc Huyền 0.41s -18dB | Hoa
+657/1259 Ngọc Huyền 2.37s -18dB | Cầu Rồng phun lửa và phun nước vào tối cuối tuần.
+658/1259 Ngọc Huyền 1.26s -18dB | Cầu Rồng bắc qua sông nào?
+659/1259 Ngọc Huyền 0.65s -19dB | Sông Hàn
+660/1259 Ngọc Huyền 1.40s -18dB | Cầu Rồng bắc qua sông Hàn.
+661/1259 Ngọc Huyền 3.33s -18dB | Cây cầu trên núi Bà Nà có đôi bàn tay khổng lồ nâng đỡ tên là gì?
+662/1259 Ngọc Huyền 0.63s -19dB | Cầu Rồng
+663/1259 Ngọc Huyền 0.73s -19dB | Cầu Long Biên
+664/1259 Ngọc Huyền 0.60s -19dB | Cầu Vàng
+665/1259 Ngọc Huyền 1.71s -18dB | Đó là Cầu Vàng trên núi Bà Nà.
+666/1259 Hải Đăng 4.34s -18dB | Mỗi lần chọn đúng chữ, Rồng vàng sẽ sáng thêm một khúc. Sáng hết là rồng phun lửa đấy!
+667/1259 Hải Đăng 1.11s -18dB | Rồng vàng phun lửa rồi!
+668/1259 Ngọc Huyền 0.46s -18dB | lừa
+669/1259 Ngọc Huyền 0.43s -18dB | rồng
+670/1259 Ngọc Huyền 0.43s -18dB | rộng
+671/1259 Ngọc Huyền 0.51s -19dB | rỗng
+672/1259 Ngọc Huyền 1.04s -17dB | cầu
+673/1259 Ngọc Huyền 0.38s -18dB | câu
+674/1259 Ngọc Huyền 0.33s -17dB | cậu
+675/1259 Ngọc Huyền 0.40s -18dB | biển
+676/1259 Ngọc Huyền 0.42s -18dB | biến
+677/1259 Ngọc Huyền 0.43s -18dB | biên
+678/1259 Ngọc Huyền 3.16s -18dB | Trâu Con đi thuyền trên sông Hoài, ngắm phố cổ lung linh ánh đèn.
+679/1259 Hải Đăng 1.45s -19dB | Mình đang ở phố cổ Hội An!
+680/1259 Hải Đăng 3.25s -18dB | Những ngôi nhà mái ngói, tường vàng, đèn lồng đủ màu treo khắp phố.
+681/1259 Hải Đăng 4.90s -19dB | Đêm rằm, phố cổ tắt đèn điện, mọi người thả hoa đăng xuống sông Hoài để cầu chúc bình an.
+682/1259 Ngọc Huyền 2.21s -18dB | Phố cổ Hội An nổi tiếng với đèn lồng nhiều màu.
+683/1259 Ngọc Huyền 3.60s -18dB | Chùa Cầu là biểu tượng của Hội An, có hình trên tờ tiền 20.000 đồng.
+684/1259 Ngọc Huyền 2.57s -18dB | Đêm rằm, mọi người thả hoa đăng trên sông Hoài.
+685/1259 Hải Đăng 3.27s -18dB | Hôm nay, mình đưa các bạn đến phố cổ Hội An ở thành phố Đà Nẵng.
+686/1259 Ngọc Huyền 0.64s -19dB | đèn lồng
+687/1259 Ngọc Huyền 0.56s -20dB | hoa đăng
+688/1259 Ngọc Huyền 0.70s -19dB | mái ngói
+689/1259 Ngọc Huyền 1.33s -18dB | Đèn lồng treo khắp phố.
+690/1259 Ngọc Huyền 1.40s -18dB | Phố cổ có nhiều nhà cũ.
+691/1259 Ngọc Huyền 1.47s -18dB | Em thả hoa đăng xuống sông.
+692/1259 Ngọc Huyền 1.32s -18dB | Mái ngói nhà cổ màu nâu.
+693/1259 Ngọc Huyền 0.61s -19dB | Cao lầu
+694/1259 Ngọc Huyền 4.96s -19dB | Cao lầu có sợi mì vàng dai, ăn với thịt xá xíu và rau sống – món ăn đặc biệt của Hội An.
+695/1259 Ngọc Huyền 4.39s -18dB | Chùa Cầu – biểu tượng của Hội An – có hình in trên tờ tiền 20.000 đồng của Việt Nam.
+696/1259 Ngọc Huyền 1.57s -18dB | Hội An nổi tiếng với loại đèn nào?
+697/1259 Ngọc Huyền 0.83s -18dB | Đèn giao thông
+698/1259 Ngọc Huyền 2.04s -18dB | Chùa Cầu Hội An có hình trên tờ tiền nào?
+699/1259 Ngọc Huyền 0.88s -19dB | 20.000 đồng
+700/1259 Ngọc Huyền 1.01s -18dB | 500.000 đồng
+701/1259 Ngọc Huyền 0.82s -18dB | 1.000 đồng
+702/1259 Ngọc Huyền 2.19s -18dB | Chùa Cầu có hình trên tờ tiền 20.000 đồng.
+703/1259 Ngọc Huyền 2.65s -18dB | Đêm rằm ở phố cổ, mọi người thả gì trên sông?
+704/1259 Ngọc Huyền 0.67s -19dB | Diều giấy
+705/1259 Ngọc Huyền 0.62s -19dB | Bóng bay
+706/1259 Hải Đăng 3.88s -19dB | Nghe Trâu Con đọc tên màu, rồi chạm vào chiếc đèn lồng đúng màu để thắp sáng nhé!
+707/1259 Hải Đăng 2.09s -19dB | Phố cổ Hội An đã rực rỡ ánh đèn lồng!
+708/1259 Ngọc Huyền 0.85s -19dB | màu vàng
+709/1259 Ngọc Huyền 0.83s -18dB | màu xanh lá
+710/1259 Ngọc Huyền 0.87s -18dB | màu xanh dương
+711/1259 Ngọc Huyền 1.44s -18dB | màu tím
+712/1259 Ngọc Huyền 1.44s -18dB | màu cam
+713/1259 Ngọc Huyền 3.35s -18dB | Từ Hội An, Trâu Con đi xe máy vào một thung lũng xanh giữa núi rừng.
+714/1259 Hải Đăng 3.78s -18dB | Đây là Thánh địa Mỹ Sơn, nơi có những ngôi đền tháp bằng gạch đỏ của người Chăm.
+715/1259 Ngọc Huyền 2.22s -18dB | Các đền tháp được xây từ hơn 1.000 năm trước.
+716/1259 Hải Đăng 4.94s -19dB | Lạ chưa, những viên gạch được xếp khít vào nhau mà ngày nay người ta vẫn chưa biết hết bí 
+717/1259 Ngọc Huyền 2.26s -18dB | Mỹ Sơn có những đền tháp gạch đỏ của người Chăm.
+718/1259 Ngọc Huyền 2.56s -18dB | Thánh địa Mỹ Sơn là di sản văn hoá thế giới.
+719/1259 Hải Đăng 3.35s -18dB | Hôm nay, mình đưa các bạn đến Thánh địa Mỹ Sơn ở thành phố Đà Nẵng.
+720/1259 Ngọc Huyền 0.61s -18dB | ngôi tháp
+721/1259 Ngọc Huyền 0.56s -19dB | viên gạch
+722/1259 Ngọc Huyền 0.63s -19dB | điệu múa
+723/1259 Ngọc Huyền 0.57s -19dB | thung lũng
+724/1259 Ngọc Huyền 1.34s -18dB | Ngôi tháp làm bằng gạch đỏ.
+725/1259 Ngọc Huyền 1.46s -18dB | Viên gạch được xếp khít nhau.
+726/1259 Ngọc Huyền 1.30s -18dB | Cô gái Chăm múa rất đẹp.
+727/1259 Ngọc Huyền 1.40s -18dB | Mỹ Sơn nằm trong thung lũng.
+728/1259 Ngọc Huyền 1.02s -18dB | Chè bắp Cẩm Nam
+729/1259 Ngọc Huyền 4.03s -18dB | Chè bắp nấu từ bắp non ngọt thơm, là món chè quen thuộc ở vùng Hội An xưa.
+730/1259 Ngọc Huyền 6.20s -18dB | Thánh địa Mỹ Sơn được UNESCO công nhận là di sản văn hoá thế giới. Người Chăm có điệu múa 
+731/1259 Ngọc Huyền 1.73s -18dB | Đền tháp ở Mỹ Sơn làm bằng gì?
+732/1259 Ngọc Huyền 0.60s -18dB | Gạch đỏ
+733/1259 Ngọc Huyền 0.61s -19dB | Băng đá
+734/1259 Ngọc Huyền 1.94s -18dB | Đền tháp Mỹ Sơn được xây bằng gạch đỏ.
+735/1259 Ngọc Huyền 1.91s -18dB | Ai đã xây những đền tháp ở Mỹ Sơn?
+736/1259 Ngọc Huyền 0.62s -18dB | Người máy
+737/1259 Ngọc Huyền 0.60s -19dB | Người Chăm
+738/1259 Ngọc Huyền 0.57s -19dB | Người tuyết
+739/1259 Ngọc Huyền 2.13s -18dB | Người Chăm đã xây những đền tháp ở Mỹ Sơn.
+740/1259 Ngọc Huyền 1.65s -18dB | Các đền tháp được xây từ khi nào?
+741/1259 Ngọc Huyền 0.58s -19dB | Hôm qua
+742/1259 Ngọc Huyền 0.69s -19dB | Năm ngoái
+743/1259 Ngọc Huyền 1.08s -18dB | Hơn 1.000 năm trước
+744/1259 Hải Đăng 4.19s -19dB | Cùng xây một ngôi tháp Chăm! Chạm vào các phần của tháp theo thứ tự từ dưới lên trên nhé.
+745/1259 Hải Đăng 1.76s -19dB | Xây tháp thì bắt đầu từ phần nào?
+746/1259 Hải Đăng 1.63s -18dB | Ngôi tháp Chăm đã xây xong!
+747/1259 Ngọc Huyền 0.59s -19dB | Nền tháp
+748/1259 Ngọc Huyền 0.56s -20dB | Thân tháp
+749/1259 Ngọc Huyền 0.59s -19dB | Mái tháp
+750/1259 Ngọc Huyền 0.55s -19dB | Đỉnh tháp
+751/1259 Ngọc Huyền 3.60s -18dB | Trâu Con đi tàu cao tốc từ cảng Sa Kỳ, vượt sóng ra đảo Lý Sơn.
+752/1259 Hải Đăng 1.46s -19dB | Mình đã ra tới đảo Lý Sơn!
+753/1259 Hải Đăng 2.53s -18dB | Hòn đảo này được tạo nên từ núi lửa từ rất lâu rồi.
+754/1259 Hải Đăng 7.31s -18dB | Hơn 300 năm trước, những chiến sĩ Hải đội Hoàng Sa đã đi thuyền buồm từ Lý Sơn ra quần đảo
+755/1259 Ngọc Huyền 1.89s -18dB | Đảo Lý Sơn được tạo nên từ núi lửa.
+756/1259 Ngọc Huyền 1.71s -18dB | Lý Sơn được gọi là "vương quốc tỏi".
+757/1259 Ngọc Huyền 2.87s -18dB | Hải đội Hoàng Sa xưa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.
+758/1259 Hải Đăng 2.94s -19dB | Hôm nay, mình đưa các bạn ra đảo Lý Sơn ở tỉnh Quảng Ngãi.
+759/1259 Ngọc Huyền 0.59s -19dB | củ tỏi
+760/1259 Ngọc Huyền 0.57s -19dB | núi lửa
+761/1259 Ngọc Huyền 0.63s -19dB | thuyền buồm
+762/1259 Ngọc Huyền 1.28s -18dB | Lý Sơn là hòn đảo đẹp.
+763/1259 Ngọc Huyền 1.41s -18dB | Củ tỏi Lý Sơn rất thơm.
+764/1259 Ngọc Huyền 1.28s -18dB | Núi lửa đã tắt từ lâu.
+765/1259 Ngọc Huyền 1.02s -18dB | Thuyền buồm ra khơi.
+766/1259 Ngọc Huyền 0.82s -19dB | Tỏi Lý Sơn
+767/1259 Ngọc Huyền 3.53s -18dB | Lý Sơn được gọi là "vương quốc tỏi". Tỏi ở đây củ nhỏ nhưng rất thơm.
+768/1259 Ngọc Huyền 5.27s -19dB | Mỗi năm, người Lý Sơn làm Lễ Khao lề thế lính Hoàng Sa để tưởng nhớ các chiến sĩ Hải đội H
+769/1259 Ngọc Huyền 2.16s -18dB | Lý Sơn nổi tiếng trồng loại cây gia vị nào?
+770/1259 Ngọc Huyền 0.60s -19dB | Ớt chuông
+771/1259 Ngọc Huyền 0.46s -18dB | Quế
+772/1259 Ngọc Huyền 0.40s -18dB | Tỏi
+773/1259 Ngọc Huyền 1.74s -18dB | Lý Sơn được gọi là vương quốc tỏi.
+774/1259 Ngọc Huyền 1.66s -18dB | Đảo Lý Sơn được tạo nên từ gì?
+775/1259 Ngọc Huyền 0.76s -19dB | Cát sa mạc
+776/1259 Ngọc Huyền 2.11s -18dB | Hải đội Hoàng Sa xưa ra Hoàng Sa bằng gì?
+777/1259 Ngọc Huyền 2.60s -18dB | Hải đội Hoàng Sa đi thuyền buồm từ Lý Sơn ra Hoàng Sa.
+778/1259 Hải Đăng 5.68s -19dB | Trong lễ Khao lề, người dân thả những chiếc thuyền nhỏ ra biển. Chạm vào từng chiếc thuyền
+779/1259 Hải Đăng 2.48s -18dB | Những con thuyền đã ra khơi, mang theo lời nhớ thương!
+780/1259 Ngọc Huyền 3.60s -18dB | Hơn 300 năm trước, Hải đội Hoàng Sa đã giương buồm từ Lý Sơn ra khơi.
+781/1259 Ngọc Huyền 3.44s -18dB | Các chiến sĩ đo đạc, vẽ bản đồ và cắm mốc trên các đảo Hoàng Sa.
+782/1259 Ngọc Huyền 3.50s -18dB | Người Lý Sơn mãi nhớ ơn các chiến sĩ trong Lễ Khao lề thế lính Hoàng Sa.
+783/1259 Ngọc Huyền 3.09s -18dB | Những con thuyền nhỏ ra khơi, mang theo lời nhớ thương của quê hương.
+784/1259 Ngọc Huyền 3.98s -18dB | Theo đường biển của Hải đội Hoàng Sa xưa, Trâu Con giương buồm ra quần đảo Hoàng Sa.
+785/1259 Hải Đăng 5.00s -19dB | Mình đang ở giữa Biển Đông, nơi có quần đảo Hoàng Sa – một phần lãnh thổ thiêng liêng của 
+786/1259 Ngọc Huyền 1.33s -18dB | "Hoàng Sa" nghĩa là "cát vàng".
+787/1259 Hải Đăng 3.36s -18dB | Trên những tấm bản đồ cổ của Việt Nam, nơi này được ghi là "Bãi Cát Vàng".
+788/1259 Ngọc Huyền 1.96s -18dB | Quần đảo Hoàng Sa thuộc thành phố Đà Nẵng.
+789/1259 Ngọc Huyền 2.99s -18dB | Hoàng Sa nằm ở Biển Đông, là một phần lãnh thổ của Việt Nam.
+790/1259 Hải Đăng 3.30s -18dB | Hôm nay, mình đưa các bạn ra quần đảo Hoàng Sa, thuộc thành phố Đà Nẵng.
+791/1259 Ngọc Huyền 0.80s -19dB | quần đảo
+792/1259 Ngọc Huyền 0.58s -20dB | bãi cát
+793/1259 Ngọc Huyền 0.83s -18dB | chim hải âu
+794/1259 Ngọc Huyền 1.28s -18dB | Quần đảo có nhiều đảo nhỏ.
+795/1259 Ngọc Huyền 1.01s -19dB | Bãi cát vàng óng.
+796/1259 Ngọc Huyền 0.88s -19dB | Cát có màu vàng.
+797/1259 Ngọc Huyền 1.34s -18dB | Chim hải âu bay trên biển.
+798/1259 Ngọc Huyền 1.04s -18dB | Ngư trường Hoàng Sa
+799/1259 Ngọc Huyền 3.75s -18dB | Từ bao đời nay, ngư dân Việt Nam vẫn ra khơi đánh cá ở vùng biển Hoàng Sa.
+800/1259 Ngọc Huyền 5.60s -18dB | Quần đảo Hoàng Sa gồm hơn 30 đảo, đá, cồn và bãi. Ngày nay Hoàng Sa là một đặc khu của thà
+801/1259 Ngọc Huyền 1.41s -18dB | "Hoàng Sa" có nghĩa là gì?
+802/1259 Ngọc Huyền 0.62s -19dB | Cát vàng
+803/1259 Ngọc Huyền 0.56s -19dB | Núi đỏ
+804/1259 Ngọc Huyền 2.92s -19dB | "Hoàng" là vàng, "Sa" là cát. Hoàng Sa nghĩa là cát vàng.
+805/1259 Ngọc Huyền 1.78s -18dB | Quần đảo Hoàng Sa thuộc thành phố nào?
+806/1259 Ngọc Huyền 1.33s -18dB | Cần Thơ
+807/1259 Ngọc Huyền 1.43s -18dB | Quần đảo Hoàng Sa nằm ở đâu?
+808/1259 Ngọc Huyền 0.57s -19dB | Biển Đông
+809/1259 Ngọc Huyền 0.59s -19dB | Hồ Gươm
+810/1259 Ngọc Huyền 0.62s -19dB | Trên núi
+811/1259 Ngọc Huyền 1.36s -18dB | Hoàng Sa nằm ở Biển Đông.
+812/1259 Hải Đăng 2.29s -18dB | Trâu Con đố các bạn tìm trên bản đồ Việt Nam nhé!
+813/1259 Hải Đăng 3.07s -19dB | Bạn đã tìm thấy quần đảo Hoàng Sa – Bãi Cát Vàng của Việt Nam!
+814/1259 Hải Đăng 1.31s -20dB | Chạm vào thành phố Đà Nẵng
+815/1259 Hải Đăng 1.25s -20dB | Chạm vào quần đảo Hoàng Sa
+816/1259 Hải Đăng 1.22s -21dB | Chạm vào Thủ đô Hà Nội
+817/1259 Hải Đăng 0.93s -19dB | "Hoàng" nghĩa là gì?
+818/1259 Ngọc Huyền 1.00s -19dB | Hoàng nghĩa là vàng.
+819/1259 Hải Đăng 1.01s -19dB | "Sa" nghĩa là gì?
+820/1259 Ngọc Huyền 0.91s -19dB | Sa nghĩa là cát.
+821/1259 Hải Đăng 1.46s -20dB | Hoàng Sa = Cát Vàng
+822/1259 Ngọc Huyền 3.79s -18dB | Từ Hoàng Sa, Trâu Con quay thuyền về đất liền, cập bờ biển Phú Yên xưa.
+823/1259 Hải Đăng 3.35s -18dB | Các bạn nhìn kìa, những cột đá xếp sát nhau như những chồng đĩa khổng lồ!
+824/1259 Hải Đăng 1.10s -18dB | Đây là Ghềnh Đá Đĩa.
+825/1259 Hải Đăng 4.46s -19dB | Từ rất lâu rồi, dung nham núi lửa chảy ra biển, nguội đi và nứt thành những cột đá này.
+826/1259 Hải Đăng 2.49s -20dB | Nhiều cột đá có sáu cạnh, giống như tổ ong.
+827/1259 Ngọc Huyền 2.76s -18dB | Ghềnh Đá Đĩa có những cột đá xếp sát nhau như chồng đĩa.
+828/1259 Ngọc Huyền 2.62s -18dB | Các cột đá được tạo ra khi dung nham núi lửa nguội đi.
+829/1259 Ngọc Huyền 2.23s -18dB | Nhiều cột đá có sáu cạnh, giống tổ ong.
+830/1259 Hải Đăng 2.56s -18dB | Hôm nay, mình đưa các bạn đến Ghềnh Đá Đĩa ở tỉnh Đắk Lắk.
+831/1259 Ngọc Huyền 0.61s -19dB | cột đá
+832/1259 Ngọc Huyền 0.57s -19dB | cái đĩa
+833/1259 Ngọc Huyền 0.54s -19dB | tổ ong
+834/1259 Ngọc Huyền 1.14s -18dB | Cột đá đứng sát nhau.
+835/1259 Ngọc Huyền 1.40s -18dB | Mẹ xếp chồng đĩa lên bàn.
+836/1259 Ngọc Huyền 1.31s -18dB | Núi lửa phun ra dung nham.
+837/1259 Ngọc Huyền 1.51s -18dB | Tổ ong có nhiều ô sáu cạnh.
+838/1259 Ngọc Huyền 0.82s -18dB | Bánh canh hẹ
+839/1259 Ngọc Huyền 4.48s -18dB | Bánh canh hẹ là món ăn dân dã của Phú Yên xưa, sợi bánh mềm, ăn với lá hẹ xanh.
+840/1259 Ngọc Huyền 5.60s -19dB | Ghềnh Đá Đĩa được tạo nên từ dung nham núi lửa. Trên thế giới chỉ có ít nơi có những cột đ
+841/1259 Ngọc Huyền 1.84s -18dB | Cột đá ở Ghềnh Đá Đĩa giống cái gì?
+842/1259 Ngọc Huyền 0.59s -19dB | Cây kem
+843/1259 Ngọc Huyền 0.63s -19dB | Chồng đĩa
+844/1259 Ngọc Huyền 0.60s -19dB | Quả bóng
+845/1259 Ngọc Huyền 2.20s -18dB | Các cột đá xếp sát nhau như những chồng đĩa.
+846/1259 Ngọc Huyền 1.69s -18dB | Các cột đá được tạo ra từ đâu?
+847/1259 Ngọc Huyền 0.99s -19dB | Dung nham núi lửa
+848/1259 Ngọc Huyền 0.63s -19dB | Tuyết rơi
+849/1259 Ngọc Huyền 2.22s -18dB | Dung nham núi lửa nguội đi và nứt thành cột đá.
+850/1259 Ngọc Huyền 1.60s -18dB | Nhiều cột đá ở đây có mấy cạnh?
+851/1259 Ngọc Huyền 0.58s -20dB | Hai cạnh
+852/1259 Ngọc Huyền 0.76s -19dB | Không có cạnh
+853/1259 Ngọc Huyền 0.66s -19dB | Sáu cạnh
+854/1259 Hải Đăng 2.99s -18dB | Nghe Trâu Con nhờ, rồi chạm vào đúng những hình cần tìm nhé!
+855/1259 Hải Đăng 1.58s -20dB | Bạn nhận biết các hình rất giỏi!
+856/1259 Hải Đăng 1.52s -19dB | Chạm vào tất cả hình sáu cạnh
+857/1259 Hải Đăng 1.36s -20dB | Chạm vào tất cả hình tròn
+858/1259 Hải Đăng 1.02s -20dB | Nhặt 4 vỏ ốc
+859/1259 Ngọc Huyền 5.56s -18dB | Trâu Con đi tiếp về phía Nam tới Khánh Hoà, rồi đi bộ băng qua đồi cát và ghềnh đá để lên 
+860/1259 Hải Đăng 4.79s -18dB | Mình đang ở Mũi Đôi – điểm cực Đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất cả 
+861/1259 Hải Đăng 4.18s -19dB | Gần đây là Nha Trang với vịnh biển xanh và những rạn san hô đầy màu sắc dưới nước.
+862/1259 Ngọc Huyền 2.44s -18dB | Mũi Đôi là điểm cực Đông trên đất liền của Việt Nam.
+863/1259 Ngọc Huyền 2.45s -18dB | Ở Mũi Đôi, ta đón bình minh sớm nhất Việt Nam.
+864/1259 Ngọc Huyền 2.75s -18dB | Biển Nha Trang có nhiều san hô và cá đầy màu sắc.
+865/1259 Hải Đăng 2.56s -18dB | Hôm nay, mình đưa các bạn đến Mũi Đôi ở tỉnh Khánh Hoà.
+866/1259 Ngọc Huyền 0.60s -18dB | bình minh
+867/1259 Ngọc Huyền 0.67s -19dB | mặt trời
+868/1259 Ngọc Huyền 0.63s -19dB | san hô
+869/1259 Ngọc Huyền 0.59s -19dB | cá biển
+870/1259 Ngọc Huyền 1.23s -18dB | Bình minh lên trên biển.
+871/1259 Ngọc Huyền 1.00s -19dB | Mặt trời đỏ rực.
+872/1259 Ngọc Huyền 1.20s -19dB | San hô có nhiều màu.
+873/1259 Ngọc Huyền 1.35s -18dB | Cá biển bơi quanh san hô.
+874/1259 Ngọc Huyền 1.23s -18dB | Bún chả cá Nha Trang
+875/1259 Ngọc Huyền 4.37s -18dB | Bún ăn với chả cá chiên vàng và nước dùng ngọt thanh – món ăn sáng nổi tiếng của Nha Trang
+876/1259 Ngọc Huyền 4.61s -18dB | Khu bảo tồn biển Hòn Mun ở vịnh Nha Trang có rất nhiều loài san hô và cá biển đầy màu sắc.
+877/1259 Ngọc Huyền 2.72s -18dB | Mũi Đôi là điểm cực nào của Việt Nam (trên đất liền)?
+878/1259 Ngọc Huyền 0.50s -19dB | Cực Bắc
+879/1259 Ngọc Huyền 2.59s -18dB | Ở Mũi Đôi, ta được đón gì sớm nhất Việt Nam?
+880/1259 Ngọc Huyền 0.61s -19dB | Hoàng hôn
+881/1259 Ngọc Huyền 1.93s -18dB | Mũi Đôi đón bình minh sớm nhất Việt Nam.
+882/1259 Ngọc Huyền 1.74s -18dB | Dưới biển Nha Trang có nhiều gì đẹp?
+883/1259 Ngọc Huyền 0.58s -19dB | Cây thông
+884/1259 Hải Đăng 3.91s -19dB | Chạm vào ông mặt trời để đón bình minh. Sau đó, đếm xem có bao nhiêu chú cá nhé!
+885/1259 Ngọc Huyền 3.97s -18dB | Trâu Con đi tàu hải quân, vượt sóng Biển Đông nhiều ngày để ra quần đảo Trường Sa.
+886/1259 Hải Đăng 1.49s -19dB | Mình đã tới quần đảo Trường Sa!
+887/1259 Ngọc Huyền 1.42s -18dB | "Trường Sa" nghĩa là "cát dài".
+888/1259 Hải Đăng 3.81s -18dB | Ở đây, các chú bộ đội hải quân ngày đêm canh giữ biển đảo của Tổ quốc.
+889/1259 Hải Đăng 3.36s -18dB | Trên đảo Trường Sa Lớn còn có trường học cho các bạn nhỏ nữa đấy.
+890/1259 Ngọc Huyền 1.87s -18dB | Cây bàng vuông là biểu tượng của Trường Sa.
+891/1259 Ngọc Huyền 1.84s -18dB | Quần đảo Trường Sa thuộc tỉnh Khánh Hoà.
+892/1259 Hải Đăng 3.35s -18dB | Hôm nay, mình đưa các bạn ra quần đảo Trường Sa, thuộc tỉnh Khánh Hoà.
+893/1259 Ngọc Huyền 0.78s -18dB | cây bàng vuông
+894/1259 Ngọc Huyền 0.73s -19dB | chú bộ đội
+895/1259 Ngọc Huyền 0.60s -19dB | con tàu
+896/1259 Ngọc Huyền 0.64s -19dB | lá thư
+897/1259 Ngọc Huyền 1.66s -18dB | Cây bàng vuông đứng vững trước gió.
+898/1259 Ngọc Huyền 1.30s -18dB | Chú bộ đội canh giữ đảo.
+899/1259 Ngọc Huyền 1.17s -18dB | Con tàu ra đảo xa.
+900/1259 Ngọc Huyền 1.56s -18dB | Em viết lá thư gửi chú bộ đội.
+901/1259 Ngọc Huyền 1.00s -18dB | Vườn rau giữa biển
+902/1259 Ngọc Huyền 5.47s -18dB | Nước ngọt trên đảo rất quý. Các chú bộ đội chăm chút từng luống rau xanh để có bữa cơm ngo
+903/1259 Ngọc Huyền 4.70s -17dB | Cây bàng vuông là biểu tượng của Trường Sa – cây chịu được gió mạnh, nắng nóng và hơi muối
+904/1259 Ngọc Huyền 1.39s -18dB | "Trường Sa" có nghĩa là gì?
+905/1259 Ngọc Huyền 0.63s -19dB | Cát dài
+906/1259 Ngọc Huyền 3.18s -18dB | "Trường" là dài, "Sa" là cát. Trường Sa nghĩa là cát dài.
+907/1259 Ngọc Huyền 2.16s -18dB | Cây gì là biểu tượng của quần đảo Trường Sa?
+908/1259 Ngọc Huyền 0.63s -19dB | Cây táo
+909/1259 Ngọc Huyền 1.60s -18dB | Quần đảo Trường Sa thuộc tỉnh nào?
+910/1259 Ngọc Huyền 0.64s -19dB | Khánh Hoà
+911/1259 Ngọc Huyền 0.59s -19dB | Điện Biên
+912/1259 Hải Đăng 4.11s -19dB | Cùng viết thư gửi các chú bộ đội nhé! Chạm vào các chữ theo đúng thứ tự để tạo thành câu.
+913/1259 Hải Đăng 2.70s -19dB | Thư đã gửi tới các chú bộ đội, cây bàng vuông đã lớn!
+914/1259 Ngọc Huyền 0.46s -19dB | Cháu
+915/1259 Ngọc Huyền 0.37s -18dB | chúc
+916/1259 Ngọc Huyền 0.62s -19dB | các chú
+917/1259 Ngọc Huyền 0.44s -18dB | luôn
+918/1259 Ngọc Huyền 1.44s -18dB | mạnh khoẻ
+919/1259 Ngọc Huyền 1.59s -18dB | Cháu chúc các chú luôn mạnh khoẻ!
+920/1259 Ngọc Huyền 0.42s -18dB | yêu
+921/1259 Ngọc Huyền 0.59s -20dB | biển đảo
+922/1259 Ngọc Huyền 0.59s -19dB | Việt Nam
+923/1259 Ngọc Huyền 1.32s -18dB | Cháu yêu biển đảo Việt Nam!
+924/1259 Ngọc Huyền 4.28s -18dB | Từ biển khơi trở về đất liền, Trâu Con đi xe khách lên cao nguyên đất đỏ bazan.
+925/1259 Hải Đăng 1.41s -19dB | Mình lên tới Tây Nguyên rồi!
+926/1259 Ngọc Huyền 2.10s -18dB | Buôn Ma Thuột được gọi là "thủ phủ cà phê".
+927/1259 Hải Đăng 2.05s -18dB | Người Ê Đê ở đây sống trong những ngôi nhà dài.
+928/1259 Hải Đăng 2.75s -20dB | Và nghe kìa – tiếng cồng chiêng vang vọng khắp núi rừng!
+929/1259 Ngọc Huyền 2.46s -18dB | Cồng chiêng Tây Nguyên là di sản văn hoá của nhân loại.
+930/1259 Ngọc Huyền 1.86s -18dB | Người Ê Đê sống trong những ngôi nhà dài.
+931/1259 Hải Đăng 2.94s -19dB | Hôm nay, mình đưa các bạn đến Buôn Ma Thuột ở tỉnh Đắk Lắk.
+932/1259 Ngọc Huyền 0.64s -18dB | cồng chiêng
+933/1259 Ngọc Huyền 0.60s -19dB | con voi
+934/1259 Ngọc Huyền 0.68s -19dB | nhà dài
+935/1259 Ngọc Huyền 1.62s -18dB | Tiếng cồng chiêng vang khắp núi rừng.
+936/1259 Ngọc Huyền 1.20s -18dB | Ông thích uống cà phê.
+937/1259 Ngọc Huyền 1.33s -19dB | Con voi có cái vòi dài.
+938/1259 Ngọc Huyền 1.59s -18dB | Người Ê Đê sống trong nhà dài.
+939/1259 Ngọc Huyền 0.72s -18dB | Bơ Đắk Lắk
+940/1259 Ngọc Huyền 3.42s -18dB | Quả bơ Đắk Lắk béo ngậy, xay sinh tố bơ mát lạnh thì ngon tuyệt!
+941/1259 Ngọc Huyền 4.89s -18dB | Không gian văn hoá Cồng chiêng Tây Nguyên đã được UNESCO ghi danh là di sản văn hoá của nh
+942/1259 Ngọc Huyền 1.77s -18dB | Buôn Ma Thuột nổi tiếng trồng cây gì?
+943/1259 Ngọc Huyền 0.63s -19dB | Lúa mì
+944/1259 Ngọc Huyền 0.42s -18dB | Nho
+945/1259 Ngọc Huyền 2.08s -18dB | Buôn Ma Thuột được gọi là thủ phủ cà phê.
+946/1259 Ngọc Huyền 1.97s -18dB | Nhạc cụ nào là di sản của Tây Nguyên?
+947/1259 Ngọc Huyền 1.06s -18dB | Kèn saxophone
+948/1259 Ngọc Huyền 1.67s -18dB | Người Ê Đê sống trong ngôi nhà gì?
+949/1259 Ngọc Huyền 0.60s -19dB | Nhà tuyết
+950/1259 Ngọc Huyền 0.88s -18dB | Nhà chọc trời
+951/1259 Hải Đăng 3.10s -18dB | Nghe và nhìn Trâu Con gõ cồng chiêng, rồi gõ lại đúng như vậy nhé!
+952/1259 Hải Đăng 2.03s -18dB | Tiếng cồng chiêng vang khắp núi rừng Tây Nguyên!
+953/1259 Ngọc Huyền 4.08s -18dB | Trâu Con đi xe khách lên cao nguyên Lâm Viên, hai bên đường là rừng thông xanh mát.
+954/1259 Hải Đăng 1.70s -18dB | Brrr, Đà Lạt mát quá!
+955/1259 Hải Đăng 2.13s -19dB | Đây là "thành phố ngàn hoa", quanh năm se lạnh.
+956/1259 Hải Đăng 4.53s -18dB | Ở giữa thành phố có hồ Xuân Hương, xung quanh là rừng thông, vườn hoa và những vườn dâu tâ
+957/1259 Ngọc Huyền 1.88s -18dB | Đà Lạt được gọi là "thành phố ngàn hoa".
+958/1259 Ngọc Huyền 1.38s -18dB | Đà Lạt mát mẻ quanh năm.
+959/1259 Ngọc Huyền 1.33s -18dB | Đà Lạt trồng nhiều dâu tây.
+960/1259 Hải Đăng 2.57s -18dB | Hôm nay, mình đưa các bạn đến Đà Lạt ở tỉnh Lâm Đồng.
+961/1259 Ngọc Huyền 0.64s -19dB | bông hoa
+962/1259 Ngọc Huyền 0.77s -19dB | quả dâu tây
+963/1259 Ngọc Huyền 0.64s -19dB | khăn quàng
+964/1259 Ngọc Huyền 1.13s -18dB | Bông hoa nở thật đẹp.
+965/1259 Ngọc Huyền 1.10s -18dB | Quả dâu tây đỏ mọng.
+966/1259 Ngọc Huyền 1.19s -18dB | Cây thông xanh quanh năm.
+967/1259 Ngọc Huyền 1.52s -18dB | Trời lạnh, em quàng khăn.
+968/1259 Ngọc Huyền 0.83s -19dB | Bánh tráng nướng
+969/1259 Ngọc Huyền 3.46s -18dB | Bánh tráng nướng giòn với trứng và hành, được gọi vui là "pizza Việt Nam".
+970/1259 Ngọc Huyền 3.77s -18dB | Vào khoảng tháng 11, hoa dã quỳ nở vàng rực khắp các con đường ở Đà Lạt.
+971/1259 Ngọc Huyền 1.71s -18dB | Đà Lạt được gọi là thành phố gì?
+972/1259 Ngọc Huyền 0.77s -19dB | Thành phố biển
+973/1259 Ngọc Huyền 0.78s -18dB | Thành phố tuyết
+974/1259 Ngọc Huyền 0.97s -18dB | Thành phố ngàn hoa
+975/1259 Ngọc Huyền 1.86s -18dB | Đà Lạt được gọi là thành phố ngàn hoa.
+976/1259 Ngọc Huyền 1.31s -18dB | Thời tiết Đà Lạt thế nào?
+977/1259 Ngọc Huyền 0.62s -19dB | Mát mẻ
+978/1259 Ngọc Huyền 0.96s -18dB | Nóng như sa mạc
+979/1259 Ngọc Huyền 1.00s -18dB | Có tuyết quanh năm
+980/1259 Ngọc Huyền 2.00s -18dB | Quả gì màu đỏ được trồng nhiều ở Đà Lạt?
+981/1259 Ngọc Huyền 0.65s -19dB | Sầu riêng
+982/1259 Ngọc Huyền 0.68s -19dB | Dâu tây
+983/1259 Ngọc Huyền 0.59s -19dB | Quả dừa
+984/1259 Ngọc Huyền 1.65s -18dB | Đà Lạt trồng nhiều dâu tây đỏ mọng.
+985/1259 Hải Đăng 2.19s -21dB | Giỏ của Trâu Con đầy hoa và dâu tây rồi!
+986/1259 Hải Đăng 1.26s -18dB | Hái 5 quả dâu tây
+987/1259 Hải Đăng 1.58s -19dB | Chạm vào tất cả bông hoa màu vàng
+988/1259 Hải Đăng 1.52s -19dB | Chạm vào tất cả cây thông
+989/1259 Ngọc Huyền 3.14s -18dB | Từ Đà Lạt, Trâu Con đi xe khách đổ đèo xuống biển Mũi Né.
+990/1259 Hải Đăng 2.44s -18dB | Woa, ở đây có cả "sa mạc" bên bờ biển!
+991/1259 Hải Đăng 1.34s -18dB | Đây là đồi cát Mũi Né.
+992/1259 Hải Đăng 3.71s -18dB | Gió thổi làm những đồi cát thay đổi hình dáng, nên có tên là "đồi cát bay".
+993/1259 Hải Đăng 2.64s -20dB | Các bạn nhỏ thích ngồi trên tấm ván trượt cát vèo vèo.
+994/1259 Hải Đăng 2.72s -18dB | Ngoài biển, ngư dân đi những chiếc thuyền thúng tròn xoe.
+995/1259 Ngọc Huyền 2.10s -18dB | Mũi Né có những đồi cát lớn bên bờ biển.
+996/1259 Ngọc Huyền 3.17s -18dB | Gió thổi làm đồi cát đổi hình dáng, nên gọi là đồi cát bay.
+997/1259 Ngọc Huyền 1.93s -18dB | Ngư dân đi thuyền thúng tròn như cái rổ.
+998/1259 Hải Đăng 3.07s -18dB | Hôm nay, mình đưa các bạn đến đồi cát Mũi Né ở tỉnh Lâm Đồng.
+999/1259 Ngọc Huyền 0.57s -19dB | đồi cát
+1000/1259 Ngọc Huyền 0.63s -19dB | cơn gió
+1001/1259 Ngọc Huyền 0.66s -19dB | thuyền thúng
+1002/1259 Ngọc Huyền 0.61s -19dB | trượt cát
+1003/1259 Ngọc Huyền 1.05s -18dB | Đồi cát vàng óng.
+1004/1259 Ngọc Huyền 1.15s -18dB | Cơn gió thổi mát rượi.
+1005/1259 Ngọc Huyền 1.36s -18dB | Thuyền thúng tròn như cái rổ.
+1006/1259 Ngọc Huyền 1.12s -18dB | Em trượt cát trên đồi.
+1007/1259 Ngọc Huyền 0.91s -18dB | Thanh long Bình Thuận
+1008/1259 Ngọc Huyền 6.39s -18dB | Bình Thuận xưa là nơi trồng nhiều thanh long nhất Việt Nam. Quả thanh long vỏ hồng, ruột t
+1009/1259 Ngọc Huyền 4.59s -18dB | Ở Mũi Né có một con suối nhỏ chảy giữa đồi cát đỏ và vách đá, gọi là Suối Tiên.
+1010/1259 Ngọc Huyền 1.41s -18dB | Mũi Né nổi tiếng với gì?
+1011/1259 Ngọc Huyền 1.04s -18dB | Những đồi cát lớn
+1012/1259 Ngọc Huyền 0.65s -19dB | Tuyết trắng
+1013/1259 Ngọc Huyền 0.65s -19dB | Rừng thông
+1014/1259 Ngọc Huyền 1.53s -18dB | Vì sao gọi là "đồi cát bay"?
+1015/1259 Ngọc Huyền 1.31s -18dB | Vì cát biết bay như chim
+1016/1259 Ngọc Huyền 1.96s -18dB | Vì gió thổi làm đồi cát đổi hình dáng
+1017/1259 Ngọc Huyền 0.87s -19dB | Vì có máy bay
+1018/1259 Ngọc Huyền 2.95s -18dB | Gió thổi làm đồi cát đổi hình dáng nên gọi là đồi cát bay.
+1019/1259 Ngọc Huyền 2.29s -18dB | Ngư dân Mũi Né đi thuyền gì tròn như cái rổ?
+1020/1259 Ngọc Huyền 0.54s -19dB | Tàu ngầm
+1021/1259 Ngọc Huyền 0.63s -19dB | Thuyền rồng
+1022/1259 Hải Đăng 3.84s -19dB | Nhìn hình, nghe Trâu Con đọc, rồi chọn đồi cát có chữ đúng để trượt xuống nhé!
+1023/1259 Hải Đăng 1.30s -19dB | Bạn trượt cát giỏi quá!
+1024/1259 Ngọc Huyền 0.36s -19dB | cát
+1025/1259 Ngọc Huyền 0.52s -19dB | gió
+1026/1259 Ngọc Huyền 0.50s -19dB | giỏ
+1027/1259 Ngọc Huyền 0.57s -19dB | cái rổ
+1028/1259 Ngọc Huyền 0.58s -19dB | cái rễ
+1029/1259 Ngọc Huyền 0.65s -19dB | con cò
+1030/1259 Ngọc Huyền 5.46s -18dB | Từ Mũi Né, Trâu Con đi xe khách về Thành phố Hồ Chí Minh, rồi đi tàu điện metro số 1 tới g
+1031/1259 Hải Đăng 3.33s -18dB | Mình đang ở Thành phố Hồ Chí Minh – thành phố đông dân nhất Việt Nam!
+1032/1259 Hải Đăng 2.18s -18dB | Đây là chợ Bến Thành với tháp đồng hồ nổi tiếng.
+1033/1259 Hải Đăng 2.61s -18dB | Nhìn lên kìa – toà nhà Landmark 81 cao vút.
+1034/1259 Hải Đăng 1.79s -18dB | Xe máy chạy tấp nập khắp phố!
+1035/1259 Ngọc Huyền 4.06s -18dB | TP. Hồ Chí Minh là thành phố đông dân nhất Việt Nam, còn gọi là Sài Gòn.
+1036/1259 Ngọc Huyền 1.95s -18dB | Chợ Bến Thành có tháp đồng hồ nổi tiếng.
+1037/1259 Ngọc Huyền 1.35s -18dB | Tiền Việt Nam gọi là "đồng".
+1038/1259 Ngọc Huyền 3.66s -18dB | Landmark 81 là toà nhà rất cao ở TP. Hồ Chí Minh.
+1039/1259 Hải Đăng 2.45s -20dB | Hôm nay, mình đưa các bạn đến Thành phố Hồ Chí Minh.
+1040/1259 Ngọc Huyền 0.60s -19dB | cái chợ
+1041/1259 Ngọc Huyền 0.43s -18dB | tiền
+1042/1259 Ngọc Huyền 0.55s -18dB | toà nhà
+1043/1259 Ngọc Huyền 0.56s -19dB | tàu điện
+1044/1259 Ngọc Huyền 1.15s -18dB | Mẹ đi chợ mua rau.
+1045/1259 Ngọc Huyền 1.54s -18dB | Em trả tiền cho cô bán hàng.
+1046/1259 Ngọc Huyền 1.30s -18dB | Toà nhà cao chọc trời.
+1047/1259 Ngọc Huyền 1.16s -18dB | Tàu điện chạy rất nhanh.
+1048/1259 Ngọc Huyền 0.66s -19dB | Cơm tấm
+1049/1259 Ngọc Huyền 4.39s -18dB | Cơm tấm sườn nướng thơm lừng, ăn với nước mắm chua ngọt – món ăn quen thuộc của người Sài 
+1050/1259 Ngọc Huyền 2.93s -18dB | Thành phố Hồ Chí Minh còn được nhiều người gọi thân thương là Sài Gòn.
+1051/1259 Ngọc Huyền 3.41s -18dB | Chợ có tháp đồng hồ nổi tiếng ở TP. Hồ Chí Minh là chợ nào?
