@@ -94,7 +94,7 @@
   };
 
   /* ---------------- Giọng đọc ----------------
-     Mỗi câu nói là một danh sách "mảnh". Mảnh nào đã có file giọng Trâu Con (Kore)
+     Mỗi câu nói là một danh sách "mảnh". Mảnh nào đã có file giọng (VieNeu)
      (js/audio-manifest.js) thì phát file; mảnh nào chưa có thì đọc bằng giọng
      máy của thiết bị QUA BỘ MẪU (TTV.phat({ chu }), quy tắc 7 từ 17-11-2026),
      chia thành từng câu ngắn để không bị ngắt giữa chừng. Lời đọc không gọi

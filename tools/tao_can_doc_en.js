@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Thêm các câu TIẾNG ANH mà trang đọc thành tiếng vào giong-ai/can-doc.tsv (cột cach = "en"),
-   để robot giọng đọc AI (tools/giong_ai.py, giọng nữ Kore) tạo tệp audio/kore/e<mã>.mp3.
+   (từ 13-12-2026 robot VieNeu bỏ qua các câu này – BO_CACH=en – nên trang đọc bằng giọng máy; giữ danh sách để người thu sau này).
    Câu tiếng Anh = phần giải thích EN của mỗi trạm (story, food, fact, game), thẻ Ghi nhớ (keys.en),
    nghĩa thẻ từ (words.en), câu đố (quiz.en) và hai dòng hướng dẫn có loa (KP.PE.keysHint, cardsHint),
    lấy đúng như trang tạo khoá (KP.allSpeech, KP.speechKey trong js/phrases.js).

@@ -1,5 +1,5 @@
 /* =========================================================
-   GÓI GIỌNG TRÂU CON – do robot giọng đọc AI (tools/giong_ai.py, giọng Kore) tạo, tools/gan_giong.py ghi ra.
+   GÓI GIỌNG TRÂU CON – do robot giọng đọc VieNeu-TTS (tools/giong_vieneu.py) tạo, tools/gan_giong.py ghi ra.
    Không cần sửa tay. AUDIO_FILES: mã của từng câu → tệp mp3 lẻ.
    Câu nào chưa có ở đây thì trang tự đọc bằng giọng máy của thiết bị.
    ========================================================= */
@@ -154,7 +154,6 @@ window.AUDIO_FILES = {
 "v2c04188c": "audio/kore/v2c04188c.mp3",
 "v2c94f844": "audio/kore/v2c94f844.mp3",
 "v2cdbd265": "audio/kore/v2cdbd265.mp3",
-"v2db2c046": "audio/kore/v2db2c046.mp3",
 "v2dd51929": "audio/kore/v2dd51929.mp3",
 "v2e042931": "audio/kore/v2e042931.mp3",
 "v2e560e87": "audio/kore/v2e560e87.mp3",
@@ -249,7 +248,6 @@ window.AUDIO_FILES = {
 "v418a46d7": "audio/kore/v418a46d7.mp3",
 "v4194c9bf": "audio/kore/v4194c9bf.mp3",
 "v41a7845b": "audio/kore/v41a7845b.mp3",
-"v41f9e78b": "audio/kore/v41f9e78b.mp3",
 "v4217412e": "audio/kore/v4217412e.mp3",
 "v429517f4": "audio/kore/v429517f4.mp3",
 "v42b00f41": "audio/kore/v42b00f41.mp3",
@@ -490,7 +488,6 @@ window.AUDIO_FILES = {
 "v8148c242": "audio/kore/v8148c242.mp3",
 "v81a9232f": "audio/kore/v81a9232f.mp3",
 "v82495728": "audio/kore/v82495728.mp3",
-"v82a92dad": "audio/kore/v82a92dad.mp3",
 "v82bbae6f": "audio/kore/v82bbae6f.mp3",
 "v82bf3d59": "audio/kore/v82bf3d59.mp3",
 "v82cb4645": "audio/kore/v82cb4645.mp3",
