@@ -686,3 +686,18 @@ html:not([data-kp-nn="en"]) .kp-en { display: none !important; }
   .kp-banner .chang-row { padding-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .kp-t-may, .kp-t-trau { animation: none; } }
+
+/* ---------- Banner ảnh Trâu Con (CVCEC 14-12-2026) ----------
+   Bộ mẫu chèn img.ttv-banner-anh (tranh kham-pha) làm con đầu tiên của .kp-banner và thêm lớp ttv-co-banner.
+   Tranh ở trên, hiện trọn; tên góc, lời chào và nút Sổ tay nằm trên thẻ trắng ngay dưới tranh.
+   Ảnh không tải được thì bộ mẫu gỡ lớp, tranh SVG cũ hiện lại. */
+.hero-canh.kp-banner.ttv-co-banner { min-height: 0; background: var(--ttv-nen); }
+.kp-banner.ttv-co-banner > .kp-tranh { display: none; }
+.kp-banner.ttv-co-banner > .kp-noi-dung { box-sizing: border-box; width: auto; max-width: min(760px, calc(100% - 32px)); margin: 14px auto 0;
+  padding: 18px 28px 20px; text-align: center; background: var(--ttv-the); border-radius: var(--ttv-bo-goc); box-shadow: 0 6px 18px rgba(0, 48, 96, .12); }
+.kp-banner.ttv-co-banner .kp-ten, .kp-banner.ttv-co-banner .kp-phu { text-shadow: none; }
+.kp-banner.ttv-co-banner .bubble { text-align: left; }
+.kp-banner.ttv-co-banner .kp-so-tay { text-align: center; }
+@media (max-width: 719px) {
+  .kp-banner.ttv-co-banner > .kp-noi-dung { padding: 12px 16px 14px; border-radius: 18px; }
+}
