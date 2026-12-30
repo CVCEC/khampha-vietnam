@@ -577,7 +577,7 @@
     const st = el('div', 'g-stage'); root.appendChild(st);
     const M = mkMsg(root);
     const MD = window.MAPDATA;
-    st.innerHTML = `<svg viewBox="0 0 ${MD.W} ${MD.H}" style="display:block;width:100%;max-height:70vh;cursor:pointer">${KP.mapBase({ simple: true, labels: false })}<g id="mf"></g></svg>`;
+    st.innerHTML = `<svg viewBox="0 0 ${MD.W} ${MD.H}" style="display:block;width:100%;max-height:70vh;cursor:pointer">${KP.mapBase({ simple: true, khoanh: true })}<g id="mf"></g></svg>`;
     const svg = st.querySelector('svg'), layer = st.querySelector('#mf');
     let k = 0, tries = 0, lock = false;
     const ask = () => { tries = 0; lock = false; H.set(cfg.rounds[k].say + ` (${k + 1}/${cfg.rounds.length})`, [cfg.rounds[k].say]); };

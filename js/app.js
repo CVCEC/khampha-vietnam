@@ -325,6 +325,7 @@
       <pattern id="wv" width="90" height="60" patternUnits="userSpaceOnUse"><path d="M8 20 q7 -6 14 0 t14 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".55"/><path d="M52 48 q7 -6 14 0 t14 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".45"/></pattern>
     </defs>
     <rect width="${M.W}" height="${M.H}" fill="url(#seaG)"/><rect width="${M.W}" height="${M.H}" fill="url(#wv)"/>`;
+    if (M.nen) s += `<path class="m-nen" d="${M.nen}"/>`;
     for (const k in M.nb) s += `<path class="m-nb" d="${M.nb[k]}"/>`;
     s += `<path class="m-land" d="${M.vn}" filter="url(#landShadow)"/>`;
     if (!opts.simple) {
@@ -342,14 +343,9 @@
       const [fx, fy] = P(110.6, 19.0); s += `<text x="${fx}" y="${fy}" font-size="16" class="emo" opacity=".8">🐟</text>`;
     }
     const arch = (lon, lat, rxDeg, ryDeg) => { const [x, y] = P(lon, lat); const rx = rxDeg * D2R * SCALE, ry = ryDeg * D2R * SCALE * 1.04; return `<ellipse class="m-arch" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/>`; };
-    s += arch(111.98, 16.42, 1.2, 0.95) + arch(113.9, 9.66, 2.35, 2.15);
+    if (opts.khoanh) s += arch(111.98, 16.42, 1.2, 0.95) + arch(113.9, 9.66, 2.35, 2.15); // chỉ ở trò Tìm trên bản đồ
     M.islands.forEach(([x, y, k]) => { s += `<circle class="m-isl-${k}" cx="${x}" cy="${y}" r="${k === 'vn' ? 2.2 : 2.6}"/>`; });
-    if (!opts.simple) {
-      s += L(112.05, 17.72, T('Quần đảo Hoàng Sa', 'Hoàng Sa Archipelago'), 'm-arch-lbl') + L(112.05, 17.45, T('(Việt Nam)', '(Vietnam)'), 'm-arch-sub');
-      s += L(114.1, 12.25, T('Quần đảo Trường Sa', 'Trường Sa Archipelago'), 'm-arch-lbl') + L(114.1, 11.98, T('(Việt Nam)', '(Vietnam)'), 'm-arch-sub');
-    } else if (opts.labels !== false) {
-      s += L(112.0, 17.6, 'Hoàng Sa', 'm-arch-lbl') + L(114.1, 12.1, 'Trường Sa', 'm-arch-lbl');
-    }
+    // Bản đồ vẽ đủ các đảo, quần đảo theo bản đồ chuẩn, không ghi tên trên bản đồ (CVCEC 30-12-2026)
     return s;
   };
 
@@ -394,7 +390,7 @@
     const holder = $('#mapScroll');
     const pts = STOPS.map(mkPos);
     const cur = currentIdx();
-    let s = `<svg id="mapSvg" viewBox="0 0 ${M.W} ${M.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T(`Bản đồ Việt Nam với hành trình ${N_STOPS} trạm từ Lũng Cú đến Cà Mau, có quần đảo Hoàng Sa và Trường Sa`, `Map of Vietnam with the ${N_STOPS}-stop journey from Lũng Cú to Cà Mau, including the Hoàng Sa and Trường Sa archipelagos`)}">`;
+    let s = `<svg id="mapSvg" viewBox="0 0 ${M.W} ${M.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T(`Bản đồ Việt Nam với hành trình ${N_STOPS} trạm từ Lũng Cú đến Cà Mau`, `Map of Vietnam with the ${N_STOPS}-stop journey from Lũng Cú to Cà Mau`)}">`;
     s += KP.mapBase();
     const RN = routeNodes(pts);
     for (let i = 1; i < N_STOPS; i++) {

@@ -78,7 +78,7 @@ Toàn bộ chữ của 31 trạm nằm trong **`js/stops.js`**. Bạn có thể 
 - **Mở khoá:** trạm sau mở khi trạm trước đã có sao. Bố mẹ hoặc thầy cô có thể mở khoá bằng một phép nhân.
 - **Lưu tiến trình:** sao vàng được lưu trong trình duyệt của từng máy.
 - **Đường dẫn tới một trạm:** ví dụ `https://vietnam.cvcec.org/#tram-van-mieu`.
-- **Bản đồ:** vẽ từ dữ liệu Natural Earth theo quan điểm Việt Nam, có đủ Hoàng Sa (đặc khu thuộc TP. Đà Nẵng) và Trường Sa (đặc khu thuộc Khánh Hòa). Tên tỉnh, thành ghi theo địa giới mới từ 1/7/2025.
+- **Bản đồ:** đường biên Việt Nam và các đảo, quần đảo vẽ lại theo bản đồ của Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam (tệp Chủ tịch gửi 30-12-2026); vẽ đủ các đảo, không ghi tên quần đảo trên bản đồ. Nước láng giềng và sông: Natural Earth. Tên tỉnh, thành ghi theo địa giới mới từ 1/7/2025.
 
 ## 8. Bảo vệ nội dung và Lưu ý về sử dụng tài liệu
 
